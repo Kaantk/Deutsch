@@ -10,13 +10,13 @@
     <title>Deutsch Okuyucu</title>
     <style>
       :root {
-        --bg: #f6f7f9;
-        --text: #18181b;
-        --muted: #52525b;
-        --surface: #ffffff;
-        --border: #e4e4e7;
-        --accent: #2563eb;
-        --highlight: #dbeafe;
+        --bg: #efe8d8;
+        --text: #2c241b;
+        --muted: #6b5e4c;
+        --surface: #f8f3e6;
+        --border: #dfd5c0;
+        --accent: #8c4a27;
+        --highlight: #eadbc0;
       }
       * {
         box-sizing: border-box;
@@ -35,7 +35,7 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(246, 247, 249, 0.92);
+        background: rgba(239, 232, 216, 0.94);
         backdrop-filter: blur(8px);
         display: flex;
         justify-content: space-between;
@@ -56,8 +56,9 @@
       }
       .tab-btn {
         padding: 7px 12px;
-        border: 1px solid #d4d4d8;
+        border: 1px solid var(--border);
         background: var(--surface);
+        color: var(--text);
         border-radius: 9px;
         cursor: pointer;
         font-size: 13px;
@@ -72,30 +73,44 @@
         background: var(--surface);
         padding: 22px;
         border-radius: 14px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-        font-size: 18px;
+        border: 1px solid #e6dcc6;
+        box-shadow: 0 2px 14px rgba(62, 47, 28, 0.08);
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: 20px;
+        font-weight: 500;
+        -webkit-user-select: text;
+        user-select: text;
       }
       .story-box h2 {
         font-size: 21px;
         margin-top: 28px;
         margin-bottom: 10px;
-        color: #111827;
+        color: #241b12;
         border-left: 4px solid var(--accent);
         padding-left: 10px;
       }
       .story-box h2:first-child {
         margin-top: 0;
       }
+      .story-box p {
+        text-indent: 1em;
+      }
+      .sentence.active-sentence {
+        background: #f3e2b3;
+        border-radius: 4px;
+      }
       .word {
         cursor: pointer;
         padding: 1px 2px;
         border-radius: 4px;
         transition: background 0.12s;
+        -webkit-user-select: text;
+        user-select: text;
       }
       .word:hover,
       .word.active-word {
         background: var(--highlight);
-        color: #1d4ed8;
+        color: #6e3514;
       }
       .popup {
         position: fixed;
@@ -109,6 +124,8 @@
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
         display: none;
         z-index: 100;
+        max-height: 55vh;
+        overflow-y: auto;
       }
       .popup.show {
         display: block;
@@ -121,9 +138,10 @@
         margin-bottom: 6px;
       }
       .popup-word {
-        font-size: 19px;
+        font-size: 17px;
         font-weight: 700;
         word-break: break-word;
+        line-height: 1.4;
       }
       .popup-actions {
         display: flex;
@@ -139,32 +157,58 @@
         border-radius: 50%;
         cursor: pointer;
         font-size: 16px;
+        touch-action: manipulation;
       }
       .popup-meaning {
         font-size: 16px;
         color: #fde047;
         margin-top: 4px;
+        line-height: 1.5;
+      }
+      .popup-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
       }
       .popup-note {
         font-size: 12px;
         color: #a1a1aa;
-        margin-top: 6px;
       }
-      #selectionBtn {
-        position: fixed;
-        top: 72px;
-        right: 16px;
+      .sentence-btn {
         background: var(--accent);
         color: #fff;
         border: none;
-        padding: 9px 14px;
+        padding: 7px 12px;
         border-radius: 999px;
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 600;
-        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        cursor: pointer;
+        display: none;
+        touch-action: manipulation;
+      }
+      #selectionBtn {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 600;
+        box-shadow: 0 8px 24px rgba(140, 74, 39, 0.38);
         display: none;
         cursor: pointer;
-        z-index: 90;
+        z-index: 120;
+        white-space: nowrap;
+        touch-action: manipulation;
+        -webkit-user-select: none;
+        user-select: none;
       }
       .fav-item {
         background: var(--surface);
@@ -223,7 +267,7 @@
       .story-pill.active {
         background: var(--highlight);
         border-color: var(--accent);
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+        box-shadow: 0 2px 8px rgba(140, 74, 39, 0.14);
       }
       .story-pill-title {
         display: block;
@@ -232,7 +276,7 @@
         color: var(--text);
       }
       .story-pill.active .story-pill-title {
-        color: #1d4ed8;
+        color: #6e3514;
       }
       .story-pill-author {
         display: block;
@@ -255,7 +299,7 @@
       </div>
     </header>
 
-    <button id="selectionBtn" onclick="translateSelection()">
+    <button id="selectionBtn" type="button">
       Seçimi Çevir
     </button>
 
@@ -284,7 +328,17 @@
         </div>
       </div>
       <div class="popup-meaning" id="popupMeaning">Çevriliyor...</div>
-      <div class="popup-note" id="popupNote"></div>
+      <div class="popup-footer">
+        <div class="popup-note" id="popupNote"></div>
+        <button
+          id="translateSentenceBtn"
+          class="sentence-btn"
+          type="button"
+          onclick="translateCurrentSentence()"
+        >
+          Bu cümleyi çevir
+        </button>
+      </div>
     </div>
 
     <script>
@@ -293,127 +347,131 @@
               id: "charlie",
               title: "Charlie und die Schokoladenfabrik",
               author: "Roald Dahl",
-              text: `## Roald Dahl — "Charlie und die Schokoladenfabrik. Zusammenfassung"
+              text: `## Roald Dahl
+
+## "Charlie und die Schokoladenfabrik. Kurz gesagt "
 
 ## Charlie Bucket
 
-Charlie Bucket ist ein Junge, der in einem kleinen, alten Haus mit seinen Eltern und vier alten Großeltern lebt. Charlies Familie ist sehr arm, und sie können sich kaum Essen leisten. Charlie liebt Schokolade besonders, aber seine Familie kann ihm nur eine Tafel Schokolade pro Jahr kaufen, und das geschieht immer an seinem Geburtstag. Den Rest des Jahres träumt er nur von Süßigkeiten, besonders wenn er an der riesigen Schokoladenfabrik vorbeigeht, die in der Nähe seines Hauses liegt.
+Charlie Bucket ist ein Junge. Er wohnt in einem kleinen Haus. Er wohnt dort mit seinen Eltern und vier alten Großeltern. Charlies Familie hat nicht viel Geld. Sie haben fast kein Essen. Charlie mag Schokolade sehr gern. Aber seine Familie kauft ihm nur einmal im Jahr eine Tafel Schokolade. Das ist immer an seinem Geburtstag. Den Rest des Jahres denkt er an Süßigkeiten. Das ist besonders so, wenn er an der großen Schokoladenfabrik vorbei geht. Die Fabrik ist in der Nähe von seinem Haus.
 
-Diese Schokoladenfabrik gehört dem berühmten und geheimnisvollen Willy Wonka, dem besten Schokoladenhersteller der Welt. Über die Wonka-Fabrik gibt es viele Legenden, weil niemand je gesehen hat, wie Arbeiter in die Fabrik hinein- oder hinausgehen. Trotz allem produziert die Fabrik weiterhin die besten und erstaunlichsten Süßigkeiten, die von Kindern und Erwachsenen auf der ganzen Welt geliebt werden. Herr Wonka gilt als Genie in der Welt der Schokolade und Süßwaren.
+Die Fabrik gehört Willy Wonka. Er ist sehr bekannt. Aber er ist auch geheimnisvoll. Er macht die beste Schokolade auf der Welt. Es gibt viele Geschichten über die Wonka-Fabrik. Niemand sieht Arbeiter dort. Niemand weiß, wie sie in die Fabrik kommen oder gehen. Aber die Fabrik macht immer noch die besten Süßigkeiten. Kinder und Erwachsene auf der ganzen Welt mögen sie. Herr Wonka ist sehr klug. Er ist ein Genie für Schokolade und Süßigkeiten.
 
 ## Die goldenen Tickets
 
-Eines Tages macht Herr Wonka eine überraschende Ankündigung, die Charlies Leben verändert. Er entscheidet, die Türen seiner Fabrik für fünf glückliche Kinder zu öffnen, die goldene Tickets finden, die in Schokoladentafeln versteckt sind. Diese Kinder werden die Fabrik von innen sehen und all ihre Geheimnisse erfahren. Außerdem erhält jedes Kind, das ein Ticket findet, einen lebenslangen Vorrat an Schokolade.
+Eines Tages macht Herr Wonka eine wichtige Ankündigung. Das ändert Charlies Leben. Er sagt: "Meine Fabrik ist offen für fünf Kinder." Diese Kinder müssen goldene Tickets finden. Die Tickets sind in Schokoladenpackungen. Die Kinder dürfen die Fabrik von innen sehen. Sie lernen alle Geheimnisse. Jedes Kind, das ein Ticket findet, bekommt auch Schokolade für immer.
 
-Diese Nachricht löst weltweit große Aufregung aus. Die Menschen beginnen, große Mengen Wonka-Schokolade zu kaufen, in der Hoffnung, ein goldenes Ticket zu finden. Die ganze Welt ist von dem "Schokoladenfieber" erfasst, und die Fabriken und Läden sind voller Menschen, die Schokolade für ihre Kinder kaufen.
+Diese Nachricht macht alle sehr aufgeregt. Die Leute kaufen viele Wonka-Schokoladen. Sie hoffen, ein goldenes Ticket zu finden. Die ganze Welt hat "Schokoladenfieber". Die Geschäfte sind voll mit Menschen. Sie kaufen Schokolade für ihre Kinder.
 
-Das erste goldene Ticket findet ein Junge namens Augustus Gloop. Augustus ist ein sehr dicker Junge, der es liebt zu essen. Er verbringt seine Tage damit zu essen und verschlingt alles, was er sieht. Seine Eltern kaufen ihm immer viel Schokolade, und eines Tages, als er eine weitere Tafel isst, findet er das goldene Ticket. Augustus wird das erste Kind, das die Chance bekommt, die Wonka-Fabrik zu besuchen.
+Ein Junge heißt Augustus Gloop. Er findet das erste goldene Ticket. Augustus ist ein sehr dicker Junge. Er isst sehr gern. Er isst den ganzen Tag. Er isst alles, was er sieht. Seine Eltern kaufen ihm viel Schokolade. Eines Tages isst er eine Tafel Schokolade. Da findet er das goldene Ticket. Augustus ist das erste Kind. Er darf die Fabrik von Wonka besuchen. Das zweite goldene Ticket findet ein Mädchen. Sie heißt Veruca Salt. Veruca ist ein verwöhntes Mädchen. Ihre Familie ist reich. Ihr Vater hat eine große Fabrik. Er kauft viele Tafeln Schokolade für seine Tochter. Er hat Arbeiter. Die Arbeiter öffnen die Tafeln. Sie suchen das Ticket. Ein Arbeiter findet das Ticket. Veruca ist das zweite glückliche Kind. Sie darf die Fabrik sehen.
 
-Das zweite goldene Ticket bekommt ein Mädchen namens Veruca Salt. Veruca ist ein verwöhntes Mädchen aus einer reichen Familie. Ihr Vater besitzt eine große Fabrik, und um seine Tochter zufriedenzustellen, kauft er tausende Tafeln Schokolade und stellt Arbeiter ein, die sie öffnen, bis sie das Ticket finden. Schließlich findet einer der Arbeiter das Ticket, und Veruca wird die zweite Glückliche, die die Fabrik sehen wird.
+Das dritte Ticket findet ein Mädchen. Sie heißt Violet Beauregarde. Violet kaut immer Kaugummi. Sie kaut denselben Kaugummi seit vielen Monaten. Das ist ein Weltrekord. Violet mag Kaugummi sehr. Sie denkt, sie ist gut im Kaugummikauen. Eines Tages kauft sie eine Schokolade von Wonka. In der Tafel ist das goldene Ticket.
 
-Das dritte Ticket findet ein Mädchen namens Violet Beauregarde. Violet ist bekannt dafür, ständig Kaugummi zu kauen. Sie hat sogar einen Weltrekord aufgestellt, indem sie monatelang denselben Kaugummi gekaut hat. Violet liebt Kaugummi und hält sich für eine wahre Meisterin darin. Eines Tages, als sie eine Wonka-Schokolade kauft, findet sie in einer Tafel das ersehnte goldene Ticket.
+Das vierte Ticket bekommt ein Junge. Er heißt Mike Teavee. Mike sieht gern fern. Er spielt gern Videospiele. Er sitzt den ganzen Tag vor dem Bildschirm. Er sieht Filme und spielt Spiele. Er mag Schokolade nicht sehr. Aber er will am Wettbewerb teilnehmen. Er kauft eine Tafel Schokolade. Er findet das goldene Ticket.
 
-Das vierte Ticket bekommt ein Junge namens Mike Teavee. Mike ist ein großer Fan von Fernsehen und Videospielen. Er verbringt seine Tage vor dem Bildschirm, schaut Filme und spielt Spiele. Er mag Schokolade nicht besonders, aber um am Wettbewerb teilzunehmen, kauft er eine Tafel und findet darin das goldene Ticket.
-
-Charlie und seine Familie hören von diesen Ereignissen im Radio und in den Zeitungen. Charlie träumt davon, ein Ticket zu finden, aber er versteht, dass die Chancen sehr gering sind, weil sich seine Familie nur eine Tafel Schokolade pro Jahr leisten kann. An seinem Geburtstag bekommt Charlie die lang ersehnte Schokolade, aber leider ist darin kein goldenes Ticket. Er ist ein wenig traurig, aber er verliert nicht die Hoffnung.
+Charlie und seine Familie hören das im Radio. Sie lesen das in der Zeitung. Charlie möchte ein Ticket finden. Aber er weiß, das ist schwer. Seine Familie kann nur eine Tafel Schokolade im Jahr kaufen. An seinem Geburtstag bekommt Charlie Schokolade. Er wartet auf das goldene Ticket. Aber es ist kein Ticket in der Tafel. Charlie ist traurig. Aber er hofft weiter.
 
 ## Charlies Ticket
 
-Ein paar Tage später findet Charlie auf der Straße eine Münze, die jemand aus Versehen fallen gelassen hat. Er beschließt, von diesem Geld eine weitere Tafel Wonka-Schokolade zu kaufen, obwohl er genau weiß, dass die Chance, ein Ticket zu finden, fast bei null liegt. Zu seiner großen Überraschung findet er im Inneren der Tafel das fünfte und letzte goldene Ticket! Charlie ist begeistert und rennt nach Hause, um das Ticket seiner Familie zu zeigen.
+Die Familie ist sehr glücklich. Opa Joe hat früher in der Fabrik gearbeitet. Er ist jetzt alt und nicht stark. Aber er steht auf, weil er so froh ist. Charlie will Opa Joe mitnehmen. Opa Joe hat Charlie viel über Herrn Wonka erzählt.
 
-Die ganze Familie kann ihr Glück nicht fassen. Großvater Joe, der früher in der Wonka-Fabrik gearbeitet hat, bevor sie geschlossen wurde, ist so glücklich, dass er aus dem Bett aufsteht, obwohl er sehr alt und schwach ist. Charlie entscheidet, dass er Großvater Joe mit zur Fabrik nehmen wird, weil er ihm immer Geschichten über Willy Wonka und seine erstaunlichen Erfindungen erzählt hat.
+Charlie nimmt Opa Joe mit zur Fabrik. Er hat Herrn Wonka immer Geschichten über seine tollen Sachen erzählt.
 
 ## In der Fabrik
 
-Am festgelegten Tag gehen Charlie und Großvater Joe zusammen mit den anderen Kindern und ihren Eltern zur Fabrik. Sie werden von Herrn Wonka empfangen, der einen hellvioletten Anzug und einen Zylinder trägt. Er lächelt und lädt alle ein, hineinzukommen, wo die aufregende Führung durch die erstaunlichste Fabrik der Welt beginnt.
+Charlie und Opa Joe gehen zur Fabrik. Andere Kinder und ihre Eltern sind auch da. Herr Wonka wartet auf sie. Er trägt einen lila Anzug und einen Hut. Er lächelt. Er sagt: "Kommt herein!" Die Reise durch die Fabrik beginnt. Es ist die beste Fabrik der Welt.
 
-Das erste, was sie sehen, ist ein riesiger Raum, in dem ein Fluss aus echter Schokolade fließt. In diesem Raum können die Kinder und ihre Eltern sehen, wie Schokolade hergestellt und in verschiedene Teile der Welt geschickt wird. Herr Wonka erklärt, dass diese Schokolade keinen Zucker braucht, weil sie von Natur aus so süß und lecker ist.
+Sie sehen einen großen Raum. Dort fließt echte Schokolade wie ein Fluss. Die Kinder und Eltern sehen, wie Schokolade gemacht wird. Die Schokolade geht in andere Länder. Herr Wonka sagt, die Schokolade ist süß. Sie braucht keinen Zucker.
 
-## Die Kinder verschwinden
+## Die Kinder sind weg
 
-Das erste Kind, das der Versuchung nicht widerstehen kann, ist Augustus Gloop. Er ist so gierig auf Schokolade, dass er sich trotz der Warnungen von Herrn Wonka dem Fluss zu sehr nähert und hineinfällt. Er beginnt, in der Schokolade zu ertrinken, und wird durch ein Rohr zur Verarbeitung gesaugt. Herr Wonka bleibt ruhig und sagt, dass Augustus zurückgebracht wird, aber seine Eltern sind entsetzt.
+Das erste Kind ist Augustus Gloop. Er mag Schokolade sehr gern. Er ist zu nah am Fluss. Er fällt hinein. Herr Wonka hat ihn gewarnt. Augustus ertrinkt fast. Ein Rohr saugt ihn weg. Herr Wonka sagt, Augustus kommt zurück. Die Eltern haben Angst.
 
-Die Tour geht weiter. Sie gehen durch viele Räume, die alle voller erstaunlicher Erfindungen sind. Einer der Räume ist der Raum mit Eichhörnchen, die Nüsse sortieren. Die Eichhörnchen sind sehr schlau und wissen genau, welche Nüsse gut sind und welche schlecht. Als Veruca Salt die Eichhörnchen sieht, verlangt sie, dass ihr Vater ihr eines kauft. Als Herr Wonka sagt, dass das unmöglich ist, beschließt Veruca, selbst ein Eichhörnchen zu holen. Sie geht in den Raum und versucht, eines der Eichhörnchen zu fangen, aber sie werfen sie in den Müllschacht, zusammen mit ihrem Vater. Herr Wonka bleibt erneut ruhig und sagt, dass alles unter Kontrolle ist.
+Die Reise geht weiter. Sie sehen viele Räume. Es gibt dort viele neue Sachen. In einem Raum sind Eichhörnchen. Sie sortieren Nüsse. Die Eichhörnchen sind klug. Sie wissen, welche Nüsse gut sind. Veruca Salt sieht die Eichhörnchen. Sie will ein Eichhörnchen. Ihr Vater soll eins kaufen. Herr Wonka sagt, das geht nicht. Veruca will selbst ein Eichhörnchen haben. Sie geht in den Raum. Sie will ein Eichhörnchen fangen. Aber die Eichhörnchen werfen sie weg. Sie fällt in den Müll. Ihr Vater fällt auch hinein. Herr Wonka ist ruhig. Er sagt, es ist alles gut.
 
-Das nächste problematische Kind ist Violet Beauregarde. Sie kann dem Kaugummi nicht widerstehen, den Herr Wonka noch nicht fertig getestet hat. Violet ist so sicher in ihren Fähigkeiten, dass sie den Kaugummi kaut, trotz der Warnungen. Infolgedessen beginnt ihr Körper, die Farbe zu ändern, und sie verwandelt sich in eine riesige blaue Heidelbeere. Sie wird in einen speziellen Raum gebracht, um den Saft auszupressen.
+Das nächste Kind mit einem Problem ist Violet Beauregarde. Sie mag den Kaugummi. Herr Wonka hat den Kaugummi noch nicht fertig gemacht. Violet ist sehr sicher. Sie kaut den Kaugummi. Herr Wonka sagt: "Nein, nein!" Aber Violet hört nicht. Dann wird ihr Körper blau. Sie wird wie eine große blaue Beere. Sie geht in ein Zimmer. Dort drücken sie den Saft aus ihr heraus.
 
-Schließlich bricht Mike Teavee die Regeln, indem er versucht, in einen Fernseher zu gelangen. Infolgedessen schrumpft er auf die Größe einer kleinen Figur.
+Dann kommt Mike Teavee. Er macht auch etwas Falsches. Er will in einen Fernseher gehen. Er macht das, obwohl er es nicht soll. Dann wird er klein. Er ist nur so groß wie eine kleine Figur.
 
-## Charlies Gewinn
+## Charlie gewinnt
 
-Charlie und seine Familie stimmen freudig zu. Jetzt können sie die Armut hinter sich lassen und ein neues Leben voller Schokolade und Abenteuer in der erstaunlichen Fabrik von Willy Wonka beginnen.`
+Charlie und seine Familie sind sehr glücklich. Sie sagen "Ja!". Jetzt sind sie nicht mehr arm. Sie können ein neues Leben haben. Es gibt viel Schokolade. Es gibt viele spannende Dinge in der Fabrik von Willy Wonka.`
             },
             {
               id: "roggen",
               title: "Der Fänger im Roggen",
               author: "Jerome David Salinger",
-              text: `## Jerome David Salinger — "Der Fänger im Roggen. Zusammenfassung"
+              text: `## Jerome David Salinger
+
+## "Der Fänger im Roggen. Zusammenfassung"
 
 ## Ein Junge erzählt aus der Klinik
 
-Holden Caulfield ist sechzehn Jahre alt, und er hat keine Lust, sein ganzes Leben zu erzählen. Wo er geboren wurde, was seine Eltern arbeiten, all das langweilt ihn. Er möchte nur von ein paar Tagen sprechen, von ein paar verrückten Tagen kurz vor letztem Weihnachten, nach denen er so erschöpft war, dass er hierher musste. "Hier" ist ein Sanatorium in Kalifornien, eine ruhige Klinik, wo Holden sich ausruhen soll. Nicht weit von ihm wohnt sein älterer Bruder D. B., der früher tolle Geschichten geschrieben hat und jetzt in Hollywood für das Kino arbeitet. Holden findet das ein bisschen schade, aber D. B. besucht ihn oft mit dem Auto.
+Holden Caulfield ist sechzehn Jahre alt. Er will nicht alles über sein Leben erzählen. Wo er geboren ist oder was seine Eltern machen, das ist langweilig für ihn. Er will nur von ein paar Tagen erzählen. Das waren verrückte Tage vor Weihnachten. Danach war er sehr müde. Deshalb ist er jetzt hier. "Hier" ist ein ruhiges Haus in Kalifornien. Dort soll Holden sich ausruhen. Sein älterer Bruder D. B. wohnt nicht weit weg. D. B. hat früher gute Geschichten geschrieben. Jetzt arbeitet er in Hollywood für Filme. Holden findet das nicht so gut. Aber D. B. besucht ihn oft mit dem Auto.
 
-Von hier aus, mit etwas Abstand, denkt Holden an alles zurück. Er spricht ruhig, aber man merkt, dass in ihm vieles weh tut. Er erzählt von einer Stadt, durch die er allein gelaufen ist, von Menschen, die ihn enttäuscht haben, und von dem einen Wort, das er am meisten hasst: "verlogen". Für ihn ist die ganze Welt der Erwachsenen voll von "phonies", von Schwindlern, die etwas vorspielen, das sie nicht sind. Und alles fing an dem Tag an, an dem er die Schule verlassen musste.
+Von hier aus denkt Holden über alles nach. Er redet ruhig. Aber man merkt, dass er traurig ist. Er erzählt von einer Stadt. Er war dort allein. Er erzählt von Leuten, die ihn enttäuscht haben. Es gibt ein Wort, das er nicht mag: "verlogen". Für Holden ist die Welt der Erwachsenen voller "phonies". Das sind Leute, die so tun, als wären sie anders. Alles fing an dem Tag an, als er die Schule verlassen musste.
 
 ## Der Abschied von Pencey Prep
 
-Holden besucht Pencey Prep, eine teure Privatschule für Jungen in Pennsylvania. Auf den Plakaten reitet ein eleganter Junge über ein Pferd, und darunter steht, dass Pencey aus Jungen großartige, klare junge Männer macht. Holden findet das lächerlich. Er hat dort niemanden so reiten sehen, und großartig ist hier seiner Meinung nach gar nichts.
+Holden geht auf Pencey Prep. Das ist eine teure Schule für Jungen. Auf den Bildern reitet ein Junge auf einem Pferd. Darunter steht, dass Pencey gute junge Männer macht. Holden findet das lustig. Er hat hier niemanden so reiten sehen. Er findet, dass hier nichts gut ist.
 
-Es ist Samstag, kurz vor Weihnachten, und kalt. Holden sollte beim großen Footballspiel zusehen, aber er steht lieber allein oben auf einem Hügel und friert. Er weiß schon, dass er die Schule verlassen muss. In vier von fünf Fächern ist er durchgefallen, nur in Englisch nicht. Der Direktor hat den Eltern bereits geschrieben. Nach den Weihnachtsferien soll Holden nicht zurückkommen. Es ist nicht die erste Schule, von der er fliegt; er hat schon einige hinter sich.
+Es ist Samstag. Weihnachten ist bald. Es ist kalt. Holden soll zum Footballspiel gehen. Aber er steht lieber allein auf einem Hügel. Er friert. Er weiß, dass er die Schule verlassen muss. Er hat in vier Fächern nicht bestanden. Nur in Englisch ist er gut. Der Direktor hat schon mit seinen Eltern gesprochen. Nach Weihnachten soll Holden nicht zurückkommen. Das ist nicht die erste Schule, die er verlassen muss. Er war schon auf anderen Schulen.
 
-Bevor er geht, besucht Holden seinen alten Geschichtslehrer, Mr. Spencer. Der alte Mann ist krank, sitzt in einem Bademantel da und hat eine traurige Erkältung. Er meint es gut. Er liest Holden sogar dessen schlechte Prüfungsarbeit laut vor, um ihm zu zeigen, wie wenig er gelernt hat, und fragt ihn, was aus ihm werden soll. Holden nickt höflich, aber innerlich wünscht er sich nur, weg zu sein. Er mag den alten Spencer, doch dessen Ratschläge erreichen ihn nicht. Während Mr. Spencer spricht, denkt Holden an die Enten im Central Park: Wohin gehen die eigentlich, wenn der Teich im Winter zufriert? Diese Frage lässt ihn nicht mehr los.
+Bevor er geht, besucht Holden seinen alten Geschichtslehrer, Mr. Spencer. Der Mann ist krank. Er sitzt im Bademantel da und hat eine schlimme Erkältung. Er meint es gut. Er liest Holden sogar die schlechte Arbeit laut vor. So zeigt er ihm, dass Holden zu wenig gelernt hat. Dann fragt Mr. Spencer: Was soll aus Holden werden? Holden nickt freundlich. Aber in seinem Kopf will er nur weg sein. Holden mag den alten Spencer, doch die Ratschläge helfen ihm nicht. Während Mr. Spencer spricht, denkt Holden an die Enten im Central Park. Wohin fliegen sie, wenn der Teich im Winter zufriert? Diese Frage bleibt in seinem Kopf.
 
 ## Ackley, Stradlater und die Faust ins Gesicht
 
-Zurück im Wohnheim begegnet Holden zwei Mitschülern. Der eine ist Ackley, der im Zimmer nebenan wohnt: ein Junge mit schlechten Zähnen und unangenehmen Manieren, der nie klopft und immer alles anfasst. Holden findet ihn abstoßend, aber er tut ihm auch leid, weil niemand ihn mag.
+Zurück im Wohnheim trifft Holden zwei Mitschüler. Der erste heißt Ackley. Er wohnt im Zimmer nebenan. Ackley ist ein Junge mit schlechten Zähnen und mit schlechten Manieren. Er klopft nie. Er fasst auch immer alles an. Holden findet ihn eklig. Aber er tut ihm auch leid, weil niemand Ackley gern hat.
 
-Der andere ist Stradlater, Holdens Zimmernachbar: gut aussehend, sportlich, von sich selbst überzeugt. An diesem Abend hat Stradlater eine Verabredung, und das Mädchen ist ausgerechnet Jane Gallagher. Jane hat einmal neben Holdens Familie gewohnt; sie haben zusammen Dame gespielt, und Holden mochte sie sehr, vielleicht mehr, als er zugeben will. Der Gedanke, dass Stradlater mit ihr ausgeht, macht ihn krank vor Eifersucht und Sorge. Stradlater bittet Holden, ihm einen Aufsatz zu schreiben, und Holden tut es: Er beschreibt den alten Baseballhandschuh seines toten Bruders Allie, der über und über mit Gedichten beschrieben war.
+Der zweite ist Stradlater, Holdens Zimmernachbar. Stradlater ist gut aussehend. Er ist sportlich und denkt viel von sich selbst. An diesem Abend hat Stradlater ein Date. Und das Mädchen ist ausgerechnet Jane Gallagher. Jane hat früher neben Holdens Familie gewohnt. Sie haben zusammen Dame gespielt, und Holden mochte sie sehr. Vielleicht sogar mehr, als Holden sagen will. Der Gedanke, dass Stradlater mit Jane ausgeht, macht Holden unruhig. Er fühlt nur Eifersucht und Angst. Stradlater bittet Holden, ihm einen Aufsatz zu schreiben. Holden schreibt den Aufsatz. Er erzählt darin vom alten Baseballhandschuh von Allie, Holdens totem Bruder. Allie hatte den Handschuh. Darauf standen viele Gedichte.
 
-Als Stradlater spät zurückkommt und über den Aufsatz schimpft und nichts darüber sagen will, was zwischen ihm und Jane war, verliert Holden die Beherrschung. Er schlägt zu. Doch Stradlater ist viel stärker, drückt ihn zu Boden und schlägt ihm die Nase blutig. Mit blutendem Gesicht beschließt Holden, dass er keine Nacht länger hier bleiben will. Mitten in der Nacht packt er seine Koffer, weckt den schlafenden Ackley mit einem letzten Scherz und ruft laut "Schlaft gut, ihr Idioten!", als er das Wohnheim verlässt. Mit dem Zug fährt er nach New York. Nach Hause traut er sich noch nicht; seine Eltern wissen noch nichts vom Rauswurf, und er will ein paar Tage warten, bis sich alle beruhigt haben.
+Später kommt Stradlater zurück. Er schimpft über den Aufsatz. Er will nicht sagen, was zwischen ihm und Jane war. Da verliert Holden die Kontrolle. Er schlägt zu. Aber Stradlater ist viel stärker. Er drückt Holden zu Boden und schlägt ihm die Nase blutig. Mit blutigem Gesicht weiß Holden: Er will nicht noch länger im Wohnheim bleiben. In der Nacht packt er seine Koffer. Er weckt den schlafenden Ackley und macht ihm noch einen kleinen Scherz. Dann ruft Holden laut: „Schlaft gut, ihr Idioten!“ Als er das Wohnheim verlässt, nimmt er den Zug nach New York. Nach Hause geht er nicht sofort. Seine Eltern wissen noch nichts von dem Rauswurf. Holden will erst ein paar Tage warten, bis es wieder ruhiger ist.
 
 ## Allein in New York
 
-In New York steigt Holden im Edmont Hotel ab, einem schäbigen Haus voller seltsamer Gäste. Aus seinem Fenster sieht er fremde Menschen in ihren Zimmern Dinge tun, die ihn anekeln und zugleich neugierig machen. Er ist einsam. Er würde am liebsten jemanden anrufen, aber es ist spät, und ihm fällt niemand ein, mit dem er wirklich reden möchte. Seine kleine Schwester Phoebe wecken? Das geht nicht. Jane? Dazu fehlt ihm der Mut.
+Holden wohnt in einem Hotel in New York. Das Hotel ist nicht sehr gut. Es gibt dort viele komische Leute. Holden schaut aus seinem Fenster. Er sieht Leute in ihren Zimmern. Was sie machen, findet er nicht gut. Aber es macht ihn auch neugierig. Holden ist allein. Er will jemanden anrufen. Aber es ist schon spät. Er weiß nicht, wen er anrufen soll. Seine kleine Schwester Phoebe? Das geht nicht. Jane? Er hat keine Lust, sie anzurufen.
 
-Im Taxi fragt er den Fahrer wieder nach den Enten im Park, doch der Mann hält ihn für verrückt. Holden geht in die Hotelbar, in den Lavender Room, und tanzt mit drei älteren Touristinnen, die eigentlich nur einen Filmstar suchen und sich kein bisschen für ihn interessieren. Später fährt er zu Ernie's, einem Nachtclub in Greenwich Village, wo ein Pianist sich selbst sehr wichtig nimmt. Überall um ihn herum sieht Holden nur Verlogenheit, nur Menschen, die sich verstellen. Er fühlt sich elend und allein.
+Im Taxi fragt Holden den Fahrer nach den Enten im Park. Der Fahrer denkt, Holden ist verrückt. Holden geht in eine Bar im Hotel. Dort tanzt er mit drei älteren Frauen. Die Frauen suchen einen Filmstar. Sie interessieren sich nicht für Holden. Später fährt Holden zu einem Club. Dort spielt ein Mann Klavier. Der Mann findet sich sehr wichtig. Holden sieht überall nur Leute, die nicht ehrlich sind. Sie tun so, als ob sie anders sind. Holden fühlt sich schlecht und allein.
 
 ## Sunny und Maurice
 
-Im Aufzug des Hotels spricht ihn der Liftboy Maurice an. Er fragt, ob Holden für die Nacht ein Mädchen haben möchte, für fünf Dollar. Holden, müde und durcheinander, sagt zu, obwohl er gar nicht weiß, was er eigentlich will. Bald klopft eine junge Frau namens Sunny an die Tür. Sie ist nicht viel älter als er und zieht gleich ihr Kleid aus.
+Im Hotel spricht ihn ein Mann an. Der Mann fragt, ob Holden ein Mädchen für die Nacht haben will. Das kostet fünf Dollar. Holden ist müde und verwirrt. Er sagt ja. Aber er weiß nicht, was er will. Bald klopft eine junge Frau an die Tür. Sie heißt Sunny. Sie ist jung. Sie zieht ihr Kleid aus.
 
-Aber Holden möchte gar nichts von dem, wofür sie gekommen ist. Er ist nervös, traurig und einsam; er möchte nur ein wenig reden. Das macht Sunny ärgerlich und verlegen. Sie geht wieder, und Holden zahlt ihr die fünf Dollar, die abgemacht waren. Doch später kommen Sunny und Maurice zurück und verlangen fünf Dollar mehr. Als Holden sich weigert, schlägt Maurice ihm in den Bauch, während Sunny das Geld aus seiner Brieftasche nimmt. Holden bleibt allein und verletzt zurück und stellt sich vor, er sei in einem Film der Held, der mit einer Kugel im Bauch heldenhaft kämpft. So spielt er sich selbst etwas vor, um den Schmerz und die Demütigung zu ertragen.
+Aber Holden will nicht das, wofür sie gekommen ist. Er ist nervös und traurig. Er ist allein. Er möchte nur reden. Sunny ist sauer. Sie geht weg. Holden gibt ihr die fünf Dollar. Aber später kommen Sunny und Maurice zurück. Sie wollen fünf Dollar mehr. Holden sagt nein. Da schlägt Maurice ihn in den Bauch. Sunny nimmt das Geld aus Holdens Tasche. Holden bleibt allein. Er hat Schmerzen. Er stellt sich vor, er ist ein Held in einem Film. Er kämpft, obwohl er verletzt ist. So tut er so, als ob er stark ist. Das hilft ihm, die Schmerzen und die Schande zu vergessen.
 
-## Sally, Allie und die Verzweiflung
+## Sally, Allie und die Traurigkeit
 
-Am nächsten Tag verabredet sich Holden mit Sally Hayes, einem hübschen Mädchen, das er von früher kennt. Sie gehen ins Theater und danach Schlittschuhlaufen im Radio City. Sally redet die ganze Zeit von Leuten, die sie kennt, und tut sehr vornehm. Plötzlich überkommt Holden eine wilde Idee: Sie sollen zusammen weglaufen, in eine Hütte in den Wäldern von Vermont, weg von allem. Sally hält das für völlig verrückt. Holden wird wütend und sagt etwas Gemeines zu ihr, und das Treffen endet im Streit. Hinterher tut es ihm leid, aber da ist es schon zu spät.
+Am nächsten Tag trifft Holden Sally Hayes. Sie kennen sich schon länger. Sie gehen ins Kino. Danach gehen sie Schlittschuh laufen. Sally spricht viel über Leute, die sie kennt. Sie tut so, als ob sie sehr wichtig ist. Plötzlich hat Holden eine Idee. Er will mit Sally weggehen. Sie sollen in einer kleinen Hütte im Wald wohnen. Weit weg von allem. Sally findet die Idee dumm. Holden ist sauer. Er sagt etwas Gemeines zu Sally. Dann streiten sie sich. Später tut es Holden leid. Aber es ist zu spät.
 
-In diesen Tagen denkt Holden immer wieder an seinen kleinen Bruder Allie. Allie ist vor einigen Jahren an Leukämie gestorben, als er erst elf war. Holden hat ihn über alles geliebt; Allie war klug und sanft und hatte rote Haare. In der Nacht, als Allie starb, hat Holden vor Wut und Trauer mit der Faust alle Fenster in der Garage zerschlagen. Diesen Verlust trägt er die ganze Zeit mit sich, und niemand scheint zu verstehen, wie tief das Loch in ihm ist. Am Abend trinkt er mit einem alten Bekannten, Carl Luce, der ihn aber nur seltsam und unreif findet und schnell wieder geht. Allein und betrunken läuft Holden durch die kalte Stadt. Im Central Park lässt er die Schallplatte fallen, die er für Phoebe gekauft hat, und sie zerspringt in viele Stücke. Da fühlt er sich so verloren, dass er sich vorstellt, er werde an einer Lungenentzündung sterben.
+In dieser Zeit denkt Holden oft an seinen kleinen Bruder Allie. Allie ist vor ein paar Jahren gestorben. Er war erst elf Jahre alt. Allie hatte Krebs. Holden liebte Allie sehr. Allie war schlau und nett. Er hatte rote Haare. Als Allie starb, war Holden sehr traurig und wütend. Er hat die Fenster in der Garage kaputt gemacht. Holden ist immer noch sehr traurig. Niemand versteht, wie sehr er leidet. Am Abend trifft er Carl Luce. Carl findet Holden komisch. Er geht schnell weg. Holden ist allein. Er trinkt Alkohol. Er läuft durch die kalte Stadt. Im Park lässt er eine Platte fallen. Die Platte ist für Phoebe. Die Platte geht kaputt. Holden fühlt sich sehr allein. Er denkt, er wird krank und stirbt.
 
-## Phoebe und der Fänger im Roggen
+## Phoebe und der Junge im Feld
 
-Holden hält es nicht länger aus. Er muss seine kleine Schwester sehen. Heimlich, während die Eltern aus sind, schleicht er in die elterliche Wohnung und weckt Phoebe. Sie ist zehn Jahre alt, klug und voller Leben, und sie ist der einzige Mensch, mit dem Holden wirklich reden kann. Phoebe freut sich riesig über ihn, doch dann merkt sie schnell, dass etwas nicht stimmt. "Dich haben sie wieder rausgeworfen!", sagt sie und wird traurig und böse zugleich. Sie wirft ihm vor, dass ihm nichts auf der Welt gefällt, gar nichts.
+Holden kann das nicht mehr ertragen. Er muss seine kleine Schwester sehen. Er geht heimlich nach Hause. Seine Eltern sind nicht da. Er weckt Phoebe. Phoebe ist zehn Jahre alt. Sie ist schlau und lebendig. Holden kann nur mit ihr gut reden. Phoebe freut sich, ihn zu sehen. Aber sie merkt, dass etwas nicht stimmt. "Sie haben dich wieder von der Schule geworfen!", sagt sie. Sie ist traurig und sauer. Sie sagt, dass Holden nichts mag. Gar nichts.
 
-Holden versucht zu erklären, was er möchte. Er erzählt von einem Lied, das er einen kleinen Jungen auf der Straße hat singen hören: "Wenn jemand einen fängt, der durch den Roggen kommt." Eigentlich heißt es in dem alten Gedicht anders, aber Holden stellt sich etwas Eigenes vor. Er sieht ein riesiges Feld voll Roggen, und Tausende kleiner Kinder spielen darin. Am Rand des Feldes ist ein steiler Abgrund. Holden möchte der Einzige sein, der dort steht: Wenn ein Kind beim Spielen zu nah an die Klippe rennt, fängt er es auf und bewahrt es vor dem Sturz. Das ist sein einziger großer Wunsch: der Fänger im Roggen zu sein, der die Kinder vor dem Fall in die harte, verlogene Welt der Erwachsenen schützt. Dann tanzen die beiden noch ein wenig, bis die Eltern nach Hause kommen und Holden sich leise aus der Wohnung schleicht.
+Holden will sagen, was er sich wünscht. Er denkt an ein Lied. Ein kleiner Junge hat das Lied auf der Straße gesungen. Das Lied ist: "Wenn jemand einen fängt, der durch den Roggen kommt." Das alte Gedicht heißt anders. Aber Holden denkt sich etwas Neues aus. Er sieht ein großes Feld mit Roggen. Viele kleine Kinder spielen dort. Am Rand vom Feld ist ein tiefer Fall. Holden will dort stehen. Er will der Einzige sein. Wenn ein Kind zu nah am Rand spielt, fängt er es. Er rettet das Kind vor dem Fall. Das ist sein großer Wunsch. Er will der Fänger im Roggen sein. Er will die Kinder vor dem Fall in die Welt der Erwachsenen schützen. Die Welt der Erwachsenen ist hart und nicht ehrlich. Dann tanzen sie noch. Dann kommen die Eltern nach Hause. Holden geht leise weg.
 
-## Mr. Antolini und die Flucht in die Nacht
+## Mr. Antolini und die Nacht
 
-Holden weiß nicht, wohin. Er ruft seinen früheren Englischlehrer an, Mr. Antolini, einen klugen, freundlichen Mann, den er sehr mag, und darf bei ihm übernachten. Mr. Antolini hat Gäste gehabt und etwas getrunken. Er macht sich ernsthaft Sorgen um Holden. Er spürt, dass der Junge gerade auf einen schlimmen Sturz zusteuert, auf eine Art Absturz, bei dem ein Mensch immer weiter und weiter fällt. Er gibt Holden einen langen, gut gemeinten Rat über das Leben und das Lernen.
+Holden weiß nicht, wohin er gehen soll. Er ruft seinen alten Lehrer an. Der Lehrer heißt Mr. Antolini. Er ist nett und klug. Holden mag ihn sehr. Holden darf bei Mr. Antolini schlafen. Mr. Antolini hat Besuch. Er hat auch etwas getrunken. Er macht sich Sorgen um Holden. Er merkt, dass Holden bald einen schlimmen Fall haben wird. Es ist ein Fall, wo man immer weiter fällt. Mr. Antolini gibt Holden guten Rat. Er spricht lange mit ihm. Er redet über das Leben und das Lernen.
 
-Dann legt sich Holden erschöpft auf die Couch und schläft ein. Mitten in der Nacht wacht er auf, weil er etwas auf seinem Kopf spürt: Mr. Antolini sitzt im Dunkeln neben ihm und streichelt ihm über die Stirn. Holden erschrickt zutiefst. Er springt auf, stammelt eine Ausrede und flieht aus der Wohnung hinaus in die Nacht. Später ist er sich nicht mehr sicher, ob er das alles richtig verstanden hat, und es tut ihm beinahe leid. Aber in diesem Moment hält er es einfach nicht mehr aus. Müde und krank verbringt er den Rest der Nacht auf einer Bank im Bahnhof.
+Dann legt sich Holden auf die Couch. Er ist müde. Er schläft ein. Mitten in der Nacht wacht er auf. Er fühlt etwas auf seinem Kopf. Mr. Antolini sitzt neben ihm im Dunkeln. Er streichelt Holdens Kopf. Holden hat große Angst. Er springt auf. Er sagt schnell eine Ausrede. Er rennt aus der Wohnung in die Nacht. Später ist er nicht sicher. Hat er alles richtig verstanden? Er tut es fast leid. Aber in diesem Moment kann er nicht mehr bleiben. Er ist müde und krank. Er schläft auf einer Bank am Bahnhof.
 
 ## Das Karussell im Regen
 
-Am nächsten Morgen ist Holden völlig am Ende seiner Kräfte. Beim Gehen durch die Straßen fühlt er sich, als würde er bei jedem Schritt von der Bordsteinkante in einen Abgrund fallen, und er bittet immer wieder seinen toten Bruder Allie leise, ihn nicht verschwinden zu lassen. Da fasst er einen verzweifelten Plan: Er will weit weg gehen, nach Westen trampen, sich irgendwo als Tankwart durchschlagen und so tun, als wäre er taubstumm, damit niemand mehr mit ihm reden muss.
+Am nächsten Morgen ist Holden sehr müde. Er kann nicht mehr. Er geht durch die Straßen. Er fühlt, dass er bei jedem Schritt fällt. Er fällt von der Kante auf den Boden. Er bittet seinen toten Bruder Allie. Er bittet ihn leise. Er sagt: "Lass mich nicht verschwinden." Dann hat er einen Plan. Er will weit weg gehen. Er will nach Westen fahren. Er will dort als Tankwart arbeiten. Er will so tun, als ob er nicht sprechen kann. Dann muss niemand mehr mit ihm reden.
 
-Zum Abschied schickt er Phoebe in der Schule eine Nachricht und bittet sie, ihn am Museum zu treffen. Doch Phoebe kommt mit einem großen Koffer: Sie will einfach mit ihm kommen. Holden ist entsetzt. Er sagt streng, dass das nicht geht, und Phoebe wird wütend und weint und will nicht mehr mit ihm sprechen. Um sie zu trösten, gehen sie zum Tierpark im Central Park, wo das alte Karussell steht. Es beginnt zu regnen. Phoebe steigt auf eines der hölzernen Pferde und dreht sich im Kreis, immer wieder versucht sie, nach dem goldenen Ring zu greifen. Holden hat Angst, sie könnte fallen, aber er sagt nichts. Er begreift, dass man Kinder fallen lassen muss, wenn sie nach dem Ring greifen, dass man sie nicht ewig festhalten kann.
+Holden schreibt Phoebe eine Nachricht. Er sagt: "Komm zum Museum." Aber Phoebe kommt mit einem großen Koffer. Sie will mit Holden gehen. Holden ist nicht froh. Er sagt: "Das geht nicht." Phoebe ist wütend. Sie weint. Sie will nicht mehr mit Holden reden. Holden will sie trösten. Sie gehen in den Park. Dort gibt es ein Karussell. Es fängt an zu regnen. Phoebe reitet auf einem Pferd. Sie fährt im Kreis. Sie will einen goldenen Ring haben. Holden hat Angst. Er denkt, sie könnte fallen. Aber er sagt nichts. Er versteht: Kinder müssen fallen, wenn sie etwas wollen. Man kann sie nicht immer festhalten.
 
-Und während er dort im strömenden Regen sitzt und seiner kleinen Schwester beim Drehen zusieht, wird er auf einmal so glücklich, dass er fast laut losheulen muss. Er weiß selbst nicht, warum. Es ist einfach Phoebe, so hübsch in ihrem blauen Mantel, wie sie sich immer und immer wieder im Kreis dreht. In diesem Moment beschließt Holden, nicht wegzulaufen. Er bleibt.
+Holden sitzt im Regen. Er sieht seine Schwester. Sie fährt im Kreis. Holden ist plötzlich sehr glücklich. Er will fast weinen. Er weiß nicht warum. Es ist nur Phoebe. Sie ist schön in ihrem blauen Mantel. Sie fährt immer im Kreis. Holden will nicht mehr weglaufen. Er bleibt.
 
-## Was danach kam
+## Was dann passierte
 
-Mehr will Holden eigentlich nicht erzählen. Was danach geschah, wie er nach Hause kam, wie er krank wurde, wie er an diesen ruhigen Ort kam, wo er sich jetzt ausruht: Davon spricht er nur kurz und ungern. Im Herbst soll er auf eine neue Schule gehen, und alle fragen ihn, ob er nun fleißig sein wird. So eine dumme Frage, findet Holden; das weiß man doch erst, wenn es so weit ist.
+Holden will nicht mehr viel erzählen. Er erzählt nicht gern, wie er nach Hause kam. Er erzählt nicht gern, wie er krank wurde. Er erzählt nicht gern, wie er an diesen ruhigen Ort kam. Im Herbst soll er auf eine neue Schule gehen. Leute fragen ihn: "Wirst du jetzt fleißig sein?" Holden findet die Frage dumm. Er sagt: "Das weiß man erst später."
 
-Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, sogar an Stradlater und Ackley und den falschen Maurice, dann vermisst er sie auf einmal beinahe. Das ist das Komische: Man sollte niemandem etwas erzählen, sagt Holden, denn wenn man es tut, fängt man an, alle zu vermissen. Hinter seinem Spott und seiner Wut steckt ein Junge, der die Welt eigentlich nur freundlicher und ehrlicher haben möchte, als sie ist, und der nicht weiß, wie er groß werden soll, ohne dabei sich selbst zu verlieren.`
+Aber etwas hat sich geändert. Holden denkt an die Leute. Er denkt an Stradlater, Ackley und Maurice. Jetzt vermisst er sie fast. Das ist komisch. Holden sagt: "Man soll niemandem etwas erzählen. Sonst vermisst man alle." Holden ist wütend und macht sich lustig. Aber er ist ein Junge. Er wünscht sich die Welt netter und ehrlicher. Er weiß nicht, wie er groß werden soll. Er will sich selbst nicht verlieren.
+
+Das ist wichtig, damit man sich selbst bleibt.`
             }
           ];
 
@@ -494,6 +552,36 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
 
+          function splitSentences(text) {
+            const tokens = text.split(/\s+/).filter(Boolean);
+            const sentences = [];
+            let current = [];
+            const abbrevRe = /^(Mr|Mrs|Ms|Dr|St|Prof|Nr|z\.B|d\.h|usw|[A-Z])\.$/i;
+
+            for (let i = 0; i < tokens.length; i++) {
+              const tok = tokens[i];
+              current.push(tok);
+              const cleaned = tok.replace(/^["«„(]+/, "");
+              const endsSentence = /[.!?]["»“)]*$/.test(cleaned) && !abbrevRe.test(cleaned);
+              const nextTok = tokens[i + 1];
+              if (endsSentence && (!nextTok || /^[A-ZÄÖÜ"«„(0-9]/.test(nextTok))) {
+                sentences.push(current.join(" "));
+                current = [];
+              }
+            }
+            if (current.length) sentences.push(current.join(" "));
+            return sentences;
+          }
+
+          function wrapSentence(sentenceText) {
+            const wordsHtml = sentenceText.split(/\s+/).map(wrapWord).join(" ");
+            return `<span class="sentence">${wordsHtml}</span>`;
+          }
+
+          let currentSentenceEl = null;
+          let lastSelectionText = "";
+          let hideSelTimer = null;
+
           function renderStory() {
             const story = stories.find(s => s.id === activeStoryId) || stories[0];
             document.getElementById("headerTitle").textContent = story.title;
@@ -509,7 +597,8 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
                 const titleWords = block.slice(3).trim().split(/\s+/).map(wrapWord).join(" ");
                 return `<h2>${titleWords}</h2>`;
               }
-              return `<p>${block.split(/\s+/).map(wrapWord).join(" ")}</p>`;
+              const sentencesHtml = splitSentences(block).map(wrapSentence).join(" ");
+              return `<p>${sentencesHtml}</p>`;
             }).join("");
             updateFavCount();
           }
@@ -518,16 +607,23 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
             return t.replace(/[.,!?;:"()«»„“]/g, "").trim();
           }
 
-          async function onWordClick(el, rawWord) {
-            const selected = window.getSelection().toString().trim();
-            if (selected.length > 0 && selected.includes(" ")) return;
-
+          function clearHighlights() {
             document.querySelectorAll(".active-word").forEach(x => x.classList.remove("active-word"));
+            document.querySelectorAll(".active-sentence").forEach(x => x.classList.remove("active-sentence"));
+          }
+
+          async function onWordClick(el, rawWord) {
+            const selected = (window.getSelection()?.toString() || "").trim();
+            if (selected.includes(" ")) return;
+
+            clearHighlights();
             el.classList.add("active-word");
+
+            currentSentenceEl = el.closest(".sentence");
 
             const word = cleanText(rawWord);
             if (!word) return;
-            openPopup(word, "Çevriliyor...");
+            openPopup(word, "Çevriliyor...", Boolean(currentSentenceEl));
 
             const key = word.toLowerCase();
             if (localDict[key]) {
@@ -537,6 +633,21 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
               if (currentItem.de === word) {
                 setPopupMeaning(word, tr, "Çevrimiçi çeviri");
               }
+            }
+          }
+
+          async function translateCurrentSentence() {
+            if (!currentSentenceEl) return;
+            const sentence = currentSentenceEl.textContent.replace(/\s+/g, " ").trim();
+            if (!sentence) return;
+
+            clearHighlights();
+            currentSentenceEl.classList.add("active-sentence");
+            openPopup(sentence, "Cümle çevriliyor...", false);
+
+            const tr = await fetchTranslation(sentence);
+            if (currentItem.de === sentence) {
+              setPopupMeaning(sentence, tr, "Cümle çevirisi");
             }
           }
 
@@ -551,26 +662,67 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
             }
           }
 
-          document.addEventListener("selectionchange", () => {
-            const sel = window.getSelection().toString().trim();
+          function updateSelectionButton() {
+            const selObj = window.getSelection();
+            const sel = (selObj ? selObj.toString() : "").replace(/\s+/g, " ").trim();
             const btn = document.getElementById("selectionBtn");
-            btn.style.display = sel.includes(" ") ? "block" : "none";
-          });
+            const storyEl = document.getElementById("storyView");
+            const inStory = selObj && selObj.rangeCount > 0 && storyEl.contains(selObj.anchorNode);
 
-          async function translateSelection() {
-            const sel = window.getSelection().toString().trim();
-            if (!sel) return;
-            document.getElementById("selectionBtn").style.display = "none";
-            openPopup(sel, "Cümle çevriliyor...");
-            const tr = await fetchTranslation(sel);
-            setPopupMeaning(sel, tr, "Seçili metin çevirisi");
+            if (sel && sel.includes(" ") && inStory) {
+              clearTimeout(hideSelTimer);
+              lastSelectionText = sel;
+              const wordCount = sel.split(" ").length;
+              btn.textContent = `Seçimi Çevir (${wordCount} kelime)`;
+              btn.style.display = "block";
+            } else {
+              clearTimeout(hideSelTimer);
+              hideSelTimer = setTimeout(() => {
+                const currentSel = (window.getSelection()?.toString() || "").replace(/\s+/g, " ").trim();
+                if (!currentSel.includes(" ")) {
+                  btn.style.display = "none";
+                }
+              }, 220);
+            }
           }
 
-          function openPopup(de, loadingText) {
+          document.addEventListener("selectionchange", updateSelectionButton);
+
+          const selectionBtn = document.getElementById("selectionBtn");
+          function handleSelectionBtnPress(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            translateSelection();
+          }
+          selectionBtn.addEventListener("touchend", handleSelectionBtnPress, { passive: false });
+          selectionBtn.addEventListener("mousedown", handleSelectionBtnPress);
+
+          async function translateSelection() {
+            clearTimeout(hideSelTimer);
+            const liveSel = (window.getSelection()?.toString() || "").replace(/\s+/g, " ").trim();
+            const sel = liveSel.includes(" ") ? liveSel : lastSelectionText;
+            if (!sel) return;
+
+            lastSelectionText = "";
+            document.getElementById("selectionBtn").style.display = "none";
+            try {
+              window.getSelection()?.removeAllRanges();
+            } catch (e) {}
+
+            clearHighlights();
+            openPopup(sel, "Seçili metin çevriliyor...", false);
+            const tr = await fetchTranslation(sel);
+            if (currentItem.de === sel) {
+              setPopupMeaning(sel, tr, "Seçili metin çevirisi");
+            }
+          }
+
+          function openPopup(de, loadingText, showSentenceBtn = false) {
             currentItem = { de, tr: "" };
             document.getElementById("popupWord").textContent = de;
             document.getElementById("popupMeaning").textContent = loadingText;
             document.getElementById("popupNote").textContent = "";
+            document.getElementById("translateSentenceBtn").style.display = showSentenceBtn ? "inline-block" : "none";
             document.getElementById("popup").classList.add("show");
             updateFavBtnIcon();
           }
@@ -584,6 +736,7 @@ Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, 
 
           function closePopup() {
             document.getElementById("popup").classList.remove("show");
+            clearHighlights();
           }
 
           function speakCurrent() {
