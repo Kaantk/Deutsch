@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇩🇪</text></svg>"
+    />
+    <title>Deutsch Okuyucu</title>
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --text: #18181b;
+        --muted: #52525b;
+        --surface: #ffffff;
+        --border: #e4e4e7;
+        --accent: #2563eb;
+        --highlight: #dbeafe;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 16px;
+        padding-bottom: 120px;
+        line-height: 1.85;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(246, 247, 249, 0.92);
+        backdrop-filter: blur(8px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .tab-btn {
+        padding: 7px 12px;
+        border: 1px solid #d4d4d8;
+        background: var(--surface);
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .story-box {
+        background: var(--surface);
+        padding: 22px;
+        border-radius: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        font-size: 18px;
+      }
+      .story-box h2 {
+        font-size: 21px;
+        margin-top: 28px;
+        margin-bottom: 10px;
+        color: #111827;
+        border-left: 4px solid var(--accent);
+        padding-left: 10px;
+      }
+      .story-box h2:first-child {
+        margin-top: 0;
+      }
+      .word {
+        cursor: pointer;
+        padding: 1px 2px;
+        border-radius: 4px;
+        transition: background 0.12s;
+      }
+      .word:hover,
+      .word.active-word {
+        background: var(--highlight);
+        color: #1d4ed8;
+      }
+      .popup {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(24, 24, 27, 0.97);
+        color: #fff;
+        padding: 16px;
+        border-radius: 16px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+        display: none;
+        z-index: 100;
+      }
+      .popup.show {
+        display: block;
+      }
+      .popup-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .popup-word {
+        font-size: 19px;
+        font-weight: 700;
+        word-break: break-word;
+      }
+      .popup-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .icon-btn {
+        background: rgba(255, 255, 255, 0.16);
+        border: none;
+        color: #fff;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .popup-meaning {
+        font-size: 16px;
+        color: #fde047;
+        margin-top: 4px;
+      }
+      .popup-note {
+        font-size: 12px;
+        color: #a1a1aa;
+        margin-top: 6px;
+      }
+      #selectionBtn {
+        position: fixed;
+        top: 72px;
+        right: 16px;
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        display: none;
+        cursor: pointer;
+        z-index: 90;
+      }
+      .fav-item {
+        background: var(--surface);
+        padding: 14px 16px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+      }
+      .fav-de {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .fav-tr {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 2px;
+      }
+      .del-btn {
+        background: #fee2e2;
+        color: #dc2626;
+        border: none;
+        padding: 7px 11px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .empty {
+        color: var(--muted);
+        text-align: center;
+        padding: 28px 12px;
+      }
+      .story-selector {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .story-pill {
+        flex: 1 1 220px;
+        text-align: left;
+        padding: 12px 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: 12px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+      }
+      .story-pill:hover {
+        border-color: var(--accent);
+      }
+      .story-pill.active {
+        background: var(--highlight);
+        border-color: var(--accent);
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.14);
+      }
+      .story-pill-title {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .story-pill.active .story-pill-title {
+        color: #1d4ed8;
+      }
+      .story-pill-author {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="headerTitle">Deutsch Okuyucu</h1>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('story')">
+          Hikayeler
+        </button>
+        <button class="tab-btn" onclick="showTab('favs')">
+          Favoriler (<span id="favCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <button id="selectionBtn" onclick="translateSelection()">
+      Seçimi Çevir
+    </button>
+
+    <div id="storySelector" class="story-selector"></div>
+    <div id="storyView" class="story-box"></div>
+    <div id="favsView" style="display: none"></div>
+
+    <div id="popup" class="popup">
+      <div class="popup-header">
+        <div class="popup-word" id="popupWord"></div>
+        <div class="popup-actions">
+          <button class="icon-btn" title="Dinle" onclick="speakCurrent()">
+            🔊
+          </button>
+          <button
+            class="icon-btn"
+            id="favToggleBtn"
+            title="Favoriye Ekle"
+            onclick="toggleFav()"
+          >
+            ☆
+          </button>
+          <button class="icon-btn" title="Kapat" onclick="closePopup()">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="popup-meaning" id="popupMeaning">Çevriliyor...</div>
+      <div class="popup-note" id="popupNote"></div>
+    </div>
+
+    <script>
+          const stories = [
+            {
+              id: "charlie",
+              title: "Charlie und die Schokoladenfabrik",
+              author: "Roald Dahl",
+              text: `## Roald Dahl — "Charlie und die Schokoladenfabrik. Zusammenfassung"
+
+## Charlie Bucket
+
+Charlie Bucket ist ein Junge, der in einem kleinen, alten Haus mit seinen Eltern und vier alten Großeltern lebt. Charlies Familie ist sehr arm, und sie können sich kaum Essen leisten. Charlie liebt Schokolade besonders, aber seine Familie kann ihm nur eine Tafel Schokolade pro Jahr kaufen, und das geschieht immer an seinem Geburtstag. Den Rest des Jahres träumt er nur von Süßigkeiten, besonders wenn er an der riesigen Schokoladenfabrik vorbeigeht, die in der Nähe seines Hauses liegt.
+
+Diese Schokoladenfabrik gehört dem berühmten und geheimnisvollen Willy Wonka, dem besten Schokoladenhersteller der Welt. Über die Wonka-Fabrik gibt es viele Legenden, weil niemand je gesehen hat, wie Arbeiter in die Fabrik hinein- oder hinausgehen. Trotz allem produziert die Fabrik weiterhin die besten und erstaunlichsten Süßigkeiten, die von Kindern und Erwachsenen auf der ganzen Welt geliebt werden. Herr Wonka gilt als Genie in der Welt der Schokolade und Süßwaren.
+
+## Die goldenen Tickets
+
+Eines Tages macht Herr Wonka eine überraschende Ankündigung, die Charlies Leben verändert. Er entscheidet, die Türen seiner Fabrik für fünf glückliche Kinder zu öffnen, die goldene Tickets finden, die in Schokoladentafeln versteckt sind. Diese Kinder werden die Fabrik von innen sehen und all ihre Geheimnisse erfahren. Außerdem erhält jedes Kind, das ein Ticket findet, einen lebenslangen Vorrat an Schokolade.
+
+Diese Nachricht löst weltweit große Aufregung aus. Die Menschen beginnen, große Mengen Wonka-Schokolade zu kaufen, in der Hoffnung, ein goldenes Ticket zu finden. Die ganze Welt ist von dem "Schokoladenfieber" erfasst, und die Fabriken und Läden sind voller Menschen, die Schokolade für ihre Kinder kaufen.
+
+Das erste goldene Ticket findet ein Junge namens Augustus Gloop. Augustus ist ein sehr dicker Junge, der es liebt zu essen. Er verbringt seine Tage damit zu essen und verschlingt alles, was er sieht. Seine Eltern kaufen ihm immer viel Schokolade, und eines Tages, als er eine weitere Tafel isst, findet er das goldene Ticket. Augustus wird das erste Kind, das die Chance bekommt, die Wonka-Fabrik zu besuchen.
+
+Das zweite goldene Ticket bekommt ein Mädchen namens Veruca Salt. Veruca ist ein verwöhntes Mädchen aus einer reichen Familie. Ihr Vater besitzt eine große Fabrik, und um seine Tochter zufriedenzustellen, kauft er tausende Tafeln Schokolade und stellt Arbeiter ein, die sie öffnen, bis sie das Ticket finden. Schließlich findet einer der Arbeiter das Ticket, und Veruca wird die zweite Glückliche, die die Fabrik sehen wird.
+
+Das dritte Ticket findet ein Mädchen namens Violet Beauregarde. Violet ist bekannt dafür, ständig Kaugummi zu kauen. Sie hat sogar einen Weltrekord aufgestellt, indem sie monatelang denselben Kaugummi gekaut hat. Violet liebt Kaugummi und hält sich für eine wahre Meisterin darin. Eines Tages, als sie eine Wonka-Schokolade kauft, findet sie in einer Tafel das ersehnte goldene Ticket.
+
+Das vierte Ticket bekommt ein Junge namens Mike Teavee. Mike ist ein großer Fan von Fernsehen und Videospielen. Er verbringt seine Tage vor dem Bildschirm, schaut Filme und spielt Spiele. Er mag Schokolade nicht besonders, aber um am Wettbewerb teilzunehmen, kauft er eine Tafel und findet darin das goldene Ticket.
+
+Charlie und seine Familie hören von diesen Ereignissen im Radio und in den Zeitungen. Charlie träumt davon, ein Ticket zu finden, aber er versteht, dass die Chancen sehr gering sind, weil sich seine Familie nur eine Tafel Schokolade pro Jahr leisten kann. An seinem Geburtstag bekommt Charlie die lang ersehnte Schokolade, aber leider ist darin kein goldenes Ticket. Er ist ein wenig traurig, aber er verliert nicht die Hoffnung.
+
+## Charlies Ticket
+
+Ein paar Tage später findet Charlie auf der Straße eine Münze, die jemand aus Versehen fallen gelassen hat. Er beschließt, von diesem Geld eine weitere Tafel Wonka-Schokolade zu kaufen, obwohl er genau weiß, dass die Chance, ein Ticket zu finden, fast bei null liegt. Zu seiner großen Überraschung findet er im Inneren der Tafel das fünfte und letzte goldene Ticket! Charlie ist begeistert und rennt nach Hause, um das Ticket seiner Familie zu zeigen.
+
+Die ganze Familie kann ihr Glück nicht fassen. Großvater Joe, der früher in der Wonka-Fabrik gearbeitet hat, bevor sie geschlossen wurde, ist so glücklich, dass er aus dem Bett aufsteht, obwohl er sehr alt und schwach ist. Charlie entscheidet, dass er Großvater Joe mit zur Fabrik nehmen wird, weil er ihm immer Geschichten über Willy Wonka und seine erstaunlichen Erfindungen erzählt hat.
+
+## In der Fabrik
+
+Am festgelegten Tag gehen Charlie und Großvater Joe zusammen mit den anderen Kindern und ihren Eltern zur Fabrik. Sie werden von Herrn Wonka empfangen, der einen hellvioletten Anzug und einen Zylinder trägt. Er lächelt und lädt alle ein, hineinzukommen, wo die aufregende Führung durch die erstaunlichste Fabrik der Welt beginnt.
+
+Das erste, was sie sehen, ist ein riesiger Raum, in dem ein Fluss aus echter Schokolade fließt. In diesem Raum können die Kinder und ihre Eltern sehen, wie Schokolade hergestellt und in verschiedene Teile der Welt geschickt wird. Herr Wonka erklärt, dass diese Schokolade keinen Zucker braucht, weil sie von Natur aus so süß und lecker ist.
+
+## Die Kinder verschwinden
+
+Das erste Kind, das der Versuchung nicht widerstehen kann, ist Augustus Gloop. Er ist so gierig auf Schokolade, dass er sich trotz der Warnungen von Herrn Wonka dem Fluss zu sehr nähert und hineinfällt. Er beginnt, in der Schokolade zu ertrinken, und wird durch ein Rohr zur Verarbeitung gesaugt. Herr Wonka bleibt ruhig und sagt, dass Augustus zurückgebracht wird, aber seine Eltern sind entsetzt.
+
+Die Tour geht weiter. Sie gehen durch viele Räume, die alle voller erstaunlicher Erfindungen sind. Einer der Räume ist der Raum mit Eichhörnchen, die Nüsse sortieren. Die Eichhörnchen sind sehr schlau und wissen genau, welche Nüsse gut sind und welche schlecht. Als Veruca Salt die Eichhörnchen sieht, verlangt sie, dass ihr Vater ihr eines kauft. Als Herr Wonka sagt, dass das unmöglich ist, beschließt Veruca, selbst ein Eichhörnchen zu holen. Sie geht in den Raum und versucht, eines der Eichhörnchen zu fangen, aber sie werfen sie in den Müllschacht, zusammen mit ihrem Vater. Herr Wonka bleibt erneut ruhig und sagt, dass alles unter Kontrolle ist.
+
+Das nächste problematische Kind ist Violet Beauregarde. Sie kann dem Kaugummi nicht widerstehen, den Herr Wonka noch nicht fertig getestet hat. Violet ist so sicher in ihren Fähigkeiten, dass sie den Kaugummi kaut, trotz der Warnungen. Infolgedessen beginnt ihr Körper, die Farbe zu ändern, und sie verwandelt sich in eine riesige blaue Heidelbeere. Sie wird in einen speziellen Raum gebracht, um den Saft auszupressen.
+
+Schließlich bricht Mike Teavee die Regeln, indem er versucht, in einen Fernseher zu gelangen. Infolgedessen schrumpft er auf die Größe einer kleinen Figur.
+
+## Charlies Gewinn
+
+Charlie und seine Familie stimmen freudig zu. Jetzt können sie die Armut hinter sich lassen und ein neues Leben voller Schokolade und Abenteuer in der erstaunlichen Fabrik von Willy Wonka beginnen.`
+            },
+            {
+              id: "roggen",
+              title: "Der Fänger im Roggen",
+              author: "Jerome David Salinger",
+              text: `## Jerome David Salinger — "Der Fänger im Roggen. Zusammenfassung"
+
+## Ein Junge erzählt aus der Klinik
+
+Holden Caulfield ist sechzehn Jahre alt, und er hat keine Lust, sein ganzes Leben zu erzählen. Wo er geboren wurde, was seine Eltern arbeiten, all das langweilt ihn. Er möchte nur von ein paar Tagen sprechen, von ein paar verrückten Tagen kurz vor letztem Weihnachten, nach denen er so erschöpft war, dass er hierher musste. "Hier" ist ein Sanatorium in Kalifornien, eine ruhige Klinik, wo Holden sich ausruhen soll. Nicht weit von ihm wohnt sein älterer Bruder D. B., der früher tolle Geschichten geschrieben hat und jetzt in Hollywood für das Kino arbeitet. Holden findet das ein bisschen schade, aber D. B. besucht ihn oft mit dem Auto.
+
+Von hier aus, mit etwas Abstand, denkt Holden an alles zurück. Er spricht ruhig, aber man merkt, dass in ihm vieles weh tut. Er erzählt von einer Stadt, durch die er allein gelaufen ist, von Menschen, die ihn enttäuscht haben, und von dem einen Wort, das er am meisten hasst: "verlogen". Für ihn ist die ganze Welt der Erwachsenen voll von "phonies", von Schwindlern, die etwas vorspielen, das sie nicht sind. Und alles fing an dem Tag an, an dem er die Schule verlassen musste.
+
+## Der Abschied von Pencey Prep
+
+Holden besucht Pencey Prep, eine teure Privatschule für Jungen in Pennsylvania. Auf den Plakaten reitet ein eleganter Junge über ein Pferd, und darunter steht, dass Pencey aus Jungen großartige, klare junge Männer macht. Holden findet das lächerlich. Er hat dort niemanden so reiten sehen, und großartig ist hier seiner Meinung nach gar nichts.
+
+Es ist Samstag, kurz vor Weihnachten, und kalt. Holden sollte beim großen Footballspiel zusehen, aber er steht lieber allein oben auf einem Hügel und friert. Er weiß schon, dass er die Schule verlassen muss. In vier von fünf Fächern ist er durchgefallen, nur in Englisch nicht. Der Direktor hat den Eltern bereits geschrieben. Nach den Weihnachtsferien soll Holden nicht zurückkommen. Es ist nicht die erste Schule, von der er fliegt; er hat schon einige hinter sich.
+
+Bevor er geht, besucht Holden seinen alten Geschichtslehrer, Mr. Spencer. Der alte Mann ist krank, sitzt in einem Bademantel da und hat eine traurige Erkältung. Er meint es gut. Er liest Holden sogar dessen schlechte Prüfungsarbeit laut vor, um ihm zu zeigen, wie wenig er gelernt hat, und fragt ihn, was aus ihm werden soll. Holden nickt höflich, aber innerlich wünscht er sich nur, weg zu sein. Er mag den alten Spencer, doch dessen Ratschläge erreichen ihn nicht. Während Mr. Spencer spricht, denkt Holden an die Enten im Central Park: Wohin gehen die eigentlich, wenn der Teich im Winter zufriert? Diese Frage lässt ihn nicht mehr los.
+
+## Ackley, Stradlater und die Faust ins Gesicht
+
+Zurück im Wohnheim begegnet Holden zwei Mitschülern. Der eine ist Ackley, der im Zimmer nebenan wohnt: ein Junge mit schlechten Zähnen und unangenehmen Manieren, der nie klopft und immer alles anfasst. Holden findet ihn abstoßend, aber er tut ihm auch leid, weil niemand ihn mag.
+
+Der andere ist Stradlater, Holdens Zimmernachbar: gut aussehend, sportlich, von sich selbst überzeugt. An diesem Abend hat Stradlater eine Verabredung, und das Mädchen ist ausgerechnet Jane Gallagher. Jane hat einmal neben Holdens Familie gewohnt; sie haben zusammen Dame gespielt, und Holden mochte sie sehr, vielleicht mehr, als er zugeben will. Der Gedanke, dass Stradlater mit ihr ausgeht, macht ihn krank vor Eifersucht und Sorge. Stradlater bittet Holden, ihm einen Aufsatz zu schreiben, und Holden tut es: Er beschreibt den alten Baseballhandschuh seines toten Bruders Allie, der über und über mit Gedichten beschrieben war.
+
+Als Stradlater spät zurückkommt und über den Aufsatz schimpft und nichts darüber sagen will, was zwischen ihm und Jane war, verliert Holden die Beherrschung. Er schlägt zu. Doch Stradlater ist viel stärker, drückt ihn zu Boden und schlägt ihm die Nase blutig. Mit blutendem Gesicht beschließt Holden, dass er keine Nacht länger hier bleiben will. Mitten in der Nacht packt er seine Koffer, weckt den schlafenden Ackley mit einem letzten Scherz und ruft laut "Schlaft gut, ihr Idioten!", als er das Wohnheim verlässt. Mit dem Zug fährt er nach New York. Nach Hause traut er sich noch nicht; seine Eltern wissen noch nichts vom Rauswurf, und er will ein paar Tage warten, bis sich alle beruhigt haben.
+
+## Allein in New York
+
+In New York steigt Holden im Edmont Hotel ab, einem schäbigen Haus voller seltsamer Gäste. Aus seinem Fenster sieht er fremde Menschen in ihren Zimmern Dinge tun, die ihn anekeln und zugleich neugierig machen. Er ist einsam. Er würde am liebsten jemanden anrufen, aber es ist spät, und ihm fällt niemand ein, mit dem er wirklich reden möchte. Seine kleine Schwester Phoebe wecken? Das geht nicht. Jane? Dazu fehlt ihm der Mut.
+
+Im Taxi fragt er den Fahrer wieder nach den Enten im Park, doch der Mann hält ihn für verrückt. Holden geht in die Hotelbar, in den Lavender Room, und tanzt mit drei älteren Touristinnen, die eigentlich nur einen Filmstar suchen und sich kein bisschen für ihn interessieren. Später fährt er zu Ernie's, einem Nachtclub in Greenwich Village, wo ein Pianist sich selbst sehr wichtig nimmt. Überall um ihn herum sieht Holden nur Verlogenheit, nur Menschen, die sich verstellen. Er fühlt sich elend und allein.
+
+## Sunny und Maurice
+
+Im Aufzug des Hotels spricht ihn der Liftboy Maurice an. Er fragt, ob Holden für die Nacht ein Mädchen haben möchte, für fünf Dollar. Holden, müde und durcheinander, sagt zu, obwohl er gar nicht weiß, was er eigentlich will. Bald klopft eine junge Frau namens Sunny an die Tür. Sie ist nicht viel älter als er und zieht gleich ihr Kleid aus.
+
+Aber Holden möchte gar nichts von dem, wofür sie gekommen ist. Er ist nervös, traurig und einsam; er möchte nur ein wenig reden. Das macht Sunny ärgerlich und verlegen. Sie geht wieder, und Holden zahlt ihr die fünf Dollar, die abgemacht waren. Doch später kommen Sunny und Maurice zurück und verlangen fünf Dollar mehr. Als Holden sich weigert, schlägt Maurice ihm in den Bauch, während Sunny das Geld aus seiner Brieftasche nimmt. Holden bleibt allein und verletzt zurück und stellt sich vor, er sei in einem Film der Held, der mit einer Kugel im Bauch heldenhaft kämpft. So spielt er sich selbst etwas vor, um den Schmerz und die Demütigung zu ertragen.
+
+## Sally, Allie und die Verzweiflung
+
+Am nächsten Tag verabredet sich Holden mit Sally Hayes, einem hübschen Mädchen, das er von früher kennt. Sie gehen ins Theater und danach Schlittschuhlaufen im Radio City. Sally redet die ganze Zeit von Leuten, die sie kennt, und tut sehr vornehm. Plötzlich überkommt Holden eine wilde Idee: Sie sollen zusammen weglaufen, in eine Hütte in den Wäldern von Vermont, weg von allem. Sally hält das für völlig verrückt. Holden wird wütend und sagt etwas Gemeines zu ihr, und das Treffen endet im Streit. Hinterher tut es ihm leid, aber da ist es schon zu spät.
+
+In diesen Tagen denkt Holden immer wieder an seinen kleinen Bruder Allie. Allie ist vor einigen Jahren an Leukämie gestorben, als er erst elf war. Holden hat ihn über alles geliebt; Allie war klug und sanft und hatte rote Haare. In der Nacht, als Allie starb, hat Holden vor Wut und Trauer mit der Faust alle Fenster in der Garage zerschlagen. Diesen Verlust trägt er die ganze Zeit mit sich, und niemand scheint zu verstehen, wie tief das Loch in ihm ist. Am Abend trinkt er mit einem alten Bekannten, Carl Luce, der ihn aber nur seltsam und unreif findet und schnell wieder geht. Allein und betrunken läuft Holden durch die kalte Stadt. Im Central Park lässt er die Schallplatte fallen, die er für Phoebe gekauft hat, und sie zerspringt in viele Stücke. Da fühlt er sich so verloren, dass er sich vorstellt, er werde an einer Lungenentzündung sterben.
+
+## Phoebe und der Fänger im Roggen
+
+Holden hält es nicht länger aus. Er muss seine kleine Schwester sehen. Heimlich, während die Eltern aus sind, schleicht er in die elterliche Wohnung und weckt Phoebe. Sie ist zehn Jahre alt, klug und voller Leben, und sie ist der einzige Mensch, mit dem Holden wirklich reden kann. Phoebe freut sich riesig über ihn, doch dann merkt sie schnell, dass etwas nicht stimmt. "Dich haben sie wieder rausgeworfen!", sagt sie und wird traurig und böse zugleich. Sie wirft ihm vor, dass ihm nichts auf der Welt gefällt, gar nichts.
+
+Holden versucht zu erklären, was er möchte. Er erzählt von einem Lied, das er einen kleinen Jungen auf der Straße hat singen hören: "Wenn jemand einen fängt, der durch den Roggen kommt." Eigentlich heißt es in dem alten Gedicht anders, aber Holden stellt sich etwas Eigenes vor. Er sieht ein riesiges Feld voll Roggen, und Tausende kleiner Kinder spielen darin. Am Rand des Feldes ist ein steiler Abgrund. Holden möchte der Einzige sein, der dort steht: Wenn ein Kind beim Spielen zu nah an die Klippe rennt, fängt er es auf und bewahrt es vor dem Sturz. Das ist sein einziger großer Wunsch: der Fänger im Roggen zu sein, der die Kinder vor dem Fall in die harte, verlogene Welt der Erwachsenen schützt. Dann tanzen die beiden noch ein wenig, bis die Eltern nach Hause kommen und Holden sich leise aus der Wohnung schleicht.
+
+## Mr. Antolini und die Flucht in die Nacht
+
+Holden weiß nicht, wohin. Er ruft seinen früheren Englischlehrer an, Mr. Antolini, einen klugen, freundlichen Mann, den er sehr mag, und darf bei ihm übernachten. Mr. Antolini hat Gäste gehabt und etwas getrunken. Er macht sich ernsthaft Sorgen um Holden. Er spürt, dass der Junge gerade auf einen schlimmen Sturz zusteuert, auf eine Art Absturz, bei dem ein Mensch immer weiter und weiter fällt. Er gibt Holden einen langen, gut gemeinten Rat über das Leben und das Lernen.
+
+Dann legt sich Holden erschöpft auf die Couch und schläft ein. Mitten in der Nacht wacht er auf, weil er etwas auf seinem Kopf spürt: Mr. Antolini sitzt im Dunkeln neben ihm und streichelt ihm über die Stirn. Holden erschrickt zutiefst. Er springt auf, stammelt eine Ausrede und flieht aus der Wohnung hinaus in die Nacht. Später ist er sich nicht mehr sicher, ob er das alles richtig verstanden hat, und es tut ihm beinahe leid. Aber in diesem Moment hält er es einfach nicht mehr aus. Müde und krank verbringt er den Rest der Nacht auf einer Bank im Bahnhof.
+
+## Das Karussell im Regen
+
+Am nächsten Morgen ist Holden völlig am Ende seiner Kräfte. Beim Gehen durch die Straßen fühlt er sich, als würde er bei jedem Schritt von der Bordsteinkante in einen Abgrund fallen, und er bittet immer wieder seinen toten Bruder Allie leise, ihn nicht verschwinden zu lassen. Da fasst er einen verzweifelten Plan: Er will weit weg gehen, nach Westen trampen, sich irgendwo als Tankwart durchschlagen und so tun, als wäre er taubstumm, damit niemand mehr mit ihm reden muss.
+
+Zum Abschied schickt er Phoebe in der Schule eine Nachricht und bittet sie, ihn am Museum zu treffen. Doch Phoebe kommt mit einem großen Koffer: Sie will einfach mit ihm kommen. Holden ist entsetzt. Er sagt streng, dass das nicht geht, und Phoebe wird wütend und weint und will nicht mehr mit ihm sprechen. Um sie zu trösten, gehen sie zum Tierpark im Central Park, wo das alte Karussell steht. Es beginnt zu regnen. Phoebe steigt auf eines der hölzernen Pferde und dreht sich im Kreis, immer wieder versucht sie, nach dem goldenen Ring zu greifen. Holden hat Angst, sie könnte fallen, aber er sagt nichts. Er begreift, dass man Kinder fallen lassen muss, wenn sie nach dem Ring greifen, dass man sie nicht ewig festhalten kann.
+
+Und während er dort im strömenden Regen sitzt und seiner kleinen Schwester beim Drehen zusieht, wird er auf einmal so glücklich, dass er fast laut losheulen muss. Er weiß selbst nicht, warum. Es ist einfach Phoebe, so hübsch in ihrem blauen Mantel, wie sie sich immer und immer wieder im Kreis dreht. In diesem Moment beschließt Holden, nicht wegzulaufen. Er bleibt.
+
+## Was danach kam
+
+Mehr will Holden eigentlich nicht erzählen. Was danach geschah, wie er nach Hause kam, wie er krank wurde, wie er an diesen ruhigen Ort kam, wo er sich jetzt ausruht: Davon spricht er nur kurz und ungern. Im Herbst soll er auf eine neue Schule gehen, und alle fragen ihn, ob er nun fleißig sein wird. So eine dumme Frage, findet Holden; das weiß man doch erst, wenn es so weit ist.
+
+Eines aber hat sich verändert. Wenn er jetzt an all die Menschen zurückdenkt, sogar an Stradlater und Ackley und den falschen Maurice, dann vermisst er sie auf einmal beinahe. Das ist das Komische: Man sollte niemandem etwas erzählen, sagt Holden, denn wenn man es tut, fängt man an, alle zu vermissen. Hinter seinem Spott und seiner Wut steckt ein Junge, der die Welt eigentlich nur freundlicher und ehrlicher haben möchte, als sie ist, und der nicht weiß, wie er groß werden soll, ohne dabei sich selbst zu verlieren.`
+            }
+          ];
+
+          let activeStoryId = localStorage.getItem("de_active_story") || stories[0].id;
+          if (!stories.some(s => s.id === activeStoryId)) {
+            activeStoryId = stories[0].id;
+          }
+
+          const localDict = {
+            "geheimnisvoll": "gizemli",
+            "fabrik": "fabrika",
+            "schokolade": "çikolata",
+            "ankündigung": "duyuru",
+            "goldene": "altın",
+            "tickets": "biletler",
+            "großeltern": "büyükanne ve büyükbabalar",
+            "süßigkeiten": "tatlılar / şekerlemeler",
+            "erwachsene": "yetişkinler",
+            "genie": "dahi",
+            "verwöhntes": "şımarık",
+            "kaugummi": "sakız",
+            "weltrekord": "dünya rekoru",
+            "wettbewerb": "yarışma",
+            "zeitung": "gazete",
+            "traurig": "üzgün",
+            "anzug": "takım elbise",
+            "hut": "şapka",
+            "fluss": "nehir",
+            "gewarnt": "uyardı",
+            "ertrinkt": "boğuluyor",
+            "rohr": "boru",
+            "eichhörnchen": "sincap / sincaplar",
+            "nüsse": "kuruyemiş / ceviz-fındık",
+            "müll": "çöp",
+            "fernseher": "televizyon",
+            "obwohl": "-e rağmen",
+            "arm": "fakir",
+            "spannende": "heyecan verici"
+          };
+
+          let currentItem = { de: "", tr: "" };
+          let favorites = JSON.parse(localStorage.getItem("de_favs") || "[]");
+
+          function escapeHtml(str) {
+            return str
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+          }
+
+          function wrapWord(w) {
+            const el = document.createElement("span");
+            el.className = "word";
+            el.dataset.word = w;
+            el.textContent = w;
+            return el.outerHTML;
+          }
+
+          function renderStorySelector() {
+            const selector = document.getElementById("storySelector");
+            selector.innerHTML = stories.map(s => `
+              <button class="story-pill ${s.id === activeStoryId ? "active" : ""}" onclick="selectStory('${s.id}')">
+                <span class="story-pill-title">${escapeHtml(s.title)}</span>
+                <span class="story-pill-author">${escapeHtml(s.author)}</span>
+              </button>
+            `).join("");
+          }
+
+          function selectStory(id) {
+            if (activeStoryId === id) return;
+            activeStoryId = id;
+            localStorage.setItem("de_active_story", id);
+            closePopup();
+            renderStorySelector();
+            renderStory();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function renderStory() {
+            const story = stories.find(s => s.id === activeStoryId) || stories[0];
+            document.getElementById("headerTitle").textContent = story.title;
+            document.title = `${story.title} — Deutsch Okuyucu`;
+
+            const container = document.getElementById("storyView");
+            const blocks = story.text
+              .split(/\n\s*\n/)
+              .map(b => b.trim())
+              .filter(Boolean);
+            container.innerHTML = blocks.map(block => {
+              if (block.startsWith("## ")) {
+                const titleWords = block.slice(3).trim().split(/\s+/).map(wrapWord).join(" ");
+                return `<h2>${titleWords}</h2>`;
+              }
+              return `<p>${block.split(/\s+/).map(wrapWord).join(" ")}</p>`;
+            }).join("");
+            updateFavCount();
+          }
+
+          function cleanText(t) {
+            return t.replace(/[.,!?;:"()«»„“]/g, "").trim();
+          }
+
+          async function onWordClick(el, rawWord) {
+            const selected = window.getSelection().toString().trim();
+            if (selected.length > 0 && selected.includes(" ")) return;
+
+            document.querySelectorAll(".active-word").forEach(x => x.classList.remove("active-word"));
+            el.classList.add("active-word");
+
+            const word = cleanText(rawWord);
+            if (!word) return;
+            openPopup(word, "Çevriliyor...");
+
+            const key = word.toLowerCase();
+            if (localDict[key]) {
+              setPopupMeaning(word, localDict[key], "Yerel sözlük");
+            } else {
+              const tr = await fetchTranslation(word);
+              if (currentItem.de === word) {
+                setPopupMeaning(word, tr, "Çevrimiçi çeviri");
+              }
+            }
+          }
+
+          async function fetchTranslation(text) {
+            try {
+              const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=de|tr`;
+              const res = await fetch(url);
+              const data = await res.json();
+              return data.responseData?.translatedText || "Çeviri bulunamadı";
+            } catch (e) {
+              return "Çeviri servisine ulaşılamadı";
+            }
+          }
+
+          document.addEventListener("selectionchange", () => {
+            const sel = window.getSelection().toString().trim();
+            const btn = document.getElementById("selectionBtn");
+            btn.style.display = sel.includes(" ") ? "block" : "none";
+          });
+
+          async function translateSelection() {
+            const sel = window.getSelection().toString().trim();
+            if (!sel) return;
+            document.getElementById("selectionBtn").style.display = "none";
+            openPopup(sel, "Cümle çevriliyor...");
+            const tr = await fetchTranslation(sel);
+            setPopupMeaning(sel, tr, "Seçili metin çevirisi");
+          }
+
+          function openPopup(de, loadingText) {
+            currentItem = { de, tr: "" };
+            document.getElementById("popupWord").textContent = de;
+            document.getElementById("popupMeaning").textContent = loadingText;
+            document.getElementById("popupNote").textContent = "";
+            document.getElementById("popup").classList.add("show");
+            updateFavBtnIcon();
+          }
+
+          function setPopupMeaning(de, tr, note) {
+            currentItem = { de, tr };
+            document.getElementById("popupMeaning").textContent = tr;
+            document.getElementById("popupNote").textContent = note;
+            updateFavBtnIcon();
+          }
+
+          function closePopup() {
+            document.getElementById("popup").classList.remove("show");
+          }
+
+          function speakCurrent() {
+            if (!currentItem.de) return;
+            const u = new SpeechSynthesisUtterance(currentItem.de);
+            u.lang = "de-DE";
+            u.rate = 0.9;
+            speechSynthesis.cancel();
+            speechSynthesis.speak(u);
+          }
+
+          function toggleFav() {
+            if (!currentItem.de || !currentItem.tr) return;
+            const idx = favorites.findIndex(f => f.de.toLowerCase() === currentItem.de.toLowerCase());
+            if (idx > -1) {
+              favorites.splice(idx, 1);
+            } else {
+              favorites.unshift(currentItem);
+            }
+            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            updateFavBtnIcon();
+            updateFavCount();
+            renderFavs();
+          }
+
+          function updateFavBtnIcon() {
+            const exists = favorites.some(f => f.de.toLowerCase() === currentItem.de.toLowerCase());
+            document.getElementById("favToggleBtn").textContent = exists ? "★" : "☆";
+          }
+
+          function updateFavCount() {
+            document.getElementById("favCount").textContent = favorites.length;
+          }
+
+          function renderFavs() {
+            const view = document.getElementById("favsView");
+            if (favorites.length === 0) {
+              view.innerHTML = `<p class="empty">Henüz favori kelime eklemedin.</p>`;
+              return;
+            }
+            view.innerHTML = favorites.map((item, i) => `
+              <div class="fav-item">
+                <div>
+                  <div class="fav-de">${escapeHtml(item.de)}</div>
+                  <div class="fav-tr">${escapeHtml(item.tr)}</div>
+                </div>
+                <button class="del-btn" onclick="removeFav(${i})">Sil</button>
+              </div>
+            `).join("");
+          }
+
+          function removeFav(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            updateFavCount();
+            renderFavs();
+          }
+
+          function showTab(tab) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            if (tab === "story") {
+              document.getElementById("storySelector").style.display = "flex";
+              document.getElementById("storyView").style.display = "block";
+              document.getElementById("favsView").style.display = "none";
+              document.querySelectorAll(".tab-btn")[0].classList.add("active");
+            } else {
+              document.getElementById("storySelector").style.display = "none";
+              document.getElementById("storyView").style.display = "none";
+              document.getElementById("favsView").style.display = "block";
+              document.querySelectorAll(".tab-btn")[1].classList.add("active");
+              renderFavs();
+            }
+          }
+
+          const storyView = document.getElementById("storyView");
+          storyView.addEventListener("click", (e) => {
+            const target = e.target.closest(".word");
+            if (!target) return;
+            onWordClick(target, target.dataset.word || "");
+          });
+
+          renderStorySelector();
+          renderStory();
+    </script>
+  </body>
+</html>
