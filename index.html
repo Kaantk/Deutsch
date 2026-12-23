@@ -11,12 +11,43 @@
     <style>
       :root {
         --bg: #efe8d8;
+        --header-bg: rgba(239, 232, 216, 0.94);
         --text: #2c241b;
+        --heading: #241b12;
         --muted: #6b5e4c;
         --surface: #f8f3e6;
         --border: #dfd5c0;
         --accent: #8c4a27;
+        --accent-text: #6e3514;
         --highlight: #eadbc0;
+        --sentence-hl: #f3e2b3;
+        --reader-font-size: 20px;
+      }
+      body[data-theme="light"] {
+        --bg: #f6f7f9;
+        --header-bg: rgba(246, 247, 249, 0.94);
+        --text: #18181b;
+        --heading: #111827;
+        --muted: #52525b;
+        --surface: #ffffff;
+        --border: #e4e4e7;
+        --accent: #2563eb;
+        --accent-text: #1d4ed8;
+        --highlight: #dbeafe;
+        --sentence-hl: #fef9c3;
+      }
+      body[data-theme="dark"] {
+        --bg: #141416;
+        --header-bg: rgba(20, 20, 22, 0.94);
+        --text: #e7e5e4;
+        --heading: #fafaf9;
+        --muted: #a8a29e;
+        --surface: #1e1e22;
+        --border: #323238;
+        --accent: #d97706;
+        --accent-text: #fbbf24;
+        --highlight: rgba(217, 119, 6, 0.25);
+        --sentence-hl: rgba(251, 191, 36, 0.2);
       }
       * {
         box-sizing: border-box;
@@ -35,7 +66,7 @@
         position: sticky;
         top: 0;
         z-index: 50;
-        background: rgba(239, 232, 216, 0.94);
+        background: var(--header-bg);
         backdrop-filter: blur(8px);
         display: flex;
         justify-content: space-between;
@@ -73,19 +104,19 @@
         background: var(--surface);
         padding: 22px;
         border-radius: 14px;
-        border: 1px solid #e6dcc6;
-        box-shadow: 0 2px 14px rgba(62, 47, 28, 0.08);
+        border: 1px solid var(--border);
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06);
         font-family: Verdana, Geneva, sans-serif;
-        font-size: 20px;
+        font-size: var(--reader-font-size);
         font-weight: 500;
         -webkit-user-select: text;
         user-select: text;
       }
       .story-box h2 {
-        font-size: 21px;
+        font-size: calc(var(--reader-font-size) + 1px);
         margin-top: 28px;
         margin-bottom: 10px;
-        color: #241b12;
+        color: var(--heading);
         border-left: 4px solid var(--accent);
         padding-left: 10px;
       }
@@ -96,7 +127,7 @@
         text-indent: 1em;
       }
       .sentence.active-sentence {
-        background: #f3e2b3;
+        background: var(--sentence-hl);
         border-radius: 4px;
       }
       .word {
@@ -110,7 +141,7 @@
       .word:hover,
       .word.active-word {
         background: var(--highlight);
-        color: #6e3514;
+        color: var(--accent-text);
       }
       .popup {
         position: fixed;
@@ -276,13 +307,360 @@
         color: var(--text);
       }
       .story-pill.active .story-pill-title {
-        color: #6e3514;
+        color: var(--accent-text);
       }
       .story-pill-author {
         display: block;
         font-size: 12px;
         color: var(--muted);
         margin-top: 2px;
+      }
+      .story-pill-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .story-del-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-size: 14px;
+        cursor: pointer;
+        padding: 0 4px;
+        line-height: 1;
+      }
+      .story-del-btn:hover {
+        color: #dc2626;
+      }
+      .add-story-pill {
+        flex: 0 1 auto;
+        min-width: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px 16px;
+        border: 1.5px dashed var(--accent);
+        background: transparent;
+        color: var(--accent);
+        border-radius: 12px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition: background 0.15s;
+      }
+      .add-story-pill:hover {
+        background: var(--highlight);
+      }
+      /* Aa Okuma Ayarları */
+      .aa-btn {
+        padding: 7px 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 700;
+        touch-action: manipulation;
+      }
+      .aa-btn.active {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .aa-popover {
+        position: fixed;
+        top: 64px;
+        right: 16px;
+        width: 256px;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+        z-index: 130;
+        display: none;
+      }
+      .aa-popover.show {
+        display: block;
+      }
+      .aa-section {
+        margin-bottom: 12px;
+      }
+      .aa-section:last-child {
+        margin-bottom: 0;
+      }
+      .aa-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .aa-size-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .aa-size-btn {
+        flex: 1;
+        padding: 7px 0;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .aa-size-val {
+        min-width: 52px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .aa-theme-row {
+        display: flex;
+        gap: 6px;
+      }
+      .aa-theme-btn {
+        flex: 1;
+        padding: 8px 6px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .aa-theme-btn[data-t="sepia"] {
+        background: #f8f3e6;
+        color: #2c241b;
+      }
+      .aa-theme-btn[data-t="light"] {
+        background: #ffffff;
+        color: #18181b;
+      }
+      .aa-theme-btn[data-t="dark"] {
+        background: #1e1e22;
+        color: #fafaf9;
+      }
+      .aa-theme-btn.active {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      /* Modal (+ Hikaye Ekle) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.52);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        z-index: 200;
+      }
+      .modal-backdrop.show {
+        display: flex;
+      }
+      .modal-card {
+        width: 100%;
+        max-width: 520px;
+        max-height: 90vh;
+        overflow-y: auto;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .modal-header h3 {
+        margin: 0;
+        font-size: 17px;
+      }
+      .modal-close {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 2px 6px;
+      }
+      .form-group {
+        margin-bottom: 12px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: var(--muted);
+      }
+      .form-input,
+      .form-textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .form-textarea {
+        min-height: 170px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+      .form-error {
+        color: #dc2626;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: none;
+      }
+      .primary-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        width: 100%;
+      }
+      .file-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .file-upload-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        cursor: pointer;
+      }
+      /* Favoriler Flashcard / Quiz */
+      .fav-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .fav-mode-group {
+        display: flex;
+        gap: 6px;
+      }
+      .fav-mode-btn {
+        padding: 7px 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .fav-mode-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .quiz-wrap {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .quiz-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 10px;
+        font-weight: 600;
+      }
+      .flashcard {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 28px 20px;
+        text-align: center;
+        min-height: 200px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+        user-select: none;
+      }
+      .flashcard-de {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--heading);
+        word-break: break-word;
+      }
+      .flashcard-tr {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--accent);
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+        width: 100%;
+      }
+      .flashcard-hint {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .quiz-speak-btn {
+        background: var(--highlight);
+        color: var(--accent-text);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .quiz-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .quiz-btn-again {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #fca5a5;
+        background: #fee2e2;
+        color: #b91c1c;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .quiz-btn-know {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        border: 1px solid #86efac;
+        background: #dcfce7;
+        color: #15803d;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
       }
     </style>
   </head>
@@ -296,8 +674,95 @@
         <button class="tab-btn" onclick="showTab('favs')">
           Favoriler (<span id="favCount">0</span>)
         </button>
+        <button
+          id="aaBtn"
+          class="aa-btn"
+          type="button"
+          title="Okuma Ayarları"
+          onclick="toggleAaMenu(event)"
+        >
+          Aa
+        </button>
       </div>
     </header>
+
+    <div id="aaPopover" class="aa-popover">
+      <div class="aa-section">
+        <div class="aa-label">Yazı Boyutu</div>
+        <div class="aa-size-row">
+          <button class="aa-size-btn" type="button" onclick="changeFontSize(-2)">
+            A-
+          </button>
+          <span id="aaSizeVal" class="aa-size-val">20px</span>
+          <button class="aa-size-btn" type="button" onclick="changeFontSize(2)">
+            A+
+          </button>
+        </div>
+      </div>
+      <div class="aa-section">
+        <div class="aa-label">Tema</div>
+        <div class="aa-theme-row">
+          <button class="aa-theme-btn" data-t="sepia" type="button" onclick="setTheme('sepia')">
+            Kitap
+          </button>
+          <button class="aa-theme-btn" data-t="light" type="button" onclick="setTheme('light')">
+            Açık
+          </button>
+          <button class="aa-theme-btn" data-t="dark" type="button" onclick="setTheme('dark')">
+            Gece
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="addStoryModal" class="modal-backdrop" onclick="onModalBackdropClick(event)">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modalTitle">Yönetici Girişi</h3>
+          <button class="modal-close" type="button" onclick="closeAddStoryModal()">✕</button>
+        </div>
+
+        <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label for="adminUser">Kullanıcı Adı</label>
+            <input id="adminUser" class="form-input" type="text" autocomplete="username" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPass">Şifre</label>
+            <input id="adminPass" class="form-input" type="password" autocomplete="current-password" required />
+          </div>
+          <div id="adminError" class="form-error">Kullanıcı adı veya şifre hatalı.</div>
+          <button class="primary-btn" type="submit">Giriş Yap</button>
+        </form>
+
+        <form id="newStoryForm" style="display: none" onsubmit="handleSaveStory(event)">
+          <div class="form-group">
+            <label for="newStoryTitle">Hikaye Başlığı</label>
+            <input id="newStoryTitle" class="form-input" type="text" placeholder="Örn: Der kleine Prinz" required />
+          </div>
+          <div class="form-group">
+            <label for="newStoryAuthor">Yazar</label>
+            <input id="newStoryAuthor" class="form-input" type="text" placeholder="Örn: Antoine de Saint-Exupéry" />
+          </div>
+          <div class="form-group">
+            <div class="file-row">
+              <label for="newStoryText" style="margin: 0">Hikaye Metni</label>
+              <label class="file-upload-label">
+                .txt Yükle
+                <input type="file" accept=".txt,text/plain" style="display: none" onchange="loadStoryTxtFile(event)" />
+              </label>
+            </div>
+            <textarea
+              id="newStoryText"
+              class="form-textarea"
+              placeholder="Bölüm başlıkları için satır başına ## koyabilir, paragrafları boş satırla ayırabilirsin."
+              required
+            ></textarea>
+          </div>
+          <button class="primary-btn" type="submit">Hikayeyi Kaydet</button>
+        </form>
+      </div>
+    </div>
 
     <button id="selectionBtn" type="button">
       Seçimi Çevir
@@ -475,8 +940,19 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           ];
 
+          let customStories = [];
+          try {
+            customStories = JSON.parse(localStorage.getItem("de_custom_stories") || "[]");
+          } catch (e) {
+            customStories = [];
+          }
+
+          function getAllStories() {
+            return [...stories, ...customStories];
+          }
+
           let activeStoryId = localStorage.getItem("de_active_story") || stories[0].id;
-          if (!stories.some(s => s.id === activeStoryId)) {
+          if (!getAllStories().some(s => s.id === activeStoryId)) {
             activeStoryId = stories[0].id;
           }
 
@@ -513,7 +989,191 @@ Das ist wichtig, damit man sich selbst bleibt.`
           };
 
           let currentItem = { de: "", tr: "" };
-          let favorites = JSON.parse(localStorage.getItem("de_favs") || "[]");
+          let favorites = [];
+          try {
+            favorites = JSON.parse(localStorage.getItem("de_favs") || "[]");
+          } catch (e) {
+            favorites = [];
+          }
+
+          // 1. Çeviri Önbelleği (Cache)
+          let transCache = {};
+          try {
+            transCache = JSON.parse(localStorage.getItem("de_trans_cache") || "{}");
+          } catch (e) {
+            transCache = {};
+          }
+
+          function saveTransCache() {
+            try {
+              localStorage.setItem("de_trans_cache", JSON.stringify(transCache));
+            } catch (e) {}
+          }
+
+          // 2. Hızlı Okuma Ayarları (Aa Menüsü)
+          let readerPrefs = { fontSize: 20, theme: "sepia" };
+          try {
+            const savedPrefs = JSON.parse(localStorage.getItem("de_reader_prefs") || "null");
+            if (savedPrefs) readerPrefs = { ...readerPrefs, ...savedPrefs };
+          } catch (e) {}
+
+          function applyReaderPrefs() {
+            const size = Math.min(26, Math.max(16, Number(readerPrefs.fontSize) || 20));
+            readerPrefs.fontSize = size;
+            document.documentElement.style.setProperty("--reader-font-size", size + "px");
+            document.getElementById("aaSizeVal").textContent = size + "px";
+
+            const theme = ["sepia", "light", "dark"].includes(readerPrefs.theme) ? readerPrefs.theme : "sepia";
+            readerPrefs.theme = theme;
+            if (theme === "sepia") {
+              document.body.removeAttribute("data-theme");
+            } else {
+              document.body.setAttribute("data-theme", theme);
+            }
+            document.querySelectorAll(".aa-theme-btn").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.t === theme);
+            });
+            try {
+              localStorage.setItem("de_reader_prefs", JSON.stringify(readerPrefs));
+            } catch (e) {}
+          }
+
+          function toggleAaMenu(e) {
+            e.stopPropagation();
+            const pop = document.getElementById("aaPopover");
+            const btn = document.getElementById("aaBtn");
+            const show = !pop.classList.contains("show");
+            pop.classList.toggle("show", show);
+            btn.classList.toggle("active", show);
+          }
+
+          function changeFontSize(delta) {
+            readerPrefs.fontSize = Math.min(26, Math.max(16, readerPrefs.fontSize + delta));
+            applyReaderPrefs();
+          }
+
+          function setTheme(theme) {
+            readerPrefs.theme = theme;
+            applyReaderPrefs();
+          }
+
+          document.addEventListener("click", (e) => {
+            const pop = document.getElementById("aaPopover");
+            const btn = document.getElementById("aaBtn");
+            if (pop.classList.contains("show") && !pop.contains(e.target) && e.target !== btn) {
+              pop.classList.remove("show");
+              btn.classList.remove("active");
+            }
+          });
+
+          // 3. Uygulama İçinden "+ Hikaye Ekle" (Admin Girişi)
+          let isAdminAuthenticated = sessionStorage.getItem("de_admin_ok") === "1";
+
+          function openAddStoryModal() {
+            const modal = document.getElementById("addStoryModal");
+            const loginForm = document.getElementById("adminLoginForm");
+            const storyForm = document.getElementById("newStoryForm");
+            const titleEl = document.getElementById("modalTitle");
+            document.getElementById("adminError").style.display = "none";
+
+            if (isAdminAuthenticated) {
+              titleEl.textContent = "Yeni Hikaye Ekle";
+              loginForm.style.display = "none";
+              storyForm.style.display = "block";
+              document.getElementById("newStoryTitle").focus();
+            } else {
+              titleEl.textContent = "Yönetici Girişi";
+              loginForm.reset();
+              loginForm.style.display = "block";
+              storyForm.style.display = "none";
+              setTimeout(() => document.getElementById("adminUser").focus(), 50);
+            }
+            modal.classList.add("show");
+          }
+
+          function closeAddStoryModal() {
+            document.getElementById("addStoryModal").classList.remove("show");
+          }
+
+          function onModalBackdropClick(e) {
+            if (e.target.id === "addStoryModal") {
+              closeAddStoryModal();
+            }
+          }
+
+          function handleAdminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("adminUser").value.trim();
+            const pass = document.getElementById("adminPass").value;
+            const err = document.getElementById("adminError");
+
+            if (user === "admin" && pass === "145328") {
+              isAdminAuthenticated = true;
+              sessionStorage.setItem("de_admin_ok", "1");
+              err.style.display = "none";
+              document.getElementById("modalTitle").textContent = "Yeni Hikaye Ekle";
+              document.getElementById("adminLoginForm").style.display = "none";
+              document.getElementById("newStoryForm").style.display = "block";
+              document.getElementById("newStoryTitle").focus();
+            } else {
+              err.style.display = "block";
+            }
+          }
+
+          function loadStoryTxtFile(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              const content = String(reader.result || "").trim();
+              document.getElementById("newStoryText").value = content;
+              const titleInput = document.getElementById("newStoryTitle");
+              if (!titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.txt$/i, "");
+              }
+            };
+            reader.readAsText(file, "UTF-8");
+            e.target.value = "";
+          }
+
+          function handleSaveStory(e) {
+            e.preventDefault();
+            const title = document.getElementById("newStoryTitle").value.trim();
+            const author = document.getElementById("newStoryAuthor").value.trim() || "Özel Hikaye";
+            const text = document.getElementById("newStoryText").value.trim();
+            if (!title || !text) return;
+
+            const newStory = {
+              id: "custom_" + Date.now(),
+              title,
+              author,
+              text,
+              isCustom: true
+            };
+            customStories.push(newStory);
+            localStorage.setItem("de_custom_stories", JSON.stringify(customStories));
+
+            document.getElementById("newStoryForm").reset();
+            closeAddStoryModal();
+            selectStory(newStory.id);
+          }
+
+          function deleteCustomStory(e, id) {
+            e.stopPropagation();
+            if (!isAdminAuthenticated) {
+              openAddStoryModal();
+              return;
+            }
+            if (!confirm("Bu hikayeyi silmek istediğine emin misin?")) return;
+            customStories = customStories.filter(s => s.id !== id);
+            localStorage.setItem("de_custom_stories", JSON.stringify(customStories));
+            if (activeStoryId === id) {
+              activeStoryId = stories[0].id;
+              localStorage.setItem("de_active_story", activeStoryId);
+            }
+            renderStorySelector();
+            renderStory();
+          }
 
           function escapeHtml(str) {
             return str
@@ -534,16 +1194,24 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
           function renderStorySelector() {
             const selector = document.getElementById("storySelector");
-            selector.innerHTML = stories.map(s => `
+            const allStories = getAllStories();
+            const pillsHtml = allStories.map(s => `
               <button class="story-pill ${s.id === activeStoryId ? "active" : ""}" onclick="selectStory('${s.id}')">
-                <span class="story-pill-title">${escapeHtml(s.title)}</span>
+                <div class="story-pill-top">
+                  <span class="story-pill-title">${escapeHtml(s.title)}</span>
+                  ${s.isCustom ? `<span class="story-del-btn" title="Hikayeyi Sil" onclick="deleteCustomStory(event, '${s.id}')">✕</span>` : ""}
+                </div>
                 <span class="story-pill-author">${escapeHtml(s.author)}</span>
               </button>
             `).join("");
+            selector.innerHTML = pillsHtml + `
+              <button class="add-story-pill" type="button" onclick="openAddStoryModal()">
+                + Hikaye Ekle
+              </button>
+            `;
           }
 
           function selectStory(id) {
-            if (activeStoryId === id) return;
             activeStoryId = id;
             localStorage.setItem("de_active_story", id);
             closePopup();
@@ -583,7 +1251,8 @@ Das ist wichtig, damit man sich selbst bleibt.`
           let hideSelTimer = null;
 
           function renderStory() {
-            const story = stories.find(s => s.id === activeStoryId) || stories[0];
+            const allStories = getAllStories();
+            const story = allStories.find(s => s.id === activeStoryId) || allStories[0];
             document.getElementById("headerTitle").textContent = story.title;
             document.title = `${story.title} — Deutsch Okuyucu`;
 
@@ -628,10 +1297,12 @@ Das ist wichtig, damit man sich selbst bleibt.`
             const key = word.toLowerCase();
             if (localDict[key]) {
               setPopupMeaning(word, localDict[key], "Yerel sözlük");
+            } else if (transCache[key]) {
+              setPopupMeaning(word, transCache[key], "Önbellek");
             } else {
-              const tr = await fetchTranslation(word);
+              const res = await fetchTranslation(word);
               if (currentItem.de === word) {
-                setPopupMeaning(word, tr, "Çevrimiçi çeviri");
+                setPopupMeaning(word, res.text, res.fromCache ? "Önbellek" : "Çevrimiçi çeviri");
               }
             }
           }
@@ -645,20 +1316,30 @@ Das ist wichtig, damit man sich selbst bleibt.`
             currentSentenceEl.classList.add("active-sentence");
             openPopup(sentence, "Cümle çevriliyor...", false);
 
-            const tr = await fetchTranslation(sentence);
+            const res = await fetchTranslation(sentence);
             if (currentItem.de === sentence) {
-              setPopupMeaning(sentence, tr, "Cümle çevirisi");
+              setPopupMeaning(sentence, res.text, res.fromCache ? "Cümle çevirisi (Önbellek)" : "Cümle çevirisi");
             }
           }
 
           async function fetchTranslation(text) {
+            const cacheKey = text.trim().toLowerCase();
+            if (transCache[cacheKey]) {
+              return { text: transCache[cacheKey], fromCache: true };
+            }
             try {
               const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=de|tr`;
               const res = await fetch(url);
               const data = await res.json();
-              return data.responseData?.translatedText || "Çeviri bulunamadı";
+              const translated = data.responseData?.translatedText;
+              if (translated) {
+                transCache[cacheKey] = translated;
+                saveTransCache();
+                return { text: translated, fromCache: false };
+              }
+              return { text: "Çeviri bulunamadı", fromCache: false };
             } catch (e) {
-              return "Çeviri servisine ulaşılamadı";
+              return { text: "Çeviri servisine ulaşılamadı", fromCache: false };
             }
           }
 
@@ -711,9 +1392,9 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
             clearHighlights();
             openPopup(sel, "Seçili metin çevriliyor...", false);
-            const tr = await fetchTranslation(sel);
+            const res = await fetchTranslation(sel);
             if (currentItem.de === sel) {
-              setPopupMeaning(sel, tr, "Seçili metin çevirisi");
+              setPopupMeaning(sel, res.text, res.fromCache ? "Seçili metin (Önbellek)" : "Seçili metin çevirisi");
             }
           }
 
@@ -739,13 +1420,17 @@ Das ist wichtig, damit man sich selbst bleibt.`
             clearHighlights();
           }
 
-          function speakCurrent() {
-            if (!currentItem.de) return;
-            const u = new SpeechSynthesisUtterance(currentItem.de);
+          function speakText(text) {
+            if (!text || !("speechSynthesis" in window)) return;
+            const u = new SpeechSynthesisUtterance(text);
             u.lang = "de-DE";
             u.rate = 0.9;
             speechSynthesis.cancel();
             speechSynthesis.speak(u);
+          }
+
+          function speakCurrent() {
+            speakText(currentItem.de);
           }
 
           function toggleFav() {
@@ -771,21 +1456,136 @@ Das ist wichtig, damit man sich selbst bleibt.`
             document.getElementById("favCount").textContent = favorites.length;
           }
 
+          // 4. Favorilerden Flashcard / Mini Quiz
+          let favMode = "list";
+          let quizQueue = [];
+          let quizKnownCount = 0;
+          let quizTotalCount = 0;
+          let quizRevealed = false;
+
+          function setFavMode(mode) {
+            favMode = mode;
+            if (mode === "quiz") {
+              startQuiz(false);
+            } else {
+              renderFavs();
+            }
+          }
+
+          function startQuiz(shuffle = true) {
+            quizQueue = favorites.map(f => ({ ...f }));
+            if (shuffle) {
+              for (let i = quizQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [quizQueue[i], quizQueue[j]] = [quizQueue[j], quizQueue[i]];
+              }
+            }
+            quizKnownCount = 0;
+            quizTotalCount = quizQueue.length;
+            quizRevealed = false;
+            renderFavs();
+          }
+
+          function revealQuizCard() {
+            if (quizRevealed) return;
+            quizRevealed = true;
+            renderFavs();
+          }
+
+          function answerQuiz(known) {
+            if (quizQueue.length === 0) return;
+            const current = quizQueue.shift();
+            if (known) {
+              quizKnownCount++;
+            } else {
+              quizQueue.push(current);
+            }
+            quizRevealed = false;
+            renderFavs();
+          }
+
+          function speakQuizCard(e) {
+            e.stopPropagation();
+            if (quizQueue[0]) speakText(quizQueue[0].de);
+          }
+
           function renderFavs() {
             const view = document.getElementById("favsView");
             if (favorites.length === 0) {
               view.innerHTML = `<p class="empty">Henüz favori kelime eklemedin.</p>`;
               return;
             }
-            view.innerHTML = favorites.map((item, i) => `
-              <div class="fav-item">
-                <div>
-                  <div class="fav-de">${escapeHtml(item.de)}</div>
-                  <div class="fav-tr">${escapeHtml(item.tr)}</div>
+
+            const toolbar = `
+              <div class="fav-toolbar">
+                <div class="fav-mode-group">
+                  <button class="fav-mode-btn ${favMode === "list" ? "active" : ""}" onclick="setFavMode('list')">
+                    Liste (${favorites.length})
+                  </button>
+                  <button class="fav-mode-btn ${favMode === "quiz" ? "active" : ""}" onclick="setFavMode('quiz')">
+                    Kartla Tekrar
+                  </button>
                 </div>
-                <button class="del-btn" onclick="removeFav(${i})">Sil</button>
+                ${favMode === "quiz" ? `<button class="fav-mode-btn" onclick="startQuiz(true)">Karıştır</button>` : ""}
               </div>
-            `).join("");
+            `;
+
+            if (favMode === "list") {
+              view.innerHTML = toolbar + favorites.map((item, i) => `
+                <div class="fav-item">
+                  <div>
+                    <div class="fav-de">${escapeHtml(item.de)}</div>
+                    <div class="fav-tr">${escapeHtml(item.tr)}</div>
+                  </div>
+                  <button class="del-btn" onclick="removeFav(${i})">Sil</button>
+                </div>
+              `).join("");
+              return;
+            }
+
+            if (quizQueue.length === 0) {
+              view.innerHTML = toolbar + `
+                <div class="quiz-wrap">
+                  <div class="flashcard" style="cursor: default">
+                    <div class="flashcard-de">Tebrikler!</div>
+                    <div class="flashcard-hint">Tüm favori kelimeleri (${quizTotalCount}) tekrar ettin.</div>
+                    <button class="primary-btn" style="max-width: 240px; margin-top: 8px" onclick="startQuiz(true)">
+                      Karıştırıp Yeniden Başla
+                    </button>
+                  </div>
+                </div>
+              `;
+              return;
+            }
+
+            const card = quizQueue[0];
+            view.innerHTML = toolbar + `
+              <div class="quiz-wrap">
+                <div class="quiz-meta">
+                  <span>Kalan: ${quizQueue.length}</span>
+                  <span>Bildiğin: ${quizKnownCount} / ${quizTotalCount}</span>
+                </div>
+                <div class="flashcard" onclick="revealQuizCard()">
+                  <div class="flashcard-de">${escapeHtml(card.de)}</div>
+                  <button class="quiz-speak-btn" type="button" onclick="speakQuizCard(event)">🔊 Dinle</button>
+                  ${
+                    quizRevealed
+                      ? `<div class="flashcard-tr">${escapeHtml(card.tr)}</div>`
+                      : `<div class="flashcard-hint">Çeviriyi görmek için karta dokun</div>`
+                  }
+                </div>
+                ${
+                  quizRevealed
+                    ? `
+                      <div class="quiz-actions">
+                        <button class="quiz-btn-again" type="button" onclick="answerQuiz(false)">Tekrar Sor</button>
+                        <button class="quiz-btn-know" type="button" onclick="answerQuiz(true)">Biliyorum ✓</button>
+                      </div>
+                    `
+                    : ""
+                }
+              </div>
+            `;
           }
 
           function removeFav(index) {
@@ -807,7 +1607,11 @@ Das ist wichtig, damit man sich selbst bleibt.`
               document.getElementById("storyView").style.display = "none";
               document.getElementById("favsView").style.display = "block";
               document.querySelectorAll(".tab-btn")[1].classList.add("active");
-              renderFavs();
+              if (favMode === "quiz" && quizQueue.length === 0 && favorites.length > 0) {
+                startQuiz(false);
+              } else {
+                renderFavs();
+              }
             }
           }
 
@@ -818,6 +1622,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
             onWordClick(target, target.dataset.word || "");
           });
 
+          applyReaderPrefs();
           renderStorySelector();
           renderStory();
     </script>
