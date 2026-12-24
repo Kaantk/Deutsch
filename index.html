@@ -22,6 +22,11 @@
         --highlight: #eadbc0;
         --sentence-hl: #f3e2b3;
         --reader-font-size: 20px;
+        --art-der: #1d4ed8;
+        --art-die: #be185d;
+        --art-das: #15803d;
+        --art-derdie: #c2410c;
+        --art-pl: #7c3aed;
       }
       body[data-theme="light"] {
         --bg: #f6f7f9;
@@ -35,6 +40,11 @@
         --accent-text: #1d4ed8;
         --highlight: #dbeafe;
         --sentence-hl: #fef9c3;
+        --art-der: #2563eb;
+        --art-die: #db2777;
+        --art-das: #16a34a;
+        --art-derdie: #d97706;
+        --art-pl: #7c3aed;
       }
       body[data-theme="dark"] {
         --bg: #141416;
@@ -48,6 +58,11 @@
         --accent-text: #fbbf24;
         --highlight: rgba(217, 119, 6, 0.25);
         --sentence-hl: rgba(251, 191, 36, 0.2);
+        --art-der: #60a5fa;
+        --art-die: #f472b6;
+        --art-das: #4ade80;
+        --art-derdie: #fbbf24;
+        --art-pl: #c084fc;
       }
       * {
         box-sizing: border-box;
@@ -71,6 +86,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 16px;
         border-bottom: 1px solid var(--border);
@@ -82,8 +98,9 @@
       }
       .tabs {
         display: flex;
-        gap: 8px;
-        flex-shrink: 0;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
       }
       .tab-btn {
         padding: 7px 12px;
@@ -1063,6 +1080,269 @@
         opacity: 0.45;
         cursor: not-allowed;
       }
+      /* A2 Kelime Listesi */
+      .vocab-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+      .vocab-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .vocab-title-wrap h2 {
+        margin: 0;
+        font-size: 18px;
+        color: var(--heading);
+      }
+      .vocab-subtitle {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .vocab-progress-bar {
+        height: 7px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        overflow: hidden;
+        margin-bottom: 12px;
+      }
+      .vocab-progress-fill {
+        height: 100%;
+        background: #16a34a;
+        border-radius: 999px;
+        transition: width 0.25s ease;
+      }
+      .vocab-legend {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 12px;
+      }
+      .art-der {
+        color: var(--art-der);
+      }
+      .art-die {
+        color: var(--art-die);
+      }
+      .art-das {
+        color: var(--art-das);
+      }
+      .art-derdie {
+        color: var(--art-derdie);
+      }
+      .art-pl {
+        color: var(--art-pl);
+      }
+      .vocab-search-wrap {
+        position: relative;
+        margin-bottom: 10px;
+      }
+      .vocab-search-input {
+        width: 100%;
+        padding: 10px 38px 10px 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+      }
+      .vocab-search-input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      .vocab-search-clear {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-size: 16px;
+        cursor: pointer;
+        padding: 4px 6px;
+        display: none;
+      }
+      .vocab-filter-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+      }
+      .vocab-chip {
+        padding: 5px 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .vocab-chip.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .vocab-chip.active span {
+        color: #fff;
+      }
+      .vocab-alpha-bar {
+        display: flex;
+        gap: 4px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .vocab-alpha-btn {
+        min-width: 30px;
+        padding: 5px 7px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+      }
+      .vocab-alpha-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .vocab-meta-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+      .vocab-letter-group {
+        margin-bottom: 16px;
+      }
+      .vocab-letter-header {
+        background: var(--accent);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        padding: 6px 14px;
+        border-radius: 10px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .vocab-letter-count {
+        font-size: 12px;
+        font-weight: 600;
+        opacity: 0.9;
+      }
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 8px;
+      }
+      .vocab-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        transition: border-color 0.12s, background 0.12s;
+      }
+      .vocab-card:hover {
+        border-color: var(--accent);
+      }
+      .vocab-card.is-learned {
+        background: rgba(22, 163, 74, 0.08);
+        border-color: rgba(22, 163, 74, 0.35);
+      }
+      .vocab-card-body {
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+      .vocab-de {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.35;
+        word-break: break-word;
+      }
+      .vocab-art {
+        font-weight: 800;
+        margin-right: 4px;
+      }
+      .vocab-tr {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.35;
+        margin-top: 2px;
+      }
+      .vocab-card-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .vocab-mini-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        touch-action: manipulation;
+      }
+      .vocab-mini-btn:hover {
+        border-color: var(--accent);
+      }
+      .vocab-mini-btn.fav-active {
+        color: #d97706;
+        border-color: #d97706;
+        background: var(--highlight);
+      }
+      .vocab-quiz-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      @media (max-width: 520px) {
+        .vocab-grid {
+          grid-template-columns: 1fr;
+        }
+        .tab-btn {
+          padding: 6px 9px;
+          font-size: 12px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1084,6 +1364,9 @@
         </button>
         <button class="tab-btn" data-tab="telc" onclick="showTab('telc')">
           Telc A2
+        </button>
+        <button class="tab-btn" data-tab="vocab" onclick="showTab('vocab')">
+          A2 Kelimeler
         </button>
         <button class="tab-btn" data-tab="favs" onclick="showTab('favs')">
           Favoriler (<span id="favCount">0</span>)
@@ -1250,6 +1533,69 @@
           📝 Sınav Sorularını Çöz
         </button>
       </div>
+    </div>
+
+    <div id="vocabView" style="display: none">
+      <div class="vocab-panel">
+        <div class="vocab-top-row">
+          <div class="vocab-title-wrap">
+            <h2>Almanca A2 Kelime Listesi</h2>
+            <div id="vocabProgressText" class="vocab-subtitle"></div>
+          </div>
+          <div class="fav-mode-group">
+            <button id="vocabModeListBtn" class="fav-mode-btn active" type="button" onclick="setVocabMode('list')">
+              Liste
+            </button>
+            <button id="vocabModeQuizBtn" class="fav-mode-btn" type="button" onclick="setVocabMode('quiz')">
+              Kartla Tekrar
+            </button>
+          </div>
+        </div>
+        <div class="vocab-progress-bar">
+          <div id="vocabProgressFill" class="vocab-progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="vocab-legend">
+          <span class="art-der">● der</span>
+          <span class="art-die">● die</span>
+          <span class="art-das">● das</span>
+          <span class="art-derdie">● der/die</span>
+          <span class="art-pl">● die (Pl.)</span>
+        </div>
+        <div class="vocab-search-wrap">
+          <input
+            id="vocabSearchInput"
+            class="vocab-search-input"
+            type="text"
+            placeholder="Almanca veya Türkçe kelime ara... (örn: Antrag, sınav, der)"
+            oninput="onVocabSearchInput(this.value)"
+          />
+          <button
+            id="vocabSearchClear"
+            class="vocab-search-clear"
+            type="button"
+            title="Temizle"
+            onclick="clearVocabSearch()"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="vocabArticleFilters" class="vocab-filter-row">
+          <button class="vocab-chip active" data-art="all" type="button" onclick="setVocabArticleFilter('all')">Tümü</button>
+          <button class="vocab-chip" data-art="der" type="button" onclick="setVocabArticleFilter('der')"><span class="art-der">der</span></button>
+          <button class="vocab-chip" data-art="die" type="button" onclick="setVocabArticleFilter('die')"><span class="art-die">die</span></button>
+          <button class="vocab-chip" data-art="das" type="button" onclick="setVocabArticleFilter('das')"><span class="art-das">das</span></button>
+          <button class="vocab-chip" data-art="der/die" type="button" onclick="setVocabArticleFilter('der/die')"><span class="art-derdie">der/die</span></button>
+          <button class="vocab-chip" data-art="die (Pl.)" type="button" onclick="setVocabArticleFilter('die (Pl.)')"><span class="art-pl">die (Pl.)</span></button>
+          <button class="vocab-chip" data-art="none" type="button" onclick="setVocabArticleFilter('none')">Artikelsiz</button>
+        </div>
+        <div id="vocabStatusFilters" class="vocab-filter-row">
+          <button class="vocab-chip active" data-status="all" type="button" onclick="setVocabStatusFilter('all')">Tüm Durumlar</button>
+          <button class="vocab-chip" data-status="todo" type="button" onclick="setVocabStatusFilter('todo')">Öğrenilmedi</button>
+          <button class="vocab-chip" data-status="done" type="button" onclick="setVocabStatusFilter('done')">Öğrenildi ✓</button>
+        </div>
+        <div id="vocabAlphaBar" class="vocab-alpha-bar"></div>
+      </div>
+      <div id="vocabContent"></div>
     </div>
 
     <div id="favsView" style="display: none"></div>
@@ -1804,12 +2150,20 @@ Das ist wichtig, damit man sich selbst bleibt.`
             openPopup(word, "Çevriliyor...", Boolean(currentSentenceEl), Boolean(sentenceText && sentenceText.includes(" ")));
 
             const key = word.toLowerCase();
+            const a2Match = !localDict[key] ? findA2Lookup(key) : null;
             const wordPromise = localDict[key]
               ? Promise.resolve({ text: localDict[key], note: "Yerel sözlük" })
-              : fetchTranslation(word).then(res => ({
-                  text: res.text,
-                  note: res.fromCache ? "Önbellek" : "Çevrimiçi çeviri"
-                }));
+              : a2Match
+                ? Promise.resolve({
+                    text: a2Match.tr,
+                    note: a2Match.art
+                      ? `A2 Kelime Listesi (${a2Match.art} ${a2Match.word})`
+                      : "A2 Kelime Listesi"
+                  })
+                : fetchTranslation(word).then(res => ({
+                    text: res.text,
+                    note: res.fromCache ? "Önbellek" : "Çevrimiçi çeviri"
+                  }));
 
             const sentencePromise = sentenceText && sentenceText.includes(" ")
               ? fetchTranslation(sentenceText)
@@ -2495,13 +2849,14 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           ];
 
           // İlerleme ve Çözüldü İşaretleme (localStorage)
-          let progress = { telc: {}, stories: {} };
+          let progress = { telc: {}, stories: {}, vocab: {} };
           try {
             const savedProg = JSON.parse(localStorage.getItem("de_progress_v1") || "null");
             if (savedProg && typeof savedProg === "object") {
               progress = {
                 telc: savedProg.telc || {},
-                stories: savedProg.stories || {}
+                stories: savedProg.stories || {},
+                vocab: savedProg.vocab || {}
               };
             }
           } catch (e) {}
@@ -2639,10 +2994,12 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             const allStories = getAllStories();
             const storiesDone = allStories.filter(s => isStoryDone(s.id)).length;
             const telcDone = telcExams.filter(e => isTelcDone(e.id)).length;
+            const vocabDone = a2Vocab.filter(v => isVocabLearned(v.id)).length;
 
             document.getElementById("drawerStats").innerHTML = `
-              <span>Hikayeler: ${storiesDone}/${allStories.length} okundu</span>
-              <span>Telc A2: ${telcDone}/${telcExams.length} çözüldü</span>
+              <span>Hikayeler: ${storiesDone}/${allStories.length}</span>
+              <span>Telc A2: ${telcDone}/${telcExams.length}</span>
+              <span>A2 Kelime: ${vocabDone}/${a2Vocab.length}</span>
             `;
 
             const matchesFilter = (done) => {
@@ -2731,7 +3088,27 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               </div>
             `;
 
-            document.getElementById("drawerBody").innerHTML = telcHtml + storiesHtml;
+            const vocabQuickHtml = `
+              <div class="drawer-group">
+                <div class="drawer-group-title">
+                  <span>🔤 Almanca A2 Kelime Listesi</span>
+                  <span>${vocabDone}/${a2Vocab.length}</span>
+                </div>
+                <div class="drawer-item ${activeTab === "vocab" ? "active" : ""}" onclick="pickVocabFromDrawer()">
+                  <div class="drawer-item-info">
+                    <span class="drawer-item-title">A2 Kelime Listesi &amp; Kartlar</span>
+                    <span class="drawer-item-meta">A–Z · ${a2Vocab.length} kelime · ${vocabDone} öğrenildi</span>
+                  </div>
+                </div>
+              </div>
+            `;
+
+            document.getElementById("drawerBody").innerHTML = vocabQuickHtml + telcHtml + storiesHtml;
+          }
+
+          function pickVocabFromDrawer() {
+            closeDrawer();
+            showTab("vocab");
           }
 
           function pickStoryFromDrawer(id) {
@@ -2877,6 +3254,1477 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             container.innerHTML = exHtml + qHtml;
           }
 
+          // Almanca A2 Kelime Listesi
+          const a2VocabRaw = [
+            ["die","Abendkasse","akşam gişesi"],
+            ["","abfahren","hareket etmek, yola çıkmak"],
+            ["die","Abfahrt","kalkış, hareket"],
+            ["","abgeben","teslim etmek, vermek"],
+            ["","abheben","(para) çekmek"],
+            ["","abholen","gidip almak, karşılamak"],
+            ["das","Abitur (Abi)","lise bitirme sınavı / diploması"],
+            ["","ablegen","(sınav) vermek, bırakmak"],
+            ["","ablehnen","reddetmek"],
+            ["","ablesen","(sayaç) okumak"],
+            ["die","Ablesung","sayaç okuma"],
+            ["","abmelden","kaydını sildirmek, çıkış yapmak"],
+            ["die","Abmeldung","kayıt silme, çıkış"],
+            ["","abschalten","kapatmak, dinlenmek"],
+            ["","abschließen","kilitlemek, tamamlamak"],
+            ["der","Abschluss","mezuniyet, diploma"],
+            ["","absetzen","indirmek, (vergiden) düşmek"],
+            ["","abstellen","park etmek, bırakmak, kapatmak"],
+            ["die","Abteilung","bölüm, departman"],
+            ["die (Pl.)","Accessoires","aksesuarlar"],
+            ["","afrikanisch","Afrikalı, Afrika'ya özgü"],
+            ["","aggressiv","agresif, saldırgan"],
+            ["","ähnlich","benzer"],
+            ["die","Aktivität","aktivite, etkinlik"],
+            ["","aktuell","güncel"],
+            ["die","Akupunktur","akupunktur"],
+            ["","alle","hepsi, tümü"],
+            ["die","Alternative","alternatif, seçenek"],
+            ["das","Altglas","atık cam"],
+            ["das","Amt","resmi daire, makam"],
+            ["das","Amtsdeutsch","resmi daire Almancası"],
+            ["","anbieten","teklif etmek, sunmak"],
+            ["","ändern","değiştirmek"],
+            ["","anders","farklı, başka"],
+            ["","anerkannt","tanınmış, onaylı"],
+            ["der/die","Anfänger/in","yeni başlayan"],
+            ["","anfordern","talep etmek, istemek"],
+            ["","angeben","belirtmek, bildirmek"],
+            ["der/die","Angehörige","akraba, yakın"],
+            ["die","Angst","korku"],
+            ["","anhaben","giymiş olmak"],
+            ["","anklicken","tıklamak"],
+            ["","ankommen","varmak, ulaşmak"],
+            ["","ankreuzen","işaretlemek"],
+            ["die","Ankunft","varış"],
+            ["der","Anruf","telefon araması"],
+            ["der/die","Anrufer/in","arayan kişi"],
+            ["der","Anschluss","aktarma, bağlantı"],
+            ["der","Anschlusszug","aktarma treni"],
+            ["die","Anschrift","adres"],
+            ["der/die","Ansprechpartner/in","muhatap, ilgili kişi"],
+            ["der","Antrag","başvuru, dilekçe"],
+            ["der/die","Antragsteller/in","başvuru sahibi"],
+            ["die","Anweisung","talimat, yönerge"],
+            ["die","Apfelschorle","sodalı elma suyu"],
+            ["die","App","uygulama"],
+            ["der","Appetit","iştah"],
+            ["der/die","Arbeitgeber/in","işveren"],
+            ["die","Arbeitsagentur","iş bulma kurumu"],
+            ["der","Arbeitsauftrag","iş emri, görev"],
+            ["der","Arbeitsbeginn","işe başlama"],
+            ["die","Arbeitserlaubnis","çalışma izni"],
+            ["das","Arbeitslosengeld","işsizlik maaşı"],
+            ["der","Arbeitsplatz","iş yeri"],
+            ["der","Arbeitsschutz","iş güvenliği"],
+            ["die","Arbeitsvermittlung","iş bulma / aracılık"],
+            ["der","Arbeitsvertrag","iş sözleşmesi"],
+            ["die","Architektur","mimari"],
+            ["","ärgern","kızdırmak, sinirlendirmek"],
+            ["die","Armut","yoksulluk"],
+            ["","asiatisch","Asyalı, Asya'ya özgü"],
+            ["die","Aubergine","patlıcan"],
+            ["der","Aufenthalt","ikamet, kalış"],
+            ["die","Aufenthaltserlaubnis","oturma izni"],
+            ["","aufheben","saklamak, yerden kaldırmak"],
+            ["","aufhören","bırakmak, durmak, bitmek"],
+            ["die","Auflistung","listeleme, liste"],
+            ["","aufpassen","dikkat etmek"],
+            ["","aufrufen","çağırmak, (sayfa) açmak"],
+            ["","aufschließen","kilidini açmak"],
+            ["der","Aufzug","asansör"],
+            ["der","Ausbildungsplatz","mesleki eğitim yeri"],
+            ["","ausblenden","gizlemek"],
+            ["","ausdrucken","yazıcıdan çıkarmak"],
+            ["","ausfallen","iptal olmak, arızalanmak"],
+            ["der","Ausflug","gezi"],
+            ["","ausführen","yerine getirmek, gezdirmek"],
+            ["","ausgeben","(para) harcamak"],
+            ["","ausgezeichnet","mükemmel, harika"],
+            ["der","Ausgleich","denge, telafi"],
+            ["der","Aushilfsjob","geçici / ek iş"],
+            ["das","Ausland","yurt dışı"],
+            ["das","Ausländeramt","yabancılar dairesi"],
+            ["die","Ausländerbehörde","yabancılar makamı"],
+            ["","ausmachen","kapatmak, kararlaştırmak"],
+            ["","ausreichend","yeterli"],
+            ["die","Ausrüstung","ekipman, donanım"],
+            ["","aussehen","görünmek"],
+            ["der","Außendienst","saha hizmeti / dış görev"],
+            ["","außer","hariç, dışında"],
+            ["die","Aussicht","manzara, görünüm"],
+            ["","aussteigen","(araçtan) inmek"],
+            ["","aussuchen","seçmek"],
+            ["der","Ausweis","kimlik"],
+            ["","ausziehen","çıkarmak, (evden) taşınmak"],
+            ["der/die","Auszubildende (Azubi)","stajyer, çırak"],
+            ["das","Autofahren","araba kullanma"],
+            ["der","Automat","otomat"],
+            ["der","Autounfall","araba kazası"],
+            ["der","Babyartikel","bebek ürünü"],
+            ["der/die","Babysitter/in","bebek bakıcısı"],
+            ["der/die","Bäckereifachverkäufer/in","fırın satış elemanı"],
+            ["die (Pl.)","Badesachen","deniz / yüzme eşyaları"],
+            ["das","Bahnfahren","trenle yolculuk"],
+            ["der","Bahnsteig","peron"],
+            ["die","Band","müzik grubu"],
+            ["die","Bankkarte","banka kartı"],
+            ["der/die","Bankkaufmann/-frau","bankacı"],
+            ["die","Bankleitzahl","banka şube kodu"],
+            ["der","Bankschalter","banka gişesi"],
+            ["","bar","nakit"],
+            ["das","Bargeld","nakit para"],
+            ["","bargeldlos","nakitsiz"],
+            ["der","Bart","sakal"],
+            ["die","Basis","temel, esas"],
+            ["der","Basketball","basketbol"],
+            ["","basteln","el işi yapmak"],
+            ["","beachten","dikkate almak, uymak"],
+            ["","beantragen","başvurmak, talep etmek"],
+            ["","bearbeiten","işleme almak, düzenlemek"],
+            ["der/die","Beauftragte","görevli, yetkili"],
+            ["","bedanken","teşekkür etmek"],
+            ["","bedeuten","anlamına gelmek"],
+            ["","bedienen","hizmet etmek, kullanmak"],
+            ["","beeilen","acele etmek"],
+            ["","beenden","bitirmek, sonlandırmak"],
+            ["","befriedigend","tatmin edici, orta (not)"],
+            ["","begleichen","(fatura/borç) ödemek"],
+            ["","begründen","gerekçelendirmek"],
+            ["die","Begrüßung","selamlama, karşılama"],
+            ["die","Behandlung","tedavi, muamele"],
+            ["die","Behörde","resmi makam, daire"],
+            ["der","Beinbruch","bacak kırığı"],
+            ["die","Bekleidung","giyim, kıyafet"],
+            ["","belegen","(kurs) almak, belgelemek"],
+            ["der","Benutzername","kullanıcı adı"],
+            ["","beraten","danışmanlık yapmak, öğüt vermek"],
+            ["die","Beratung","danışmanlık"],
+            ["das","Beratungsgespräch","danışma görüşmesi"],
+            ["","berechnen","hesaplamak"],
+            ["der","Bereich","alan, bölge, kapsam"],
+            ["","bereit","hazır"],
+            ["","bereitstellen","hazır bulundurmak, sunmak"],
+            ["der","Bericht","rapor, haber"],
+            ["die","Berufsausbildung","mesleki eğitim"],
+            ["die","Berufsberatung","meslek danışmanlığı"],
+            ["das","Berufsfeld","meslek alanı"],
+            ["das","Berufsinformationszentrum","meslek bilgilendirme merkezi"],
+            ["das","Berufskolleg","meslek yüksekokulu / koleji"],
+            ["die","Berufsschule","meslek okulu"],
+            ["","berufstätig","çalışan, meslek sahibi"],
+            ["der","Berufswunsch","meslek hayali / isteği"],
+            ["die","Bescheinigung","belge, sertifika"],
+            ["die","Beschwerde","şikayet"],
+            ["","besichtigen","gezmek, (ev) görmek"],
+            ["","besonders","özellikle"],
+            ["","besprechen","görüşmek, tartışmak"],
+            ["die","Besprechung","toplantı, görüşme"],
+            ["das","Besteck","çatal bıçak takımı"],
+            ["","bestellen","sipariş etmek"],
+            ["die","Bestellnummer","sipariş numarası"],
+            ["die","Bestellung","sipariş"],
+            ["","bestimmt","kesinlikle, belirli"],
+            ["","betätigen","çalıştırmak, basmak"],
+            ["","betreffen","ilgilendirmek, etkilemek"],
+            ["","bewahren","korumak, saklamak"],
+            ["","bewegen","hareket ettirmek"],
+            ["der/die","Bewerber/in","başvuran, aday"],
+            ["der","Bezirk","ilçe, semt"],
+            ["der","BIC","banka tanımlama kodu (SWIFT)"],
+            ["","bieten","sunmak, teklif etmek"],
+            ["der","Bildschirm","ekran"],
+            ["der","Bildungsweg","eğitim yolu / geçmişi"],
+            ["die","Biologie","biyoloji"],
+            ["der","Biomüll","organik çöp"],
+            ["die","Biotonne","organik çöp kutusu"],
+            ["","bitten","rica etmek"],
+            ["der","Blick","bakış, manzara"],
+            ["","blond","sarışın"],
+            ["der","Boden","zemin, yer, toprak"],
+            ["der","Brand","yangın"],
+            ["die","Brandbekämpfung","yangınla mücadele"],
+            ["der","Brandfall","yangın durumu"],
+            ["der","Brandmelder","yangın alarmı / dedektörü"],
+            ["der","Brandschutz","yangın güvenliği"],
+            ["","braten","kızartmak"],
+            ["","brennen","yanmak"],
+            ["das","Brett","tahta, raf"],
+            ["der","Briefkasten","posta kutusu"],
+            ["die","Broschüre","broşür"],
+            ["","buchen","rezervasyon yapmak"],
+            ["die","Buchhaltung","muhasebe"],
+            ["","bummeln","vitrin gezmek, dolaşmak"],
+            ["das","Bundesland","eyalet"],
+            ["","bunt","renkli"],
+            ["die","Büroorganisation","ofis organizasyonu"],
+            ["das","Camping","kampçılık"],
+            ["der","Champignon","kültür mantarı"],
+            ["das","Chaos","kaos, karmaşa"],
+            ["","chatten","sohbet etmek (yazışmak)"],
+            ["die","Chemie","kimya"],
+            ["der","Chor","koro"],
+            ["der/die","Cousin/e","kuzen"],
+            ["die","Currywurst","köri soslu sosis"],
+            ["","dabei","bununla birlikte, yanında"],
+            ["","dagegen","buna karşılık, karşı"],
+            ["","daheim","evde"],
+            ["","damals","o zamanlar"],
+            ["die","Dame","hanımefendi, bayan"],
+            ["","damit","böylece, bununla"],
+            ["","danken","teşekkür etmek"],
+            ["","darin","içinde, bunda"],
+            ["","darum","bu yüzden"],
+            ["","dass","-dığını / -diğini (bağlaç)"],
+            ["die","Datei","dosya (dijital)"],
+            ["die","Dauer","süre"],
+            ["der","Daumen","başparmak"],
+            ["die","Decke","battaniye, tavan"],
+            ["","defekt","bozuk, arızalı"],
+            ["","deshalb","bu nedenle"],
+            ["","deutlich","açık, belirgin"],
+            ["","dich","seni"],
+            ["","dick","kalın, şişman"],
+            ["der/die","Dieb/in","hırsız"],
+            ["","dieselbe","aynı"],
+            ["das","Ding","şey, nesne"],
+            ["das","Diplom","diploma"],
+            ["","diskutieren","tartışmak"],
+            ["das","Dokument","belge, doküman"],
+            ["","divers","çeşitli, diğer (cinsiyet)"],
+            ["","drehen","döndürmek, çevirmek"],
+            ["","drüben","karşıda, ötede"],
+            ["","drucken","yazdırmak, basmak"],
+            ["","drücken","basmak, itmek"],
+            ["der","Duft","koku, esans"],
+            ["","dünn","ince, zayıf"],
+            ["das","Duschgel","duş jeli"],
+            ["","echt","gerçek, hakiki"],
+            ["die","Ecke","köşe"],
+            ["","egal","fark etmez, önemsiz"],
+            ["das","Ehepaar","evli çift"],
+            ["der/die","Ehepartner/in","eş"],
+            ["die","Eheschließung","evlilik, nikah"],
+            ["","eigen","kendi"],
+            ["die","Einbauküche","ankastre / hazır mutfak"],
+            ["","eindecken","sofra kurmak"],
+            ["die","Einfahrt","giriş (araç)"],
+            ["","einfarbig","tek renk"],
+            ["die","Eingabe","giriş, veri girme"],
+            ["","eingeben","(veri/şifre) girmek"],
+            ["der","Einlass","giriş, içeri alma"],
+            ["","einrichten","döşemek, kurmak"],
+            ["","einsteigen","(araca) binmek"],
+            ["der","Eintritt","giriş, giriş ücreti"],
+            ["die","Einweihungsparty","yeni ev partisi"],
+            ["die","Einweisung","yönlendirme, oryantasyon"],
+            ["das","Einwohnermeldeamt","nüfus müdürlüğü"],
+            ["die","Einwurfzeit","atım saati (cam/çöp)"],
+            ["","einzahlen","(para) yatırmak"],
+            ["","einziehen","(eve) taşınmak"],
+            ["der","Einzug","taşınma"],
+            ["der","Eiswürfel","buz küpü"],
+            ["die","Elektrik","elektrik tesisatı"],
+            ["die","Elektronik","elektronik"],
+            ["der","Elternabend","veli toplantısı"],
+            ["der","Elternsprechtag","veli görüşme günü"],
+            ["","empfehlen","tavsiye etmek"],
+            ["die","Empfehlung","tavsiye, öneri"],
+            ["","empfindlich","hassas, duyarlı"],
+            ["das","Ende","son"],
+            ["die","Energie","enerji"],
+            ["","engagieren","gönüllü çalışmak, görev almak"],
+            ["der/die","Englischlehrer/in","İngilizce öğretmeni"],
+            ["der/die","Enkel/in","torun"],
+            ["das","Enkelkind","torun"],
+            ["","enthalten","içermek"],
+            ["","entlang","boyunca"],
+            ["","entscheiden","karar vermek"],
+            ["","entschuldigen","özür dilemek, affetmek"],
+            ["","entsorgen","atmak, bertaraf etmek"],
+            ["","entspannen","rahatlamak, gevşemek"],
+            ["die","Entspannung","rahatlama, dinlenme"],
+            ["der","Entwurf","taslak, tasarım"],
+            ["die","Erdkunde","coğrafya"],
+            ["","erfahren","öğrenmek, haber almak"],
+            ["","erfolgen","gerçekleşmek, yapılmak"],
+            ["","erforderlich","gerekli"],
+            ["","erhalten","almak, elde etmek"],
+            ["","erlauben","izin vermek"],
+            ["","erledigen","halletmek, tamamlamak"],
+            ["","eröffnen","açmak, açılış yapmak"],
+            ["","erreichen","ulaşmak, yetişmek"],
+            ["","erstatten","iade etmek, karşılamak"],
+            ["","erwarten","beklemek, ummak"],
+            ["","erwischen","yakalamak, yetişmek"],
+            ["","etwa","yaklaşık, aşağı yukarı"],
+            ["das","Event","etkinlik, organizasyon"],
+            ["das","Fach","ders, branş, raf"],
+            ["die","Fachhochschule","uygulamalı bilimler üniversitesi"],
+            ["die","Fachhochschulreife","meslek yüksekokulu giriş belgesi"],
+            ["der","Fahrkartenschalter","bilet gişesi"],
+            ["der","Fahrplan","sefer tarifesi"],
+            ["der","Fahrradhelm","bisiklet kaskı"],
+            ["der","Fahrradständer","bisiklet park yeri / ayağı"],
+            ["das","Familienbuch","aile cüzdanı"],
+            ["die","Familienkasse","aile yardım kurumu"],
+            ["das","Familienmitglied","aile üyesi"],
+            ["","fantastisch","harika, fantastik"],
+            ["das","Fast Food","hazır yemek"],
+            ["","fehlen","eksik olmak, bulunmamak"],
+            ["der","Fernbus","şehirlerarası otobüs"],
+            ["die","Fernwärme","merkezi bölgesel ısıtma"],
+            ["der","Feuerlöscher","yangın söndürücü"],
+            ["das","Feuerzeug","çakmak"],
+            ["die","Filiale","şube"],
+            ["das","Finanzamt","vergi dairesi"],
+            ["","fit","zinde, formda"],
+            ["die","Fitness","zindelik, fitness"],
+            ["die","Flamme","alev"],
+            ["","fliegen","uçmak"],
+            ["","fliehen","kaçmak"],
+            ["die (Pl.)","Flipflops","parmak arası terlik"],
+            ["","flirten","flört etmek"],
+            ["der","Flohmarkt","bit pazarı"],
+            ["das","Flugzeug","uçak"],
+            ["der","Fluss","nehir, ırmak"],
+            ["","folgen","takip etmek, uymak"],
+            ["","folgend","aşağıdaki, sonraki"],
+            ["","formell","resmi"],
+            ["","formulieren","ifade etmek, kaleme almak"],
+            ["","fortgeschritten","ileri düzey"],
+            ["das","Forum","forum"],
+            ["der/die","Fotograf/in","fotoğrafçı"],
+            ["","freiwillig","gönüllü"],
+            ["die","Freizeit","boş zaman"],
+            ["die","Freizeitaktivität","boş zaman aktivitesi"],
+            ["das","Freizeitangebot","boş zaman etkinliği seçeneği"],
+            ["das","Freizeitvergnügen","boş zaman eğlencesi"],
+            ["der/die","Frisör/in","kuaför, berber"],
+            ["","frittieren","yağda kızartmak"],
+            ["","funktionieren","çalışmak, işlemek"],
+            ["die","Gabel","çatal"],
+            ["das","Gas","gaz, doğalgaz"],
+            ["","Gassi gehen","köpek gezdirmek"],
+            ["die","Gastronomie","gastronomi, yeme-içme sektörü"],
+            ["","gebraucht","ikinci el, kullanılmış"],
+            ["die","Gebühr","ücret, harç"],
+            ["die","Geburt","doğum"],
+            ["das","Geburtsdatum","doğum tarihi"],
+            ["das","Geburtsland","doğum ülkesi"],
+            ["der","Geburtsname","kızlık / doğum soyadı"],
+            ["der","Geburtsort","doğum yeri"],
+            ["die","Geburtsurkunde","doğum belgesi"],
+            ["das","Gedicht","şiir"],
+            ["","gefährden","tehlikeye atmak"],
+            ["der","Gegensatz","zıtlık, karşıtlık"],
+            ["","gehören","ait olmak"],
+            ["der/die","Geiger/in","kemancı"],
+            ["der","Geldautomat","ATM, bankamatik"],
+            ["die","Geldbörse","cüzdan"],
+            ["das","Geldstück","madeni para"],
+            ["","gemischt","karışık"],
+            ["die","Gemüselasagne","sebzeli lazanya"],
+            ["","genehmigen","onaylamak"],
+            ["","genial","dahice, müthiş"],
+            ["","genießen","tadını çıkarmak"],
+            ["","genug","yeterli, yeterince"],
+            ["","gepunktet","puantiyeli"],
+            ["das","Gericht","yemek, mahkeme"],
+            ["","gesamt","toplam, tüm"],
+            ["die","Gesamtschule","karma ortaöğretim okulu"],
+            ["die","Geschichte","tarih, hikaye"],
+            ["das","Geschirr","tabak çanak, bulaşık"],
+            ["das","Geschlecht","cinsiyet"],
+            ["","gesondert","ayrı, özel olarak"],
+            ["","gestalten","tasarlamak, düzenlemek"],
+            ["","gestreift","çizgili"],
+            ["","gesund","sağlıklı"],
+            ["","gesundheitlich","sağlıkla ilgili"],
+            ["","gewinnen","kazanmak"],
+            ["das","Gipsbein","alçılı bacak"],
+            ["die","Girocard","banka kartı"],
+            ["das","Girokonto","vadesiz hesap"],
+            ["der","Glascontainer","cam geri dönüşüm kutusu"],
+            ["","glatt","düz, pürüzsüz, kaygan"],
+            ["die","Glatze","kel baş"],
+            ["das","Glück","şans, mutluluk"],
+            ["der","Glückspfennig","şans parası"],
+            ["das","Gold","altın"],
+            ["","googeln","Google'da aramak"],
+            ["die","Grafik","grafik"],
+            ["der/die","Grafiker/in","grafiker"],
+            ["","griechisch","Yunan, Yunanca"],
+            ["der","Grill","mangal, ızgara"],
+            ["die","Grillkohle","mangal kömürü"],
+            ["der","Grillplatz","mangal alanı"],
+            ["die","Grillsoße","mangal / barbekü sosu"],
+            ["die","Grillzange","mangal maşası"],
+            ["der","Grund","sebep, neden"],
+            ["die","Grundschule","ilkokul"],
+            ["die","Gulaschsuppe","gulaş çorbası"],
+            ["der","Gürtel","kemer"],
+            ["das","Gymnasium","lise"],
+            ["die","Gymnastik","jimnastik"],
+            ["die","Haarpflege","saç bakımı"],
+            ["das","Halbjahr","yarıyıl, dönem"],
+            ["der","Halt","durak, durma"],
+            ["das","Handgelenk","el bileği"],
+            ["","handwerklich","el sanatları / zanaatla ilgili"],
+            ["das","Hauptgericht","ana yemek"],
+            ["die","Hauptschule","ortaokul (meslek odaklı)"],
+            ["der/die","Hausbewohner/in","apartman sakini"],
+            ["der/die","Hausmeister/in","apartman görevlisi, kapıcı"],
+            ["das","Hausmittel","ev yapımı doğal ilaç / çare"],
+            ["die","Hausordnung","apartman kuralları"],
+            ["die","Hausregel","ev kuralı"],
+            ["die","Hausreinigung","bina / ev temizliği"],
+            ["die","Hausverwaltung","bina yönetimi"],
+            ["die","Haut","cilt, deri"],
+            ["die","Hautpflege","cilt bakımı"],
+            ["die","Hektik","telaş, koşturmaca"],
+            ["","herausfinden","ortaya çıkarmak, öğrenmek"],
+            ["","heraussuchen","arayıp bulmak, seçmek"],
+            ["","herein","içeri, içeriye"],
+            ["","herrlich","muhteşem, harika"],
+            ["","herum","etrafında, civarında"],
+            ["","herunterladen","indirmek (dijital)"],
+            ["","herzlich","samimi, içten"],
+            ["","hiermit","işbu belgeyle, bununla"],
+            ["","hierzu","bunun için, buna dair"],
+            ["","hin","oraya doğru"],
+            ["","hinfahren","(araçla) oraya gitmek"],
+            ["die","Hinfahrt","gidiş yolculuğu"],
+            ["","hinfallen","yere düşmek"],
+            ["","hingehen","oraya gitmek"],
+            ["","hoch","yüksek"],
+            ["","hochladen","yüklemek (internete)"],
+            ["","hochlegen","yukarı kaldırmak (ayak vb.)"],
+            ["der","Hof","avlu, bahçe"],
+            ["","hoffen","ummak"],
+            ["","hoffentlich","umarım, inşallah"],
+            ["","höflich","kibar, nazik"],
+            ["","holen","gidip getirmek, almak"],
+            ["das","Holz","ahşap, odun"],
+            ["","hübsch","hoş, güzel"],
+            ["das","Hufeisen","at nalı"],
+            ["die","IBAN","IBAN hesap numarası"],
+            ["","indirekt","dolaylı"],
+            ["der/die","Informatiker/in","bilgisayar mühendisi / bilişimci"],
+            ["","informieren","bilgilendirmek"],
+            ["die","Innenstadt","şehir merkezi"],
+            ["die","Integration","uyum, entegrasyon"],
+            ["der","Integrationskurs","uyum kursu"],
+            ["der","Integrationsverein","uyum derneği"],
+            ["","interessieren","ilgisini çekmek, ilgilenmek"],
+            ["","international","uluslararası"],
+            ["das","Internet","internet"],
+            ["der","Internetzugang","internet erişimi"],
+            ["der/die","Interviewpartner/in","röportaj yapılan kişi"],
+            ["","irgendwo","herhangi bir yerde"],
+            ["","jährlich","yıllık"],
+            ["","jederzeit","her zaman, her an"],
+            ["","jemand","birisi"],
+            ["","jeweils","her biri için, ayrı ayrı"],
+            ["","jobben","geçici / yarı zamanlı çalışmak"],
+            ["der/die","Jugendliche","genç"],
+            ["der","Junge","erkek çocuk"],
+            ["der","Kabelsalat","kablo karmaşası"],
+            ["die","Kamera","kamera, fotoğraf makinesi"],
+            ["","kariert","kareli"],
+            ["die","Kategorie","kategori"],
+            ["","kaufmännisch","ticari"],
+            ["der","Kellerzugang","bodrum girişi"],
+            ["die (Pl.)","Kenntnisse","bilgiler, beceriler"],
+            ["das","Kennwort","şifre, parola"],
+            ["","kennzeichnen","işaretlemek, etiketlemek"],
+            ["die","Kerze","mum"],
+            ["das","Kindergeld","çocuk parası / yardımı"],
+            ["die","Kindertagesstätte (Kita)","kreş, anaokulu"],
+            ["der","Kinderwagen","bebek arabası"],
+            ["die","Kinokarte","sinema bileti"],
+            ["","klagen","şikayet etmek, yakınmak"],
+            ["die","Klasse","sınıf"],
+            ["die","Klassenarbeit","yazılı sınav"],
+            ["der/die","Klassenlehrer/in","sınıf öğretmeni"],
+            ["das","Kleeblatt","yonca yaprağı"],
+            ["das","Kleingeld","bozuk para"],
+            ["die (Pl.)","Kleinmöbel","küçük mobilyalar"],
+            ["","klicken","tıklamak"],
+            ["","knackig","kıtır, çıtır, taze"],
+            ["die","Kneipe","bar, birahane"],
+            ["der","Knöchel","ayak bileği"],
+            ["der","Kommentar","yorum"],
+            ["die","Kommode","şifonyer, komodin"],
+            ["die","Kommunikation","iletişim"],
+            ["","kommunizieren","iletişim kurmak"],
+            ["","kompakt","kompakt, yoğun, özet"],
+            ["das","Kompliment","iltifat"],
+            ["","kompliziert","karmaşık, zor"],
+            ["das","Konto","banka hesabı"],
+            ["der","Kontoauszug","hesap özeti"],
+            ["der/die","Kontoinhaber/in","hesap sahibi"],
+            ["die","Kontonummer","hesap numarası"],
+            ["der","Kontostand","hesap bakiyesi"],
+            ["die","Kontoverbindung","banka hesap bilgileri"],
+            ["","kontrollieren","kontrol etmek"],
+            ["","konzentrieren","odaklanmak"],
+            ["der","Kopfhörer","kulaklık"],
+            ["","kopieren","kopyalamak, fotokopi çekmek"],
+            ["der","Korb","sepet"],
+            ["die","Kosmetiktasche","makyaj / kozmetik çantası"],
+            ["die","Kostenerstattung","masraf iadesi"],
+            ["","kostenfrei","ücretsiz"],
+            ["","kostenlos","ücretsiz, bedava"],
+            ["die","Kostenübernahme","masrafların karşılanması"],
+            ["die","Kraft","güç, kuvvet"],
+            ["die","Krawatte","kravat"],
+            ["das","Kreditinstitut","banka, kredi kurumu"],
+            ["die","Kreditkarte","kredi kartı"],
+            ["das","Küchengerät","mutfak aleti"],
+            ["die","Küchenhilfe","mutfak yardımcısı"],
+            ["","kühlen","soğutmak"],
+            ["das","Kulturcafé","kültür kafesi"],
+            ["der","Kumpel","kanka, yakın arkadaş"],
+            ["die","Kundenbetreuung","müşteri hizmetleri"],
+            ["die","Kundennummer","müşteri numarası"],
+            ["die","Kundenreferenz","müşteri referansı"],
+            ["","kündigen","feshetmek, işten çıkmak"],
+            ["die","Kunst","sanat"],
+            ["die","Kursgebühr","kurs ücreti"],
+            ["","kürzen","kısaltmak, kesinti yapmak"],
+            ["das","Kurzprogramm","kısa program"],
+            ["der","Laden","dükkan, mağaza"],
+            ["der","Laptop","dizüstü bilgisayar"],
+            ["die","Laufbahn","kariyer, meslek hayatı"],
+            ["","laufen","koşmak, yürümek, çalışmak"],
+            ["der","Lebenslauf","özgeçmiş (CV)"],
+            ["der/die","Lebenspartner/in","hayat arkadaşı, eş"],
+            ["der","Lebensweg","hayat yolu / öyküsü"],
+            ["","legen","koymak (yatay)"],
+            ["die","Lehre","çıraklık, mesleki eğitim"],
+            ["das","Lehrmaterial","ders materyali"],
+            ["die","Leidenschaft","tutku"],
+            ["","leidtun","üzülmek, pişman olmak"],
+            ["","leihen","ödünç almak / vermek"],
+            ["die","Leistung","performans, başarı, hizmet"],
+            ["der/die","Leser/in","okuyucu"],
+            ["der","Lichtbildausweis","fotoğraflı kimlik"],
+            ["das","Lieblingsfach","en sevilen ders"],
+            ["die","Lieblingsfarbe","en sevilen renk"],
+            ["der/die","Lieferant/in","tedarikçi, kurye"],
+            ["","liefern","teslim etmek"],
+            ["","lockig","kıvırcık"],
+            ["der","Löffel","kaşık"],
+            ["","löschen","silmek, (yangın) söndürmek"],
+            ["","lösen","çözmek"],
+            ["","losfahren","yola çıkmak"],
+            ["","lückenlos","eksiksiz, kesintisiz"],
+            ["die","Lust","istek, heves"],
+            ["das","Mädchen","kız çocuk"],
+            ["","mailen","e-posta göndermek"],
+            ["das","Make-up","makyaj"],
+            ["der/die","Makler/in","emlakçı"],
+            ["","malen","resim yapmak, boyamak"],
+            ["","manche","bazı"],
+            ["","mangelhaft","yetersiz, zayıf (not)"],
+            ["","männlich","erkek, eril"],
+            ["das","Marketing","pazarlama"],
+            ["die","Massage","masaj"],
+            ["","massieren","masaj yapmak"],
+            ["das","Material","malzeme, materyal"],
+            ["die","Mathearbeit","matematik yazılısı"],
+            ["die","Maus","fare"],
+            ["die","Meditation","meditasyon"],
+            ["die","Mehrfachsteckdose","çoklu priz"],
+            ["die","Meinung","fikir, görüş"],
+            ["","meist","çoğunlukla, en çok"],
+            ["","melden","bildirmek, haber vermek"],
+            ["die","Menge","miktar, kalabalık"],
+            ["das","Messer","bıçak"],
+            ["","mich","beni"],
+            ["der/die","Mieter/in","kiracı"],
+            ["das","Mineralwasser","maden suyu"],
+            ["","miserabel","berbat, çok kötü"],
+            ["der/die","Mitarbeiter/in","çalışan, personel"],
+            ["der/die","Mitbewohner/in","ev arkadaşı"],
+            ["","mitfahren","birlikte yolculuk etmek"],
+            ["","mitkommen","birlikte gelmek"],
+            ["","mitmachen","katılmak"],
+            ["","mitnehmen","yanına almak"],
+            ["","mitschreiben","not almak"],
+            ["die","Mitteilung","bildirim, duyuru, mesaj"],
+            ["die","Mittelschule","ortaokul"],
+            ["","mittlere","orta"],
+            ["","mobil","mobil, hareketli"],
+            ["der/die","Modedesigner/in","moda tasarımcısı"],
+            ["das","Modegeschäft","giyim mağazası"],
+            ["der","Modeschmuck","bijuteri, takı"],
+            ["","monatlich","aylık"],
+            ["die","Müllabfuhr","çöp toplama"],
+            ["die","Münze","madeni para"],
+            ["der","Muskel","kas"],
+            ["das","Muster","örnek, şablon, desen"],
+            ["die","Nachbarschaft","komşuluk, mahalle"],
+            ["die","Nachbereitung","sonraki değerlendirme / pekiştirme"],
+            ["","nachher","sonra, birazdan"],
+            ["die","Nachhilfe","özel ders, etüt"],
+            ["die","Nachricht","haber, mesaj"],
+            ["","nachschauen","bakmak, kontrol etmek"],
+            ["der","Nachtisch","tatlı (yemek sonrası)"],
+            ["","nah","yakın"],
+            ["die","Nähe","yakınlık, civar"],
+            ["","nähen","dikiş dikmek"],
+            ["","nämlich","çünkü, yani"],
+            ["die","Naturkosmetik","doğal kozmetik"],
+            ["das","Navigationsgerät (Navi)","navigasyon cihazı"],
+            ["die","Nebenwirkung","yan etki"],
+            ["der","Neffe","erkek yeğen"],
+            ["","nennen","adlandırmak, söylemek"],
+            ["","nervös","gergin, heyecanlı"],
+            ["der","Newsletter","haber bülteni"],
+            ["die","Nichte","kız yeğen"],
+            ["","niemand","hiç kimse"],
+            ["","normal","normal"],
+            ["","normalerweise","normalde, genellikle"],
+            ["die","Note","not (okul/müzik)"],
+            ["","notieren","not etmek"],
+            ["","nötig","gerekli"],
+            ["der","Nulltarif","sıfır tarife, ücretsiz"],
+            ["die","Nummer","numara"],
+            ["","nutzen","kullanmak, yararlanmak"],
+            ["","ob","-ıp -madığı"],
+            ["","oben","yukarıda"],
+            ["die","Oberschule","ortaokul / lise"],
+            ["der","Ofen","fırın, soba"],
+            ["der","Ohrring","küpe"],
+            ["","olympisch","olimpik"],
+            ["das","Online-Banking","internet bankacılığı"],
+            ["das","Open-Air-Konzert","açık hava konseri"],
+            ["die","Option","seçenek"],
+            ["","ordnungsgerecht","kurallara uygun, düzgün"],
+            ["die","Parfümerie","parfümeri"],
+            ["","passieren","olmak, meydana gelmek"],
+            ["das","Pech","şanssızlık"],
+            ["die","Personalabteilung","insan kaynakları bölümü"],
+            ["der","Personalausweis","kimlik kartı"],
+            ["das","Personalbüro","personel ofisi"],
+            ["der/die","Personalleiter/in","personel müdürü"],
+            ["","persönlich","kişisel, şahsen"],
+            ["die","Pfanne","tava"],
+            ["der","Pfennig","fenik (eski Alman kuruşu)"],
+            ["die","Pflicht","görev, zorunluluk"],
+            ["die","Physik","fizik"],
+            ["das","Pilates","pilates"],
+            ["der/die","Pilot/in","pilot"],
+            ["die","PIN","PIN kodu / şifre"],
+            ["","planmäßig","planlandığı gibi, tarifeye uygun"],
+            ["die","Planung","planlama"],
+            ["","plötzlich","aniden, birdenbire"],
+            ["der","Poetry-Slam","şiir yarışması / dinletisi"],
+            ["die","Politik","politika, siyaset"],
+            ["der/die","Polizist/in","polis memuru"],
+            ["","preiswert","uygun fiyatlı, ekonomik"],
+            ["","prima","harika, süper"],
+            ["","privat","özel, şahsi"],
+            ["","professionell","profesyonel"],
+            ["das","Programm","program"],
+            ["","Prost","şerefe"],
+            ["das","Protokoll","tutanak, protokol"],
+            ["die","Prüfung","sınav"],
+            ["das","Prüfungstraining","sınav hazırlığı / çalışması"],
+            ["der","Quatsch","saçmalık"],
+            ["die","Radtour","bisiklet turu"],
+            ["der","Rat","tavsiye, öğüt"],
+            ["der","Ratschlag","tavsiye, öneri"],
+            ["","reagieren","tepki vermek"],
+            ["der","Realschulabschluss","ortaokul bitirme diploması"],
+            ["die","Realschule","ortaokul (Realschule)"],
+            ["die","Rechnung","fatura, hesap"],
+            ["der","Rechnungsbetrag","fatura tutarı"],
+            ["die","Rechnungsnummer","fatura numarası"],
+            ["die","Rede","konuşma, nutuk"],
+            ["die","Regel","kural"],
+            ["der","Regen","yağmur"],
+            ["der","Regenschirm","şemsiye"],
+            ["die","Regie","yönetmenlik, reji"],
+            ["","reich","zengin"],
+            ["","reichlich","bol, bolca"],
+            ["der","Reichtum","zenginlik, servet"],
+            ["die","Reihenfolge","sıralama, sıra"],
+            ["die (Pl.)","Reinigungsarbeiten","temizlik işleri"],
+            ["die","Reisemöglichkeit","seyahat imkanı"],
+            ["","reisen","seyahat etmek"],
+            ["der","Reisepass","pasaport"],
+            ["das","Reiseziel","seyahat hedefi / varış yeri"],
+            ["","reizen","tahriş etmek, cezbetmek"],
+            ["die","Religion","din"],
+            ["die","Rente","emeklilik, emekli maaşı"],
+            ["","reservieren","rezervasyon yapmak"],
+            ["die","Reservierung","rezervasyon"],
+            ["der","Respekt","saygı"],
+            ["der/die","Restaurantfachmann/-frau","restoran uzmanı / servis elemanı"],
+            ["der","Restmüll","evsel atık / kalan çöp"],
+            ["der","Rettungswagen","ambulans"],
+            ["","rhythmisch","ritmik"],
+            ["die","Richtung","yön"],
+            ["die","Rolle","rol"],
+            ["die","Rückenmuskulatur","sırt kasları"],
+            ["die","Rückfahrt","dönüş yolculuğu"],
+            ["die","Rückfrage","ek soru, teyit sorusu"],
+            ["der","Saal","salon"],
+            ["das","Schach","satranç"],
+            ["","schaffen","başarmak, yetiştirmek"],
+            ["der/die","Schaffner/in","kondüktör"],
+            ["der","Schafskäse","koyun peyniri / beyaz peynir"],
+            ["","scharf","acı, keskin"],
+            ["das","Schaubild","grafik, diyagram"],
+            ["","schauen","bakmak"],
+            ["das","Schaufenster","vitrin"],
+            ["der","Schein","banknot, belge"],
+            ["","schick","şık"],
+            ["","schieben","itmek"],
+            ["das","Schild","tabela, levha"],
+            ["","schlachten","(hayvan) kesmek, (kumbara) kırmak"],
+            ["","schlafengehen","yatmaya gitmek"],
+            ["","schlagen","vurmak, çarpmak"],
+            ["","schlank","ince, zayıf"],
+            ["","schließlich","sonunda, nihayetinde"],
+            ["die","Schmerztablette","ağrı kesici hap"],
+            ["der","Schmuck","takı, mücevher"],
+            ["das","Schnäppchen","kelepir, fırsat ürünü"],
+            ["das","Schnitzel","şnitzel"],
+            ["der","Schnupperkurs","deneme kursu"],
+            ["der","Schnurrbart","bıyık"],
+            ["","schonen","korumak, yormamak"],
+            ["der/die","Schornsteinfeger/in","baca temizleyicisi"],
+            ["","schrecklich","korkunç, berbat"],
+            ["der","Schrei","çığlık"],
+            ["die","Schuhgröße","ayakkabı numarası"],
+            ["die","Schulform","okul türü"],
+            ["der/die","Schulleiter/in","okul müdürü"],
+            ["die","Schulpflicht","zorunlu eğitim"],
+            ["das","Schulsystem","okul sistemi"],
+            ["die","Schulzeit","okul dönemi / yılları"],
+            ["die","Schüssel","kase, çanak"],
+            ["","schwarzfahren","biletsiz / kaçak binmek"],
+            ["die","Schwellung","şişlik"],
+            ["die (Pl.)","Schwiegereltern","kayınvalide ve kayınpeder"],
+            ["","schwierig","zor"],
+            ["","segeln","yelken yapmak"],
+            ["","seit","-den beri"],
+            ["das","Sekretariat","sekreterlik"],
+            ["","selber","kendisi, bizzat"],
+            ["","selbst","kendisi, hatta"],
+            ["das","Semester","sömestr, dönem"],
+            ["der/die","Senior/in","yaşlı kişi, emekli"],
+            ["","separat","ayrı"],
+            ["der","Serviceschalter","danışma / hizmet gişesi"],
+            ["","setzen","oturtmak, koymak"],
+            ["die (Pl.)","Shorts","şort"],
+            ["die","Sicherheit","güvenlik, emin olma"],
+            ["der","Sieg","zafer, galibiyet"],
+            ["das","Silber","gümüş"],
+            ["","sinken","düşmek, azalmak, batmak"],
+            ["die","Situation","durum"],
+            ["das","Smartphone","akıllı telefon"],
+            ["der","Snack","atıştırmalık"],
+            ["","sogar","hatta, bile"],
+            ["","sondern","aksine, bilakis"],
+            ["","sorgen","ilgilenmek, endişelenmek"],
+            ["","sorgfältig","özenli, dikkatli"],
+            ["der/die","Sozialpädagoge/-in","sosyal pedagog"],
+            ["","sparen","tasarruf etmek, biriktirmek"],
+            ["das","Sparkonto","tasarruf hesabı"],
+            ["das","Sparschwein","kumbara"],
+            ["","spätestens","en geç"],
+            ["der","Spaziergang","yürüyüş"],
+            ["","speichern","kaydetmek (dijital)"],
+            ["","spezial","özel"],
+            ["","speziell","özel, özellikle"],
+            ["der","Spiegel","ayna"],
+            ["das","Spielfeld","oyun sahası"],
+            ["die (Pl.)","Spielwaren","oyuncaklar"],
+            ["das","Spielzeug","oyuncak"],
+            ["die","Sportart","spor dalı"],
+            ["das","Sportergebnis","maç / spor sonucu"],
+            ["der","Sportplatz","spor sahası"],
+            ["der","Sportunterricht","beden eğitimi dersi"],
+            ["der","Sportverein","spor kulübü"],
+            ["die","Staatsangehörigkeit","vatandaşlık, uyruk"],
+            ["","städtisch","belediyeye ait, kentsel"],
+            ["","ständig","sürekli, devamlı"],
+            ["","stärken","güçlendirmek"],
+            ["","starten","başlamak, başlatmak"],
+            ["die","Startseite","ana sayfa"],
+            ["die","Station","istasyon, durak, servis (hastane)"],
+            ["","statt","yerine"],
+            ["das","Steak","biftek"],
+            ["die","Steckdose","priz"],
+            ["","stecken","sokmak, takmak"],
+            ["","stehlen","çalmak (hırsızlık)"],
+            ["","steigen","yükselmek, artmak"],
+            ["die","Stelle","yer, iş pozisyonu"],
+            ["das","Stellenangebot","iş ilanı"],
+            ["die","Stellensuche","iş arama"],
+            ["der","Stellplatz","park yeri"],
+            ["die","Steuer","vergi"],
+            ["der","Stiefel","çizme, bot"],
+            ["die","Störung","arıza, aksaklık"],
+            ["","stoßen","çarpmak, itmek"],
+            ["die","Strafe","ceza"],
+            ["das","Straßenfest","sokak festivali"],
+            ["die","Strecke","güzergah, mesafe"],
+            ["","streng","katı, sert, disiplinli"],
+            ["die","Struktur","yapı, düzen"],
+            ["","surfen","sörf yapmak (deniz/internet)"],
+            ["die (Pl.)","Süßigkeiten","tatlılar, şekerlemeler"],
+            ["das","Symbol","sembol, simge"],
+            ["","sympathisch","sempatik, cana yakın"],
+            ["die","Tagesordnung","gündem"],
+            ["die","TAN","işlem onay kodu (banka)"],
+            ["der","Tango","tango"],
+            ["der/die","Tänzer/in","dansçı"],
+            ["der","Tanzkurs","dans kursu"],
+            ["die","Taste","tuş"],
+            ["der/die","Täter/in","fail, suçlu"],
+            ["das","Tattoo","dövme"],
+            ["","tauschen","değiştirmek, takas etmek"],
+            ["das","Team","takım, ekip"],
+            ["das","Teelicht","küçük mum (tealight)"],
+            ["der","Teenager","ergen, genç"],
+            ["der","Teil","parça, bölüm"],
+            ["die","Teilnahme","katılım"],
+            ["die","Teilnahmebescheinigung","katılım belgesi"],
+            ["","teilnehmen","katılmak"],
+            ["die","Teilzeit","yarı zamanlı çalışma"],
+            ["die","Teilzeitstelle","yarı zamanlı iş"],
+            ["","telefonisch","telefonla"],
+            ["die","Temperatur","sıcaklık, derece"],
+            ["die","Terminplanung","randevu / zaman planlaması"],
+            ["der","Test","test, sınav"],
+            ["das","Theater","tiyatro"],
+            ["das","Thema","konu"],
+            ["die","Theorie","teori, kuram"],
+            ["die","Therapie","terapi, tedavi"],
+            ["die","Tiefgarage","yer altı otoparkı"],
+            ["das","Tier","hayvan"],
+            ["der/die","Tierpfleger/in","hayvan bakıcısı"],
+            ["","tippen","klavyede yazmak, dokunmak"],
+            ["der","Tippfehler","yazım hatası"],
+            ["die","Tischdecke","masa örtüsü"],
+            ["die","Tischdekoration","masa süslemesi"],
+            ["der/die","Tischler/in","marangoz"],
+            ["der","Toaster","ekmek kızartma makinesi"],
+            ["die","Tonne","çöp bidonu, ton"],
+            ["der/die","Trainer/in","antrenör, eğitmen"],
+            ["","trainieren","antrenman yapmak"],
+            ["das","Training","antrenman, eğitim"],
+            ["","träumen","rüya görmek, hayal etmek"],
+            ["","traurig","üzgün"],
+            ["der","Treffpunkt","buluşma noktası"],
+            ["","treiben","(spor) yapmak, sürüklemek"],
+            ["","trennen","ayırmak"],
+            ["die","Treppe","merdiven"],
+            ["das","Treppenhaus","merdiven boşluğu"],
+            ["der","Trick","püf noktası, hile"],
+            ["","trotzdem","buna rağmen, yine de"],
+            ["","turnen","jimnastik yapmak"],
+            ["die","Tüte","poşet, torba"],
+            ["die","Übelkeit","mide bulantısı"],
+            ["","üben","alıştırma / pratik yapmak"],
+            ["der","Überfall","saldırı, soygun"],
+            ["","überfallen","saldırmak, soymak"],
+            ["","überlasten","aşırı yüklemek"],
+            ["","übernehmen","devralmak, üstlenmek"],
+            ["die","Überraschung","sürpriz"],
+            ["die","Überschrift","başlık"],
+            ["","übersenden","göndermek, iletmek"],
+            ["die","Übersiedlung","göç etme, taşınma"],
+            ["die","Überwachungskamera","güvenlik kamerası"],
+            ["","überweisen","havale etmek, (doktora) sevk etmek"],
+            ["die","Überweisung","havale, doktor sevki"],
+            ["das","Überweisungsformular","havale formu"],
+            ["","übrigens","bu arada"],
+            ["","umfangreich","kapsamlı, geniş"],
+            ["die","Umfrage","anket"],
+            ["die","Umkleide","soyunma odası / kabini"],
+            ["","umknicken","(ayak bileği) burkulmak"],
+            ["","umschreiben","başka sözcüklerle ifade etmek"],
+            ["","umsteigen","aktarma yapmak"],
+            ["die","Umwelt","çevre"],
+            ["","umziehen","taşınmak, üstünü değiştirmek"],
+            ["der","Umzug","taşınma"],
+            ["der","Umzugskarton","taşınma kolisi"],
+            ["","unbürokratisch","bürokrasiden uzak, pratik"],
+            ["","unfair","haksız, adil olmayan"],
+            ["","ungarisch","Macar, Macarca"],
+            ["","ungenügend","yetersiz, başarısız (not)"],
+            ["die","Uniform","üniforma"],
+            ["","unprofessionell","profesyonel olmayan"],
+            ["","unsympathisch","sevimsiz, antipatik"],
+            ["","unten","aşağıda"],
+            ["","unterhalten","sohbet etmek, eğlendirmek"],
+            ["die (Pl.)","Unterlagen","belgeler, evraklar"],
+            ["","unternehmen","bir şey yapmak, girişimde bulunmak"],
+            ["der","Unterschied","fark"],
+            ["","unterschreiben","imzalamak"],
+            ["","unterstützen","desteklemek"],
+            ["die","Unterwäsche","iç çamaşırı"],
+            ["","unterwegs","yolda, dışarıda"],
+            ["","unzufrieden","memnuniyetsiz"],
+            ["die","Urkunde","resmi belge, sertifika"],
+            ["das","Vanilleeis","vanilyalı dondurma"],
+            ["die","Variante","varyant, seçenek"],
+            ["die","Vase","vazo"],
+            ["der/die","Vegetarier/in","vejetaryen"],
+            ["","vegetarisch","vejetaryen"],
+            ["die","Verabredung","buluşma, randevu"],
+            ["","verabschieden","vedalaşmak"],
+            ["die","Verabschiedung","vedalaşma, uğurlama"],
+            ["","veranstalten","düzenlemek, organize etmek"],
+            ["die","Veranstaltung","etkinlik, organizasyon"],
+            ["der","Veranstaltungshinweis","etkinlik duyurusu / bilgisi"],
+            ["der","Veranstaltungstipp","etkinlik önerisi"],
+            ["","verbessern","iyileştirmek, düzeltmek"],
+            ["die","Verbindung","bağlantı, ulaşım hattı"],
+            ["","verboten","yasak"],
+            ["der","Verbraucherzähler","tüketim sayacı"],
+            ["","verbringen","(zaman) geçirmek"],
+            ["","verehrt, verehrte","sayın, değerli"],
+            ["","vereinbaren","kararlaştırmak, (randevu) almak"],
+            ["die","Vergangenheit","geçmiş"],
+            ["das","Verhalten","davranış"],
+            ["","verlegen","ertelemek, (kablo) döşemek"],
+            ["","verlieben","aşık olmak"],
+            ["","verlieren","kaybetmek"],
+            ["","vermeiden","kaçınmak, önlemek"],
+            ["die","Vermeidung","kaçınma, önleme"],
+            ["","vermieten","kiraya vermek"],
+            ["der/die","Vermieter/in","ev sahibi, kiraya veren"],
+            ["","vermitteln","aracılık etmek, aktarmak"],
+            ["die","Verpackung","ambalaj, paket"],
+            ["","verpassen","kaçırmak (tren/fırsat)"],
+            ["","verrückt","çılgın, deli"],
+            ["","verschlafen","uyuyakalmak"],
+            ["","verschreiben","(ilaç) reçete etmek"],
+            ["die","Versicherung","sigorta"],
+            ["der/die","Versicherungsnehmer/in","sigortalı kişi"],
+            ["der","Versicherungstarif","sigorta tarifesi"],
+            ["die","Verspannung","kas tutulması / gerginliği"],
+            ["","verspätet","gecikmeli"],
+            ["die","Verspätung","gecikme, rötar"],
+            ["der","Versuch","deneme, girişim"],
+            ["","verteilen","dağıtmak"],
+            ["der","Vertrieb","satış, dağıtım"],
+            ["","verwenden","kullanmak"],
+            ["der","Verwendungszweck","ödeme açıklaması / kullanım amacı"],
+            ["der","Vokabeltest","kelime testi"],
+            ["der","Volleyball","voleybol"],
+            ["das","Volleyballspiel","voleybol maçı"],
+            ["","vollständig","eksiksiz, tam"],
+            ["die","Vollzeit","tam zamanlı çalışma"],
+            ["die","Vollzeitstelle","tam zamanlı iş"],
+            ["die","Voraussetzung","ön koşul, şart"],
+            ["","vorbeikommen","uğramak"],
+            ["","vorbereiten","hazırlamak"],
+            ["die","Vorbereitung","hazırlık"],
+            ["","vorhanden","mevcut, var olan"],
+            ["die (Pl.)","Vorkenntnisse","ön bilgiler"],
+            ["die","Vorlage","şablon, örnek"],
+            ["die","Vorlesung","üniversite dersi (amfi)"],
+            ["der","Vorschlag","öneri, teklif"],
+            ["die","Vorschrift","yönetmelik, kural"],
+            ["die","Vorsicht","dikkat, tedbir"],
+            ["das","Vorstellungsgespräch","iş görüşmesi, mülakat"],
+            ["der","Vorteil","avantaj"],
+            ["der","Vortrag","sunum, konferans"],
+            ["","während","sırasında, iken"],
+            ["","wandern","doğa yürüyüşü yapmak"],
+            ["der","Wanderschuh","yürüyüş ayakkabısı"],
+            ["die","Wärmflasche","sıcak su torbası"],
+            ["die","Webseite","web sitesi"],
+            ["der","Wecker","çalar saat"],
+            ["","wegen","yüzünden, sebebiyle"],
+            ["","weggehen","gitmek, ayrılmak"],
+            ["","weglaufen","kaçmak, koşup gitmek"],
+            ["","weiblich","kadın, dişil"],
+            ["","weil","çünkü"],
+            ["die","Weiterbildung","ileri / mesleki eğitim"],
+            ["","weiterhin","bundan sonra da, hala"],
+            ["die","Welt","dünya"],
+            ["","wenig","az"],
+            ["die","Werbeagentur","reklam ajansı"],
+            ["der","Werbeflyer","reklam broşürü / el ilanı"],
+            ["der/die","Werbetexter/in","reklam yazarı"],
+            ["","werfen","atmak, fırlatmak"],
+            ["die","Wettervorhersage","hava durumu tahmini"],
+            ["","wiederholen","tekrarlamak"],
+            ["","wirklich","gerçekten"],
+            ["die","Wirtschaft","ekonomi"],
+            ["","wohl","muhtemelen, iyi"],
+            ["die","Wohngemeinschaft","ortak ev (WG)"],
+            ["die","Wohnungsbesichtigung","ev gezme / inceleme"],
+            ["","wunderbar","harika, muhteşem"],
+            ["","wundervoll","harika, mükemmel"],
+            ["der","Wunsch","dilek, istek"],
+            ["das","Würstchen","küçük sosis"],
+            ["das","Yoga","yoga"],
+            ["der","Zähler","sayaç"],
+            ["der/die","Zahlungsempfänger/in","ödeme alıcısı"],
+            ["das","Zeitmanagement","zaman yönetimi"],
+            ["die","Zeitschrift","dergi"],
+            ["der","Zeitungsartikel","gazete makalesi"],
+            ["","zeitweise","zaman zaman, geçici olarak"],
+            ["das","Zertifikat","sertifika"],
+            ["der/die","Zeuge/Zeugin","tanık, şahit"],
+            ["das","Zeugnis","karne, diploma, referans"],
+            ["der","Zoo","hayvanat bahçesi"],
+            ["","zubereiten","(yemek) hazırlamak"],
+            ["die","Zucchini","kabak"],
+            ["","zufrieden","memnun"],
+            ["der","Zugang","erişim, giriş"],
+            ["","zuhören","dinlemek"],
+            ["die","Zulassungsstelle","ruhsat / kayıt dairesi"],
+            ["","zuletzt","son olarak, en son"],
+            ["","zurückgeben","geri vermek, iade etmek"],
+            ["","zuschauen","izlemek, seyretmek"],
+            ["","zuständig","yetkili, sorumlu"],
+            ["","zuverlässig","güvenilir"],
+            ["","zuzüglich","artı, ilaveten"],
+            ["","zwischendurch","arada sırada, arada"]
+          ];
+
+          function normalizeVocabLetter(word) {
+            const first = (word || "").trim().charAt(0).toUpperCase();
+            if (first === "Ä") return "A";
+            if (first === "Ö") return "O";
+            if (first === "Ü") return "U";
+            return first || "#";
+          }
+
+          const a2Vocab = a2VocabRaw.map(([art, word, tr], idx) => ({
+            id: "v_" + idx,
+            art,
+            word,
+            tr,
+            letter: normalizeVocabLetter(word),
+            fullDe: art ? `${art} ${word}` : word,
+            searchKey: `${art} ${word} ${tr}`.toLowerCase()
+          }));
+
+          const a2LookupMap = new Map();
+          a2Vocab.forEach(item => {
+            const cleanBase = item.word.replace(/\s*\([^)]*\)/g, "").trim().toLowerCase();
+            if (cleanBase && !a2LookupMap.has(cleanBase)) {
+              a2LookupMap.set(cleanBase, item);
+            }
+            if (cleanBase.includes("/")) {
+              const firstPart = cleanBase.split("/")[0].trim();
+              if (firstPart && !a2LookupMap.has(firstPart)) {
+                a2LookupMap.set(firstPart, item);
+              }
+            }
+          });
+
+          function findA2Lookup(lowerWord) {
+            return a2LookupMap.get(lowerWord) || null;
+          }
+
+          const a2Letters = [...new Set(a2Vocab.map(v => v.letter))].sort((a, b) => a.localeCompare(b, "de"));
+
+          let vocabMode = "list";
+          let vocabSearch = "";
+          let vocabArticleFilter = "all";
+          let vocabStatusFilter = "all";
+          let vocabLetterFilter = "all";
+          let vocabQuizQueue = [];
+          let vocabQuizKnown = 0;
+          let vocabQuizTotal = 0;
+          let vocabQuizRevealed = false;
+          let vocabQuizDir = "de-tr";
+
+          function isVocabLearned(id) {
+            return Boolean(progress.vocab && progress.vocab[id]);
+          }
+
+          function getArticleClass(art) {
+            if (art === "der") return "art-der";
+            if (art === "die") return "art-die";
+            if (art === "das") return "art-das";
+            if (art === "der/die") return "art-derdie";
+            if (art === "die (Pl.)") return "art-pl";
+            return "";
+          }
+
+          function getVocabSpeakText(item) {
+            if (!item) return "";
+            const base = item.word.replace(/\s*\([^)]*\)/g, "").trim();
+            if (item.art === "der" || item.art === "die" || item.art === "das") {
+              return `${item.art} ${base}`;
+            }
+            if (item.art === "die (Pl.)") {
+              return `die ${base}`;
+            }
+            if (item.art === "der/die") {
+              const first = base.split("/")[0].trim();
+              return first || base;
+            }
+            return base;
+          }
+
+          function getFilteredVocab() {
+            const q = vocabSearch.trim().toLowerCase();
+            return a2Vocab.filter(item => {
+              if (vocabLetterFilter !== "all" && item.letter !== vocabLetterFilter) return false;
+              if (vocabArticleFilter === "none") {
+                if (item.art !== "") return false;
+              } else if (vocabArticleFilter !== "all" && item.art !== vocabArticleFilter) {
+                return false;
+              }
+              const learned = isVocabLearned(item.id);
+              if (vocabStatusFilter === "done" && !learned) return false;
+              if (vocabStatusFilter === "todo" && learned) return false;
+              if (q && !item.searchKey.includes(q)) return false;
+              return true;
+            });
+          }
+
+          function updateVocabProgressUI() {
+            const total = a2Vocab.length;
+            const done = a2Vocab.filter(v => isVocabLearned(v.id)).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            const textEl = document.getElementById("vocabProgressText");
+            const fillEl = document.getElementById("vocabProgressFill");
+            if (textEl) textEl.textContent = `${total} kelime · ${done} öğrenildi (%${pct})`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+          }
+
+          function renderVocabAlphaBar() {
+            const bar = document.getElementById("vocabAlphaBar");
+            if (!bar) return;
+            const btns = [
+              `<button class="vocab-alpha-btn ${vocabLetterFilter === "all" ? "active" : ""}" type="button" onclick="setVocabLetterFilter('all')">Tümü</button>`,
+              ...a2Letters.map(L => `<button class="vocab-alpha-btn ${vocabLetterFilter === L ? "active" : ""}" type="button" onclick="setVocabLetterFilter('${L}')">${L}</button>`)
+            ];
+            bar.innerHTML = btns.join("");
+          }
+
+          function onVocabSearchInput(val) {
+            vocabSearch = val;
+            document.getElementById("vocabSearchClear").style.display = val ? "block" : "none";
+            if (vocabMode === "quiz") {
+              startVocabQuiz(false);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function clearVocabSearch() {
+            vocabSearch = "";
+            const input = document.getElementById("vocabSearchInput");
+            input.value = "";
+            document.getElementById("vocabSearchClear").style.display = "none";
+            input.focus();
+            if (vocabMode === "quiz") {
+              startVocabQuiz(false);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function setVocabArticleFilter(art) {
+            vocabArticleFilter = art;
+            document.querySelectorAll("#vocabArticleFilters .vocab-chip").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.art === art);
+            });
+            if (vocabMode === "quiz") {
+              startVocabQuiz(false);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function setVocabStatusFilter(status) {
+            vocabStatusFilter = status;
+            document.querySelectorAll("#vocabStatusFilters .vocab-chip").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.status === status);
+            });
+            if (vocabMode === "quiz") {
+              startVocabQuiz(false);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function setVocabLetterFilter(letter) {
+            vocabLetterFilter = letter;
+            renderVocabAlphaBar();
+            if (vocabMode === "quiz") {
+              startVocabQuiz(false);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function setVocabMode(mode) {
+            vocabMode = mode;
+            document.getElementById("vocabModeListBtn").classList.toggle("active", mode === "list");
+            document.getElementById("vocabModeQuizBtn").classList.toggle("active", mode === "quiz");
+            if (mode === "quiz") {
+              startVocabQuiz(true);
+            } else {
+              renderVocabContent();
+            }
+          }
+
+          function setVocabQuizDir(dir) {
+            vocabQuizDir = dir;
+            vocabQuizRevealed = false;
+            renderVocabContent();
+          }
+
+          function startVocabQuiz(shuffle = true) {
+            const list = getFilteredVocab().map(item => ({ ...item }));
+            if (shuffle) {
+              for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+              }
+            }
+            vocabQuizQueue = list;
+            vocabQuizKnown = 0;
+            vocabQuizTotal = list.length;
+            vocabQuizRevealed = false;
+            renderVocabContent();
+          }
+
+          function revealVocabQuizCard() {
+            if (vocabQuizRevealed) return;
+            vocabQuizRevealed = true;
+            renderVocabContent();
+          }
+
+          function answerVocabQuiz(known, markLearned = false) {
+            if (vocabQuizQueue.length === 0) return;
+            const current = vocabQuizQueue.shift();
+            if (known) {
+              vocabQuizKnown++;
+              if (markLearned) {
+                if (!progress.vocab) progress.vocab = {};
+                progress.vocab[current.id] = true;
+                saveProgress();
+                updateVocabProgressUI();
+              }
+            } else {
+              vocabQuizQueue.push(current);
+            }
+            vocabQuizRevealed = false;
+            renderVocabContent();
+          }
+
+          function speakVocabQuizCard(e) {
+            e.stopPropagation();
+            if (vocabQuizQueue[0]) speakText(getVocabSpeakText(vocabQuizQueue[0]));
+          }
+
+          function isVocabFav(item) {
+            const target = item.fullDe.toLowerCase();
+            return favorites.some(f => f.de.toLowerCase() === target);
+          }
+
+          function toggleVocabFavById(id) {
+            const item = a2Vocab.find(v => v.id === id);
+            if (!item) return;
+            const target = item.fullDe.toLowerCase();
+            const idx = favorites.findIndex(f => f.de.toLowerCase() === target);
+            if (idx > -1) {
+              favorites.splice(idx, 1);
+            } else {
+              favorites.unshift({ de: item.fullDe, tr: item.tr });
+            }
+            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            updateFavCount();
+            renderVocabContent();
+          }
+
+          function toggleVocabLearnedById(id) {
+            if (!progress.vocab) progress.vocab = {};
+            if (progress.vocab[id]) {
+              delete progress.vocab[id];
+            } else {
+              progress.vocab[id] = true;
+            }
+            saveProgress();
+            updateVocabProgressUI();
+            renderVocabContent();
+          }
+
+          function renderVocabContent() {
+            updateVocabProgressUI();
+            const container = document.getElementById("vocabContent");
+            if (!container) return;
+
+            if (vocabMode === "quiz") {
+              if (vocabQuizTotal === 0) {
+                container.innerHTML = `<p class="empty">Bu filtreye uyan kelime bulunamadı.</p>`;
+                return;
+              }
+              const controls = `
+                <div class="vocab-quiz-controls">
+                  <div class="fav-mode-group">
+                    <button class="vocab-chip ${vocabQuizDir === "de-tr" ? "active" : ""}" type="button" onclick="setVocabQuizDir('de-tr')">DE → TR</button>
+                    <button class="vocab-chip ${vocabQuizDir === "tr-de" ? "active" : ""}" type="button" onclick="setVocabQuizDir('tr-de')">TR → DE</button>
+                  </div>
+                  <button class="vocab-chip" type="button" onclick="startVocabQuiz(true)">🔀 Karıştır</button>
+                </div>
+              `;
+              if (vocabQuizQueue.length === 0) {
+                container.innerHTML = controls + `
+                  <div class="quiz-wrap">
+                    <div class="flashcard" style="cursor: default">
+                      <div class="flashcard-de">Tebrikler!</div>
+                      <div class="flashcard-hint">Seçili ${vocabQuizTotal} A2 kelimesini tamamladın.</div>
+                      <button class="primary-btn" style="max-width: 240px; margin-top: 8px" onclick="startVocabQuiz(true)">
+                        Karıştırıp Yeniden Başla
+                      </button>
+                    </div>
+                  </div>
+                `;
+                return;
+              }
+
+              const card = vocabQuizQueue[0];
+              const artHtml = card.art ? `<span class="vocab-art ${getArticleClass(card.art)}">${escapeHtml(card.art)}</span>` : "";
+              const deDisplay = `${artHtml}${escapeHtml(card.word)}`;
+              const isFav = isVocabFav(card);
+              const frontHtml = vocabQuizDir === "de-tr"
+                ? `<div class="flashcard-de">${deDisplay}</div>
+                   <button class="quiz-speak-btn" type="button" onclick="speakVocabQuizCard(event)">🔊 Dinle</button>`
+                : `<div class="flashcard-de">${escapeHtml(card.tr)}</div>`;
+              const backHtml = vocabQuizDir === "de-tr"
+                ? `<div class="flashcard-tr">${escapeHtml(card.tr)}</div>`
+                : `<div class="flashcard-tr">${deDisplay}</div>
+                   <button class="quiz-speak-btn" type="button" onclick="speakVocabQuizCard(event)">🔊 Dinle</button>`;
+
+              container.innerHTML = controls + `
+                <div class="quiz-wrap">
+                  <div class="quiz-meta">
+                    <span>Kalan: ${vocabQuizQueue.length}</span>
+                    <span>Bildiğin: ${vocabQuizKnown} / ${vocabQuizTotal}</span>
+                  </div>
+                  <div class="flashcard" onclick="revealVocabQuizCard()">
+                    ${frontHtml}
+                    ${
+                      vocabQuizRevealed
+                        ? backHtml
+                        : `<div class="flashcard-hint">Cevabı görmek için karta dokun</div>`
+                    }
+                    <button
+                      class="vocab-chip"
+                      type="button"
+                      style="margin-top: 4px"
+                      onclick="event.stopPropagation(); toggleVocabFavById('${card.id}')"
+                    >
+                      ${isFav ? "★ Favorilerde" : "☆ Favoriye Ekle"}
+                    </button>
+                  </div>
+                  ${
+                    vocabQuizRevealed
+                      ? `
+                        <div class="quiz-actions">
+                          <button class="quiz-btn-again" type="button" onclick="answerVocabQuiz(false, false)">Tekrar Sor</button>
+                          <button class="quiz-btn-know" type="button" onclick="answerVocabQuiz(true, true)">Biliyorum ✓</button>
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `;
+              return;
+            }
+
+            const filtered = getFilteredVocab();
+            if (filtered.length === 0) {
+              container.innerHTML = `<p class="empty">Arama veya filtreye uyan A2 kelimesi bulunamadı.</p>`;
+              return;
+            }
+
+            const favSet = new Set(favorites.map(f => f.de.toLowerCase()));
+            const groups = new Map();
+            filtered.forEach(item => {
+              if (!groups.has(item.letter)) groups.set(item.letter, []);
+              groups.get(item.letter).push(item);
+            });
+
+            let html = `
+              <div class="vocab-meta-bar">
+                <span>${filtered.length} kelime gösteriliyor</span>
+                <span>Dinlemek için kelimeye veya 🔊 simgesine dokun</span>
+              </div>
+            `;
+
+            groups.forEach((items, letter) => {
+              html += `
+                <section class="vocab-letter-group">
+                  <div class="vocab-letter-header">
+                    <span>${letter}</span>
+                    <span class="vocab-letter-count">${items.length} kelime</span>
+                  </div>
+                  <div class="vocab-grid">
+                    ${items.map(item => {
+                      const learned = isVocabLearned(item.id);
+                      const isFav = favSet.has(item.fullDe.toLowerCase());
+                      const artSpan = item.art
+                        ? `<span class="vocab-art ${getArticleClass(item.art)}">${escapeHtml(item.art)}</span>`
+                        : "";
+                      return `
+                        <div class="vocab-card ${learned ? "is-learned" : ""}" data-vid="${item.id}">
+                          <button class="drawer-check ${learned ? "checked" : ""}" type="button" data-vaction="learn" title="Öğrendim işaretle">
+                            ${learned ? "✓" : ""}
+                          </button>
+                          <div class="vocab-card-body" data-vaction="speak">
+                            <div class="vocab-de">${artSpan}${escapeHtml(item.word)}</div>
+                            <div class="vocab-tr">${escapeHtml(item.tr)}</div>
+                          </div>
+                          <div class="vocab-card-actions">
+                            <button class="vocab-mini-btn" type="button" data-vaction="speak" title="Dinle">🔊</button>
+                            <button class="vocab-mini-btn ${isFav ? "fav-active" : ""}" type="button" data-vaction="fav" title="${isFav ? "Favoriden çıkar" : "Favoriye ekle"}">
+                              ${isFav ? "★" : "☆"}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </section>
+              `;
+            });
+
+            container.innerHTML = html;
+          }
+
+          document.getElementById("vocabContent").addEventListener("click", (e) => {
+            const actionEl = e.target.closest("[data-vaction]");
+            if (!actionEl) return;
+            const card = actionEl.closest("[data-vid]");
+            if (!card) return;
+            const id = card.dataset.vid;
+            const action = actionEl.dataset.vaction;
+            if (action === "learn") {
+              toggleVocabLearnedById(id);
+            } else if (action === "fav") {
+              toggleVocabFavById(id);
+            } else if (action === "speak") {
+              const item = a2Vocab.find(v => v.id === id);
+              if (item) speakText(getVocabSpeakText(item));
+            }
+          });
+
           function showTab(tab) {
             activeTab = tab;
             document.querySelectorAll(".tab-btn").forEach(b => {
@@ -2887,6 +4735,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             document.getElementById("storySelector").style.display = tab === "story" ? "flex" : "none";
             document.getElementById("storyView").style.display = tab === "story" ? "block" : "none";
             document.getElementById("telcView").style.display = tab === "telc" ? "block" : "none";
+            document.getElementById("vocabView").style.display = tab === "vocab" ? "block" : "none";
             document.getElementById("favsView").style.display = tab === "favs" ? "block" : "none";
 
             if (tab === "story") {
@@ -2898,6 +4747,10 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               const exam = getActiveTelcExam();
               document.getElementById("headerTitle").textContent = exam.title;
               renderTelcExam();
+            } else if (tab === "vocab") {
+              document.getElementById("headerTitle").textContent = "A2 Kelime Listesi";
+              renderVocabAlphaBar();
+              renderVocabContent();
             } else {
               document.getElementById("headerTitle").textContent = "Favoriler";
               if (favMode === "quiz" && quizQueue.length === 0 && favorites.length > 0) {
