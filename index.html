@@ -196,6 +196,28 @@
         margin-top: 4px;
         line-height: 1.5;
       }
+      .popup-context {
+        margin-top: 8px;
+        padding: 8px 10px;
+        background: rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #fde047;
+        border-radius: 6px;
+        font-size: 13.5px;
+        color: #e4e4e7;
+        line-height: 1.45;
+        display: none;
+      }
+      .popup-context-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #a1a1aa;
+        display: block;
+        margin-bottom: 2px;
+      }
+      .popup-context-text {
+        font-style: italic;
+      }
       .popup-footer {
         display: flex;
         justify-content: space-between;
@@ -662,16 +684,408 @@
         font-weight: 700;
         cursor: pointer;
       }
+      /* Telc A2 Sınav Bölümü */
+      .telc-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .telc-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--highlight);
+        color: var(--accent-text);
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .telc-open-btn {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .telc-bottom-cta {
+        margin-top: 16px;
+        text-align: center;
+      }
+      .exam-modal-card {
+        max-width: 620px;
+      }
+      .exam-instruction {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 0 0 14px 0;
+        line-height: 1.5;
+      }
+      .exam-result-banner {
+        padding: 12px 14px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        background: var(--highlight);
+        color: var(--accent-text);
+        border: 1px solid var(--accent);
+        display: none;
+      }
+      .exam-q-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .exam-q-item.is-example {
+        opacity: 0.88;
+      }
+      .exam-q-item.correct {
+        border-color: #22c55e;
+        background: rgba(34, 197, 94, 0.1);
+      }
+      .exam-q-item.wrong {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+      }
+      .exam-q-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .exam-q-text {
+        flex: 1 1 260px;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .exam-q-num {
+        font-weight: 800;
+        color: var(--accent);
+        margin-right: 6px;
+      }
+      .exam-opts {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .exam-opt-btn {
+        padding: 7px 12px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .exam-opt-btn.selected {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .exam-opt-btn.right-ans {
+        background: #16a34a;
+        color: #fff;
+        border-color: #16a34a;
+      }
+      .exam-opt-btn.wrong-ans {
+        background: #dc2626;
+        color: #fff;
+        border-color: #dc2626;
+      }
+      .exam-explain {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .exam-footer-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .secondary-btn {
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      /* Header & Menü Drawer */
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+      .header-left h1 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .menu-toggle-btn {
+        padding: 7px 11px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        flex-shrink: 0;
+        touch-action: manipulation;
+      }
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.48);
+        z-index: 180;
+        display: none;
+      }
+      .drawer-backdrop.show {
+        display: block;
+      }
+      .nav-drawer {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(360px, 88vw);
+        background: var(--surface);
+        color: var(--text);
+        border-right: 1px solid var(--border);
+        box-shadow: 8px 0 28px rgba(0, 0, 0, 0.22);
+        z-index: 190;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+      }
+      .nav-drawer.show {
+        transform: translateX(0);
+      }
+      .drawer-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .drawer-header h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .drawer-stats {
+        padding: 10px 16px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        font-weight: 600;
+      }
+      .drawer-filters {
+        display: flex;
+        gap: 6px;
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .drawer-filter-btn {
+        flex: 1;
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .drawer-filter-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 14px 28px;
+      }
+      .drawer-group {
+        margin-bottom: 18px;
+      }
+      .drawer-group-title {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        margin: 0 0 8px 2px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .drawer-subcat {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--muted);
+        margin: 10px 0 6px 4px;
+      }
+      .drawer-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        border-radius: 10px;
+        margin-bottom: 6px;
+        cursor: pointer;
+        transition: border-color 0.12s, background 0.12s;
+      }
+      .drawer-item:hover {
+        border-color: var(--accent);
+      }
+      .drawer-item.active {
+        background: var(--highlight);
+        border-color: var(--accent);
+      }
+      .drawer-item.is-done {
+        opacity: 0.85;
+      }
+      .drawer-check {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 800;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .drawer-check.checked {
+        background: #16a34a;
+        border-color: #16a34a;
+        color: #fff;
+      }
+      .drawer-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .drawer-item-title {
+        display: block;
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .drawer-item-meta {
+        display: block;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .score-chip {
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: rgba(22, 163, 74, 0.16);
+        color: #15803d;
+        flex-shrink: 0;
+      }
+      /* Okuma Üst Kontrol Çubuğu */
+      .reader-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .reader-bar-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .done-toggle-btn {
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .done-toggle-btn.done {
+        background: #16a34a;
+        border-color: #16a34a;
+        color: #fff;
+      }
+      .nav-step-btn {
+        padding: 8px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .nav-step-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
     </style>
   </head>
   <body>
     <header>
-      <h1 id="headerTitle">Deutsch Okuyucu</h1>
+      <div class="header-left">
+        <button
+          class="menu-toggle-btn"
+          type="button"
+          title="Metin Menüsü"
+          onclick="openDrawer()"
+        >
+          ☰ Menü
+        </button>
+        <h1 id="headerTitle">Deutsch Okuyucu</h1>
+      </div>
       <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('story')">
+        <button class="tab-btn active" data-tab="story" onclick="showTab('story')">
           Hikayeler
         </button>
-        <button class="tab-btn" onclick="showTab('favs')">
+        <button class="tab-btn" data-tab="telc" onclick="showTab('telc')">
+          Telc A2
+        </button>
+        <button class="tab-btn" data-tab="favs" onclick="showTab('favs')">
           Favoriler (<span id="favCount">0</span>)
         </button>
         <button
@@ -685,6 +1099,27 @@
         </button>
       </div>
     </header>
+
+    <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+    <aside id="navDrawer" class="nav-drawer" aria-label="Metin Menüsü">
+      <div class="drawer-header">
+        <h2>📚 Metinler &amp; Sınavlar</h2>
+        <button class="modal-close" type="button" onclick="closeDrawer()">✕</button>
+      </div>
+      <div id="drawerStats" class="drawer-stats"></div>
+      <div class="drawer-filters">
+        <button class="drawer-filter-btn active" data-filter="all" type="button" onclick="setDrawerFilter('all')">
+          Tümü
+        </button>
+        <button class="drawer-filter-btn" data-filter="todo" type="button" onclick="setDrawerFilter('todo')">
+          Çözülmedi
+        </button>
+        <button class="drawer-filter-btn" data-filter="done" type="button" onclick="setDrawerFilter('done')">
+          Çözüldü ✓
+        </button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+    </aside>
 
     <div id="aaPopover" class="aa-popover">
       <div class="aa-section">
@@ -768,9 +1203,76 @@
       Seçimi Çevir
     </button>
 
+    <div id="storyBar" class="reader-bar">
+      <div class="reader-bar-group">
+        <button class="nav-step-btn" type="button" onclick="openDrawer()">
+          ☰ Hikaye Seç
+        </button>
+        <button id="storyDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentStoryDone()">
+          ○ Okundu İşaretle
+        </button>
+      </div>
+      <div class="reader-bar-group">
+        <button class="nav-step-btn" type="button" onclick="openAddStoryModal()">
+          + Hikaye Ekle
+        </button>
+      </div>
+    </div>
     <div id="storySelector" class="story-selector"></div>
     <div id="storyView" class="story-box"></div>
+
+    <div id="telcView" style="display: none">
+      <div class="reader-bar">
+        <div class="reader-bar-group">
+          <button id="telcMenuBtn" class="nav-step-btn" type="button" onclick="openDrawer()">
+            ☰ Metinler
+          </button>
+          <button id="telcPrevBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(-1)" title="Önceki Metin">
+            ←
+          </button>
+          <button id="telcNextBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(1)" title="Sonraki Metin">
+            →
+          </button>
+          <button id="telcDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentTelcDone()">
+            ○ Çözüldü İşaretle
+          </button>
+        </div>
+        <div class="reader-bar-group">
+          <span id="telcPartBadge" class="telc-badge">Telc A2 — Lesen, Teil 2</span>
+          <button id="telcOpenTopBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
+            📝 Soruları Aç
+          </button>
+        </div>
+      </div>
+      <div id="telcTextView" class="story-box"></div>
+      <div class="telc-bottom-cta">
+        <button id="telcOpenBottomBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
+          📝 Sınav Sorularını Çöz
+        </button>
+      </div>
+    </div>
+
     <div id="favsView" style="display: none"></div>
+
+    <div id="examModal" class="modal-backdrop" onclick="onExamBackdropClick(event)">
+      <div class="modal-card exam-modal-card">
+        <div class="modal-header">
+          <h3 id="examModalTitle">Telc A2 — Lesen, Teil 2</h3>
+          <button class="modal-close" type="button" onclick="closeExamModal()">✕</button>
+        </div>
+        <p id="examInstruction" class="exam-instruction"></p>
+        <div id="examResultBanner" class="exam-result-banner"></div>
+        <div id="examQuestionsContainer"></div>
+        <div class="exam-footer-actions">
+          <button id="examCheckBtn" class="primary-btn" type="button" onclick="checkExamAnswers()">
+            Cevapları Kontrol Et
+          </button>
+          <button id="examResetBtn" class="secondary-btn" type="button" onclick="resetExam()">
+            Tekrar Çöz
+          </button>
+        </div>
+      </div>
+    </div>
 
     <div id="popup" class="popup">
       <div class="popup-header">
@@ -793,6 +1295,10 @@
         </div>
       </div>
       <div class="popup-meaning" id="popupMeaning">Çevriliyor...</div>
+      <div id="popupContext" class="popup-context">
+        <span class="popup-context-label">Bu cümlede</span>
+        <span id="popupContextText" class="popup-context-text"></span>
+      </div>
       <div class="popup-footer">
         <div class="popup-note" id="popupNote"></div>
         <button
@@ -999,14 +1505,14 @@ Das ist wichtig, damit man sich selbst bleibt.`
           // 1. Çeviri Önbelleği (Cache)
           let transCache = {};
           try {
-            transCache = JSON.parse(localStorage.getItem("de_trans_cache") || "{}");
+            transCache = JSON.parse(localStorage.getItem("de_trans_cache_v2") || "{}");
           } catch (e) {
             transCache = {};
           }
 
           function saveTransCache() {
             try {
-              localStorage.setItem("de_trans_cache", JSON.stringify(transCache));
+              localStorage.setItem("de_trans_cache_v2", JSON.stringify(transCache));
             } catch (e) {}
           }
 
@@ -1289,22 +1795,40 @@ Das ist wichtig, damit man sich selbst bleibt.`
             el.classList.add("active-word");
 
             currentSentenceEl = el.closest(".sentence");
+            const sentenceText = currentSentenceEl
+              ? currentSentenceEl.textContent.replace(/\s+/g, " ").trim()
+              : "";
 
             const word = cleanText(rawWord);
             if (!word) return;
-            openPopup(word, "Çevriliyor...", Boolean(currentSentenceEl));
+            openPopup(word, "Çevriliyor...", Boolean(currentSentenceEl), Boolean(sentenceText && sentenceText.includes(" ")));
 
             const key = word.toLowerCase();
-            if (localDict[key]) {
-              setPopupMeaning(word, localDict[key], "Yerel sözlük");
-            } else if (transCache[key]) {
-              setPopupMeaning(word, transCache[key], "Önbellek");
-            } else {
-              const res = await fetchTranslation(word);
+            const wordPromise = localDict[key]
+              ? Promise.resolve({ text: localDict[key], note: "Yerel sözlük" })
+              : fetchTranslation(word).then(res => ({
+                  text: res.text,
+                  note: res.fromCache ? "Önbellek" : "Çevrimiçi çeviri"
+                }));
+
+            const sentencePromise = sentenceText && sentenceText.includes(" ")
+              ? fetchTranslation(sentenceText)
+              : Promise.resolve(null);
+
+            wordPromise.then(wRes => {
               if (currentItem.de === word) {
-                setPopupMeaning(word, res.text, res.fromCache ? "Önbellek" : "Çevrimiçi çeviri");
+                setPopupMeaning(word, wRes.text, wRes.note);
               }
-            }
+            });
+
+            sentencePromise.then(sRes => {
+              if (sRes && currentItem.de === word) {
+                const ctxBox = document.getElementById("popupContext");
+                const ctxTxt = document.getElementById("popupContextText");
+                ctxTxt.textContent = `“${sRes.text}”`;
+                ctxBox.style.display = "block";
+              }
+            });
           }
 
           async function translateCurrentSentence() {
@@ -1322,13 +1846,57 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           }
 
+          async function fetchGoogleTranslation(text, isSingleWord) {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=de&tl=tr&dt=t&dt=bd&q=${encodeURIComponent(text)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Google Translate error");
+            const data = await res.json();
+            const mainTr = Array.isArray(data[0])
+              ? data[0].map(part => part[0] || "").join("").trim()
+              : "";
+
+            if (isSingleWord && Array.isArray(data[1]) && data[1].length > 0) {
+              const extras = [];
+              const seen = new Set();
+              if (mainTr) seen.add(mainTr.toLowerCase());
+              for (const group of data[1]) {
+                const terms = Array.isArray(group[1]) ? group[1] : [];
+                for (const term of terms) {
+                  const clean = String(term).trim();
+                  if (clean && !seen.has(clean.toLowerCase())) {
+                    seen.add(clean.toLowerCase());
+                    extras.push(clean);
+                    if (extras.length >= 3) break;
+                  }
+                }
+                if (extras.length >= 3) break;
+              }
+              if (mainTr && extras.length > 0) {
+                return `${mainTr} (${extras.join(", ")})`;
+              }
+            }
+            return mainTr;
+          }
+
           async function fetchTranslation(text) {
-            const cacheKey = text.trim().toLowerCase();
+            const trimmed = text.trim();
+            const isSingleWord = !trimmed.includes(" ");
+            const cacheKey = trimmed.toLowerCase();
             if (transCache[cacheKey]) {
               return { text: transCache[cacheKey], fromCache: true };
             }
             try {
-              const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=de|tr`;
+              const gTr = await fetchGoogleTranslation(trimmed, isSingleWord);
+              if (gTr) {
+                transCache[cacheKey] = gTr;
+                saveTransCache();
+                return { text: gTr, fromCache: false };
+              }
+            } catch (e) {
+              // Fallback to MyMemory below
+            }
+            try {
+              const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=de|tr`;
               const res = await fetch(url);
               const data = await res.json();
               const translated = data.responseData?.translatedText;
@@ -1348,9 +1916,13 @@ Das ist wichtig, damit man sich selbst bleibt.`
             const sel = (selObj ? selObj.toString() : "").replace(/\s+/g, " ").trim();
             const btn = document.getElementById("selectionBtn");
             const storyEl = document.getElementById("storyView");
-            const inStory = selObj && selObj.rangeCount > 0 && storyEl.contains(selObj.anchorNode);
+            const telcEl = document.getElementById("telcTextView");
+            const inReadable =
+              selObj &&
+              selObj.rangeCount > 0 &&
+              (storyEl.contains(selObj.anchorNode) || telcEl.contains(selObj.anchorNode));
 
-            if (sel && sel.includes(" ") && inStory) {
+            if (sel && sel.includes(" ") && inReadable) {
               clearTimeout(hideSelTimer);
               lastSelectionText = sel;
               const wordCount = sel.split(" ").length;
@@ -1398,11 +1970,20 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           }
 
-          function openPopup(de, loadingText, showSentenceBtn = false) {
+          function openPopup(de, loadingText, showSentenceBtn = false, showContextLoading = false) {
             currentItem = { de, tr: "" };
             document.getElementById("popupWord").textContent = de;
             document.getElementById("popupMeaning").textContent = loadingText;
             document.getElementById("popupNote").textContent = "";
+            const ctxBox = document.getElementById("popupContext");
+            const ctxTxt = document.getElementById("popupContextText");
+            if (showContextLoading) {
+              ctxTxt.textContent = "Cümle bağlamı çevriliyor...";
+              ctxBox.style.display = "block";
+            } else {
+              ctxTxt.textContent = "";
+              ctxBox.style.display = "none";
+            }
             document.getElementById("translateSentenceBtn").style.display = showSentenceBtn ? "inline-block" : "none";
             document.getElementById("popup").classList.add("show");
             updateFavBtnIcon();
@@ -1595,18 +2176,730 @@ Das ist wichtig, damit man sich selbst bleibt.`
             renderFavs();
           }
 
-          function showTab(tab) {
-            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            if (tab === "story") {
-              document.getElementById("storySelector").style.display = "flex";
-              document.getElementById("storyView").style.display = "block";
-              document.getElementById("favsView").style.display = "none";
-              document.querySelectorAll(".tab-btn")[0].classList.add("active");
+          // Telc A2 Lesen Sınavları
+          const telcExams = [
+            {
+              id: "telc_a2_teil2_peter_nohlen",
+              category: "Ünlüler & Portreler",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Peter Nohlen: Hochzeit in Las Vegas",
+              instruction: "Lesen Sie den Text und die Aufgaben 6–10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Peter Nohlen: Hochzeit in Las Vegas
+
+Der deutsche Popsänger Peter Nohlen (48) und seine Patricia (23) werden bald Hochzeit feiern. Darüber freut sich nicht nur Patricia selbst – auch ihre Mutter Maria Luisa García Concha (48) ist erleichtert: „Ich bin froh, dass er sie endlich heiraten will.“
+
+Patricias Mutter machte sich Sorgen, weil ihre Tochter schon zwei Jahre mit Peter in einem Haus zusammenlebt. Peter ist nach drei gescheiterten Ehen und unzähligen Affären nicht gerade ein Wunschkandidat für Schwiegermütter. Maria Luisa stellte Nachforschungen über den blonden Peter aus Berlin an. Mit positivem Ausgang: „Patricia hat im Leben immer eine gute Wahl getroffen. Wenn sie mit Peter glücklich ist, soll er mir als Schwiegersohn willkommen sein“, so ihre Mutter.
+
+Und dann gibt Maria Luisa ihrem Schwiegersohn in spe auch gleich den ersten Rat mit auf den Weg: „Heiraten ist mehr als nur nach Las Vegas fahren. Ich möchte, dass er meine Tochter glücklich macht, und außerdem möchte ich bald Oma werden.“`,
+              example: {
+                num: 0,
+                statement: "Peter Nohlen ist ein deutscher Popmusiker.",
+                answer: true,
+                explanation: "Örnek (Beispiel): „Der deutsche Popsänger Peter Nohlen (48)...“"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Peter Nohlen wird bald heiraten.",
+                  answer: true,
+                  explanation: "Metinde: „...werden bald Hochzeit feiern.“ (Yakında evlenecekler.)"
+                },
+                {
+                  num: 7,
+                  statement: "Maria Luisa ist gegen die Hochzeit.",
+                  answer: false,
+                  explanation: "Metinde: „...auch ihre Mutter Maria Luisa García Concha (48) ist erleichtert: ‚Ich bin froh, dass er sie endlich heiraten will.‘“ (Düğüne karşı değil, aksine mutlu.)"
+                },
+                {
+                  num: 8,
+                  statement: "Peter war mit Patricia vor zwei Jahren schon einmal verheiratet.",
+                  answer: false,
+                  explanation: "Metinde: „...weil ihre Tochter schon zwei Jahre mit Peter in einem Haus zusammenlebt.“ (İki yıldır birlikte yaşıyorlar, daha önce evli değillerdi.)"
+                },
+                {
+                  num: 9,
+                  statement: "Peter ist genauso alt wie seine neue Schwiegermutter.",
+                  answer: true,
+                  explanation: "Metinde: Peter Nohlen (48) ve Maria Luisa García Concha (48) — ikisi de 48 yaşında."
+                },
+                {
+                  num: 10,
+                  statement: "Maria Luisa wünscht sich ein Enkelkind.",
+                  answer: true,
+                  explanation: "Metinde: „...und außerdem möchte ich bald Oma werden.“ (Yakında büyükanne olmak istiyor = torun istiyor.)"
+                }
+              ]
+            },
+            {
+              id: "telc_a2_teil2_ziemlich_beste_freunde",
+              category: "Kültür, Film & Müzik",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Der Film aus Frankreich: Ziemlich beste Freunde",
+              instruction: "Lesen Sie den Text und die Aufgaben 6–10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Der Film aus Frankreich: Ziemlich beste Freunde
+
+Der Film Ziemlich beste Freunde spielt in Paris. Die Geschichte: Philippe geht es nicht gut. Er hat eine eigene Firma und sehr viel Geld, viele Angestellte in seinem großen Haus, aber er ist schwer krank. Philippe sitzt im Rollstuhl, kann nicht laufen, kann seine Arme und Beine nicht bewegen und braucht Hilfe. Da lernt er einen jungen Mann kennen, der sich bei ihm als Haushaltshilfe bewirbt. Dieser junge Mann, Driss, bewirbt sich nicht, weil er sich um Philippe kümmern möchte. Er muss sich bewerben, weil er sonst seine Sozialhilfe verliert. Große Lust auf Arbeit hat er nicht. Driss passt so gar nicht in die Welt von Philippe. Aber es kommt trotzdem zu einer Freundschaft zwischen zwei ganz verschiedenen Männern. Zum ersten Mal lernt Philippe einen Menschen kennen, der ihn ganz normal behandelt, ganz normal mit ihm spricht und nicht wie mit einem Schwerkranken. Ziemlich beste Freunde ist ein sympathischer, netter Film, bietet aber auch immer wieder einen Blick auf die sozialen Unterschiede zwischen Arm und Reich. Bis heute haben mehr als 9 Millionen Kinobesucher in Deutschland den Film gesehen. In Frankreich sind es bereits mehr als 10 Millionen.`,
+              example: {
+                num: 0,
+                statement: "Philippe ist ein reicher Geschäftsmann.",
+                answer: true,
+                explanation: "Örnek (Beispiel): „Er hat eine eigene Firma und sehr viel Geld, viele Angestellte in seinem großen Haus...“"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Driss möchte gerne bei Philippe arbeiten.",
+                  answer: false,
+                  explanation: "Metinde: „Er muss sich bewerben, weil er sonst seine Sozialhilfe verliert. Große Lust auf Arbeit hat er nicht.“ (Çalışmak istediği için değil, sosyal yardımını kaybetmemek için başvuruyor.)"
+                },
+                {
+                  num: 7,
+                  statement: "Driss und Philippe kommen aus unterschiedlichen Welten.",
+                  answer: true,
+                  explanation: "Metinde: „Driss passt so gar nicht in die Welt von Philippe. Aber es kommt trotzdem zu einer Freundschaft zwischen zwei ganz verschiedenen Männern.“"
+                },
+                {
+                  num: 8,
+                  statement: "Beide Personen kennen sich schon lange.",
+                  answer: false,
+                  explanation: "Metinde: „Da lernt er einen jungen Mann kennen, der sich bei ihm als Haushaltshilfe bewirbt.“ (İş başvurusu sırasında yeni tanışıyorlar.)"
+                },
+                {
+                  num: 9,
+                  statement: "Driss ist ganz anders zu Philippe als andere Leute.",
+                  answer: true,
+                  explanation: "Metinde: „Zum ersten Mal lernt Philippe einen Menschen kennen, der ihn ganz normal behandelt, ganz normal mit ihm spricht und nicht wie mit einem Schwerkranken.“"
+                },
+                {
+                  num: 10,
+                  statement: "Der Film zeigt nur wenige soziale Probleme.",
+                  answer: false,
+                  explanation: "Metinde: „...bietet aber auch immer wieder einen Blick auf die sozialen Unterschiede zwischen Arm und Reich.“ (Zengin-fakir arasındaki sosyal farklara sık sık dikkat çekiyor, yani 'sadece birkaç' değil.)"
+                }
+              ]
+            },
+            {
+              id: "telc_a2_teil2_111_jahre",
+              category: "Günlük Yaşam, İş & Okul",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Wie wird man 111 Jahre alt und bleibt fit?",
+              instruction: "Lesen Sie den Text und die Aufgaben 6 bis 10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Wie wird man 111 Jahre alt und bleibt fit?
+
+In Deutschland leben über 20.000 Menschen, die über 100 Jahre alt sind. Auf der ganzen Welt gibt es nur wenige, die älter als 110 Jahre sind. Elfride Schneider ist eine von ihnen. Sie ist 111 Jahre alt und lebt in Titisee-Neustadt im Schwarzwald in einem Seniorenheim.
+
+Sie ist 1912 in Freiburg geboren und hatte in den 1950er bis 1980er Jahren zusammen mit ihrem Mann ein Hotel in Titisee. Sie war verheiratet und hatte zwei Töchter, ihr Mann und die Töchter sind leider schon gestorben. Zum Glück hat sie noch drei Enkel, die sich um sie kümmern. Wir haben sie kurz nach ihrem 111. Geburtstag in ihrem Seniorenheim getroffen und mit ihr über ihr hohes Alter gesprochen. Ihre Tipps sind interessant. Sie war immer aktiv, hat viel Sport gemacht. Im Sommer ist sie im Titisee geschwommen, im Winter ist sie Ski gefahren. Immer wenn sie Zeit hatte, hat sie im Schwarzwald Wanderungen mit ihrer Familie gemacht. Auch heute ist sie noch viel draußen und macht täglich einen kleinen Spaziergang.
+
+Sie war immer neugierig und hat viel gelesen. Seit ein paar Jahren hat sie ein Tablet und ist sogar bei Instagram. Ihre Enkel haben ihr dabei geholfen. Dort postet sie Fotos aus ihrem Alltag. Die modernen Medien findet sie interessant. Sie hat eine Cousine in den USA. Oft telefonieren sie per WhatsApp. Das findet sie toll.
+
+Ihren 111. Geburtstag hat sie vor ein paar Tagen zusammen mit ihrer Familie in einer gemütlichen Pizzeria um die Ecke gefeiert. Ihr größter Wunsch? Weiter gesund und fit im Kopf bleiben!
+
+Der Schwarzwaldkurier`,
+              example: {
+                num: 0,
+                statement: "Elfride Schneider ist 111 Jahre alt.",
+                answer: true,
+                explanation: "Örnek (Beispiel): „Sie ist 111 Jahre alt und lebt in Titisee-Neustadt im Schwarzwald in einem Seniorenheim.“"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Elfride Schneider lebt mit ihrem Mann in Titisee-Neustadt.",
+                  answer: false,
+                  explanation: "Metinde: „...ihr Mann und die Töchter sind leider schon gestorben.“ (Eşi vefat etmiş, huzurevinde yaşıyor.)"
+                },
+                {
+                  num: 7,
+                  statement: "Sie hat als Kellnerin im Hotel gearbeitet.",
+                  answer: false,
+                  explanation: "Metinde: „...und hatte in den 1950er bis 1980er Jahren zusammen mit ihrem Mann ein Hotel in Titisee.“ (Garson olarak değil, eşiyle birlikte otel sahibiydi.)"
+                },
+                {
+                  num: 8,
+                  statement: "Elfride fährt heute noch Ski.",
+                  answer: false,
+                  explanation: "Metinde: „...im Winter ist sie Ski gefahren. ... Auch heute ist sie noch viel draußen und macht täglich einen kleinen Spaziergang.“ (Eskiden kayak yapıyordu; bugün günlük yürüyüş yapıyor.)"
+                },
+                {
+                  num: 9,
+                  statement: "Sie findet das Internet spannend.",
+                  answer: true,
+                  explanation: "Metinde: „Seit ein paar Jahren hat sie ein Tablet und ist sogar bei Instagram. ... Die modernen Medien findet sie interessant. ... Oft telefonieren sie per WhatsApp. Das findet sie toll.“"
+                },
+                {
+                  num: 10,
+                  statement: "Ihren Geburtstag hat sie in einem Restaurant gefeiert.",
+                  answer: true,
+                  explanation: "Metinde: „Ihren 111. Geburtstag hat sie vor ein paar Tagen zusammen mit ihrer Familie in einer gemütlichen Pizzeria um die Ecke gefeiert.“ (Pizzacı = restoran.)"
+                }
+              ]
+            },
+            {
+              id: "telc_a2_teil2_jasmin_tabatabai",
+              category: "Ünlüler & Portreler",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Jasmin Tabatabai bekommt ihr drittes Kind",
+              instruction: "Lesen Sie den Text und die Aufgaben 6 bis 10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Jasmin Tabatabai bekommt ihr drittes Kind
+
+Die deutsch-iranische Schauspielerin und Musikerin Jasmin Tabatabai hat ihr drittes Kind bekommen, zum ersten Mal einen Sohn. Der Vater ist ihr Freund und Kollege Andreas Pietschmann, der auch Vater ihrer zweiten Tochter Helena ist. Ihre erste Tochter kommt aus einer früheren Ehe. Heiraten möchte sie gern wieder, sie will sich aber noch etwas Zeit lassen.
+
+Jasmin Tabatabai wurde 1967 in Teheran geboren. Ihre Mutter ist Deutsche und ihr Vater, der 1986 gestorben ist, war Iraner. Seit 1979 lebt sie in Deutschland. Sie hat beide Nationalitäten.
+
+Heute ist sie eine der bekanntesten Schauspielerinnen Deutschlands. Sie ist ein Multitalent. Ihre Karriere als Schauspielerin begann 1992, seit dieser Zeit hatte sie viele Rollen in Fernseh und Kinofilmen und bekam auch viele Preise dafür. Aber auch im Theater konnte man sie sehen, zum Beispiel im Berliner Theater am Kurfürstendamm. Außerdem arbeitet sie auch als Musikerin und Sängerin.
+
+Fernsehzuschauer freuen sich schon auf die neuen Folgen der Krimiserie Letzte Spur Berlin, die man im Herbst im Fernsehen sehen kann. Hier spielt Jasmin Tabatabai eine Kommissarin.`,
+              example: {
+                num: 0,
+                statement: "Jasmin Tabatabai war noch nie verheiratet.",
+                answer: false,
+                explanation: "Örnek (Beispiel): „Ihre erste Tochter kommt aus einer früheren Ehe.“ (Daha önce evlenmiş.)"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Jasmin Tabatabai hat im Iran ihr drittes Kind bekommen.",
+                  answer: false,
+                  explanation: "Metinde: „Seit 1979 lebt sie in Deutschland.“ (İran'da doğdu ama 1979'dan beri Almanya'da yaşıyor.)"
+                },
+                {
+                  num: 7,
+                  statement: "Ihr Vater lebt nicht mehr.",
+                  answer: true,
+                  explanation: "Metinde: „...und ihr Vater, der 1986 gestorben ist, war Iraner.“"
+                },
+                {
+                  num: 8,
+                  statement: "Sie macht noch andere Sachen als Filme.",
+                  answer: true,
+                  explanation: "Metinde: „Aber auch im Theater konnte man sie sehen... Außerdem arbeitet sie auch als Musikerin und Sängerin.“"
+                },
+                {
+                  num: 9,
+                  statement: "Sie hat einen Preis für ihre Arbeit als Sängerin bekommen.",
+                  answer: false,
+                  explanation: "Metinde: „Ihre Karriere als Schauspielerin begann 1992, seit dieser Zeit hatte sie viele Rollen in Fernseh und Kinofilmen und bekam auch viele Preise dafür.“ (Ödülleri oyunculuğu için aldı.)"
+                },
+                {
+                  num: 10,
+                  statement: "Im Sommer kommt ein Film mit ihr im Fernsehen.",
+                  answer: false,
+                  explanation: "Metinde: „...die neuen Folgen der Krimiserie Letzte Spur Berlin, die man im Herbst im Fernsehen sehen kann.“ (Yazın değil sonbaharda, ayrıca dizi.)"
+                }
+              ]
+            },
+            {
+              id: "telc_a2_teil2_peter_schaub",
+              category: "Günlük Yaşam, İş & Okul",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Peter Schaub und sein Kochservice",
+              instruction: "Lesen Sie den Text und die Aufgaben 6 bis 10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Peter Schaub und sein Kochservice
+
+## Neu in Köln: die Firma Schaubs Kochservice - eine geniale Idee!
+
+Herr Schaub, gelernter Koch und bis vor einem Jahr arbeitslos, wollte nicht länger auf eine Stelle warten. Lieber wollte er selbstständig arbeiten. Dann hatte er eine Idee: Warum nicht im Internet einen Kochservice anbieten? Die Kunden können Gerichte bei ihm bestellen, er fährt zu den Kunden, bringt alle Lebensmittel mit und kocht mit ihnen zusammen oder hilft ihnen beim Kochen. Das ist mal etwas anderes als ein normaler Lieferservice, der fertige Gerichte zu den Kunden nach Hause bringt.
+
+Gedacht, getan: Heute hat Schaubs Kochservice über 30 Kunden und bietet mehr als 50 verschiedene Rezepte an. „Das Schöne ist, dass alle zufrieden sind“, so Peter Schaub. „Meine Kunden lernen kochen, bekommen neue Ideen und finden das ganz toll und ich kann wieder als Koch arbeiten und lerne außerdem noch interessante Menschen kennen.“ Weil alles so gut geht, möchte Peter Schaub weitere Köche anstellen und seinen Service auch in anderen Städten anbieten, nicht nur in Köln.`,
+              example: {
+                num: 0,
+                statement: "Herr Schaub ist arbeitslos.",
+                answer: false,
+                explanation: "Örnek (Beispiel): „...bis vor einem Jahr arbeitslos... Heute hat Schaubs Kochservice über 30 Kunden...“"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Herr Schaub ist bei einem Lieferservice angestellt.",
+                  answer: false,
+                  explanation: "Metinde: „Lieber wollte er selbstständig arbeiten... Das ist mal etwas anderes als ein normaler Lieferservice...“ (Kendi işini yapıyor.)"
+                },
+                {
+                  num: 7,
+                  statement: "Herr Schaub macht das Essen bei den Kunden.",
+                  answer: true,
+                  explanation: "Metinde: „...er fährt zu den Kunden, bringt alle Lebensmittel mit und kocht mit ihnen zusammen oder hilft ihnen beim Kochen.“"
+                },
+                {
+                  num: 8,
+                  statement: "Beim Kochservice arbeiten mehr als 30 Menschen.",
+                  answer: false,
+                  explanation: "Metinde: „Heute hat Schaubs Kochservice über 30 Kunden...“ (30'dan fazla çalışan değil, müşteri var.)"
+                },
+                {
+                  num: 9,
+                  statement: "Herr Schaub mag den Kontakt zu den Menschen.",
+                  answer: true,
+                  explanation: "Metinde: „...und lerne außerdem noch interessante Menschen kennen.“"
+                },
+                {
+                  num: 10,
+                  statement: "Er glaubt, dass der Kochservice noch mehr Kunden bekommen kann.",
+                  answer: true,
+                  explanation: "Metinde: „Weil alles so gut geht, möchte Peter Schaub weitere Köche anstellen und seinen Service auch in anderen Städten anbieten, nicht nur in Köln.“"
+                }
+              ]
+            },
+            {
+              id: "telc_a2_teil2_museumsuferfest",
+              category: "Kültür, Film & Müzik",
+              part: "Telc A2 — Lesen, Teil 2",
+              title: "Museumsuferfest - dieses Jahr weniger Besucher",
+              instruction: "Lesen Sie den Text und die Aufgaben 6 bis 10. Sind die Aussagen richtig (+) oder falsch (−)? Kreuzen Sie an.",
+              text: `## Museumsuferfest - dieses Jahr weniger Besucher
+
+Seit 1988 feiern die Frankfurter jedes Jahr am letzten Wochenende im August das Museumsuferfest. In den letzten Jahren sind immer über zwei Millionen Besucher gekommen. Das Fest ist international sehr bekannt. Es ist das größte Kulturfestival in Europa.
+
+Wie jedes Jahr hatten mehr als 20 Museen interessante Angebote bis spät in die Nacht, auf der Straße war überall Livemusik zu hören, es gab Lesungen, viele andere Veranstaltungen und Verkaufsstände mit Artikeln aus der ganzen Welt. Das Fest ist immer eine große Party am Main, dem Fluss, der durch Frankfurt fließt.
+
+Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in den letzten Jahren. Am Samstag war es noch trocken und schön, aber am Sonntag hat es den ganzen Tag stark geregnet – es war kaum möglich, im Freien zu feiern. Für die Museen hatte das Wetter aber auch eine positive Seite: Hatten die Besucher in den letzten Jahren vor allem Interesse an den Veranstaltungen im Freien, sind sie dieses Jahr viel mehr in die Museen gegangen. Weniger glücklich über das Wetter waren die Verkäufer und Musiker.`,
+              example: {
+                num: 0,
+                statement: "Das Fest gibt es schon seit vielen Jahren.",
+                answer: true,
+                explanation: "Örnek (Beispiel): „Seit 1988 feiern die Frankfurter jedes Jahr...“"
+              },
+              questions: [
+                {
+                  num: 6,
+                  statement: "Das Fest gibt es in verschiedenen Ländern in Europa.",
+                  answer: false,
+                  explanation: "Metinde: „Seit 1988 feiern die Frankfurter... Das Fest ist immer eine große Party am Main, dem Fluss, der durch Frankfurt fließt.“ (Sadece Frankfurt'ta düzenleniyor.)"
+                },
+                {
+                  num: 7,
+                  statement: "Dieses Jahr sind über zwei Millionen Menschen zum Fest gekommen.",
+                  answer: false,
+                  explanation: "Metinde: „Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in den letzten Jahren.“"
+                },
+                {
+                  num: 8,
+                  statement: "Das Wetter war nicht das ganze Wochenende schlecht.",
+                  answer: true,
+                  explanation: "Metinde: „Am Samstag war es noch trocken und schön, aber am Sonntag hat es den ganzen Tag stark geregnet...“"
+                },
+                {
+                  num: 9,
+                  statement: "Die Museen waren mit der Besucherzahl zufrieden.",
+                  answer: true,
+                  explanation: "Metinde: „Für die Museen hatte das Wetter aber auch eine positive Seite: ... sind sie dieses Jahr viel mehr in die Museen gegangen.“"
+                },
+                {
+                  num: 10,
+                  statement: "Die Musiker haben in den Museen gespielt, weil es geregnet hat.",
+                  answer: false,
+                  explanation: "Metinde: „...auf der Straße war überall Livemusik zu hören... Weniger glücklich über das Wetter waren die Verkäufer und Musiker.“ (Müzisyenlerin müzelerde çaldığı belirtilmiyor.)"
+                }
+              ]
+            }
+          ];
+
+          // İlerleme ve Çözüldü İşaretleme (localStorage)
+          let progress = { telc: {}, stories: {} };
+          try {
+            const savedProg = JSON.parse(localStorage.getItem("de_progress_v1") || "null");
+            if (savedProg && typeof savedProg === "object") {
+              progress = {
+                telc: savedProg.telc || {},
+                stories: savedProg.stories || {}
+              };
+            }
+          } catch (e) {}
+
+          function saveProgress() {
+            try {
+              localStorage.setItem("de_progress_v1", JSON.stringify(progress));
+            } catch (e) {}
+          }
+
+          let activeTelcId = localStorage.getItem("de_active_telc") || telcExams[0].id;
+          if (!telcExams.some(e => e.id === activeTelcId)) {
+            activeTelcId = telcExams[0].id;
+          }
+          let examAnswers = {};
+          let examChecked = false;
+          let activeTab = "story";
+          let drawerFilter = "all";
+
+          function getActiveTelcExam() {
+            return telcExams.find(e => e.id === activeTelcId) || telcExams[0];
+          }
+
+          function renderReadableText(container, text) {
+            const blocks = text
+              .split(/\n\s*\n/)
+              .map(b => b.trim())
+              .filter(Boolean);
+            container.innerHTML = blocks.map(block => {
+              if (block.startsWith("## ")) {
+                const titleWords = block.slice(3).trim().split(/\s+/).map(wrapWord).join(" ");
+                return `<h2>${titleWords}</h2>`;
+              }
+              const sentencesHtml = splitSentences(block).map(wrapSentence).join(" ");
+              return `<p>${sentencesHtml}</p>`;
+            }).join("");
+          }
+
+          function openDrawer() {
+            renderDrawer();
+            document.getElementById("drawerBackdrop").classList.add("show");
+            document.getElementById("navDrawer").classList.add("show");
+          }
+
+          function closeDrawer() {
+            document.getElementById("drawerBackdrop").classList.remove("show");
+            document.getElementById("navDrawer").classList.remove("show");
+          }
+
+          function setDrawerFilter(filter) {
+            drawerFilter = filter;
+            document.querySelectorAll(".drawer-filter-btn").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.filter === filter);
+            });
+            renderDrawer();
+          }
+
+          function isTelcDone(id) {
+            return Boolean(progress.telc[id]?.done);
+          }
+
+          function isStoryDone(id) {
+            return Boolean(progress.stories[id]?.done);
+          }
+
+          function toggleTelcDone(id, e) {
+            if (e) e.stopPropagation();
+            const cur = progress.telc[id] || {};
+            progress.telc[id] = { ...cur, done: !cur.done };
+            saveProgress();
+            updateTelcControls();
+            renderDrawer();
+          }
+
+          function toggleCurrentTelcDone() {
+            toggleTelcDone(activeTelcId);
+          }
+
+          function toggleStoryDone(id, e) {
+            if (e) e.stopPropagation();
+            const cur = progress.stories[id] || {};
+            progress.stories[id] = { ...cur, done: !cur.done };
+            saveProgress();
+            updateStoryControls();
+            renderStorySelector();
+            renderDrawer();
+          }
+
+          function toggleCurrentStoryDone() {
+            toggleStoryDone(activeStoryId);
+          }
+
+          function updateStoryControls() {
+            const btn = document.getElementById("storyDoneBtn");
+            if (!btn) return;
+            const done = isStoryDone(activeStoryId);
+            btn.classList.toggle("done", done);
+            btn.textContent = done ? "✓ Okundu" : "○ Okundu İşaretle";
+          }
+
+          function updateTelcControls() {
+            const exam = getActiveTelcExam();
+            const idx = telcExams.findIndex(e => e.id === exam.id);
+            const doneCount = telcExams.filter(e => isTelcDone(e.id)).length;
+            const done = isTelcDone(exam.id);
+            const prog = progress.telc[exam.id];
+
+            document.getElementById("telcMenuBtn").textContent = `☰ Metinler (${idx + 1}/${telcExams.length})`;
+            document.getElementById("telcPrevBtn").disabled = idx <= 0;
+            document.getElementById("telcNextBtn").disabled = idx >= telcExams.length - 1;
+
+            const doneBtn = document.getElementById("telcDoneBtn");
+            doneBtn.classList.toggle("done", done);
+            if (done && prog && typeof prog.score === "number") {
+              doneBtn.textContent = `✓ Çözüldü (${prog.score}/${prog.total})`;
             } else {
-              document.getElementById("storySelector").style.display = "none";
-              document.getElementById("storyView").style.display = "none";
-              document.getElementById("favsView").style.display = "block";
-              document.querySelectorAll(".tab-btn")[1].classList.add("active");
+              doneBtn.textContent = done ? "✓ Çözüldü" : "○ Çözüldü İşaretle";
+            }
+
+            const qFirst = exam.questions[0]?.num ?? 1;
+            const qLast = exam.questions[exam.questions.length - 1]?.num ?? exam.questions.length;
+            document.getElementById("telcPartBadge").textContent = `${exam.part} · ${doneCount}/${telcExams.length} çözüldü`;
+            document.getElementById("telcOpenTopBtn").textContent = `📝 Soruları Aç (${qFirst}–${qLast})`;
+            document.getElementById("telcOpenBottomBtn").textContent = `📝 Sınav Sorularını Çöz (Aufgaben ${qFirst}–${qLast})`;
+          }
+
+          function stepTelcExam(delta) {
+            const idx = telcExams.findIndex(e => e.id === activeTelcId);
+            const nextIdx = idx + delta;
+            if (nextIdx < 0 || nextIdx >= telcExams.length) return;
+            selectTelcExam(telcExams[nextIdx].id);
+          }
+
+          function renderDrawer() {
+            const allStories = getAllStories();
+            const storiesDone = allStories.filter(s => isStoryDone(s.id)).length;
+            const telcDone = telcExams.filter(e => isTelcDone(e.id)).length;
+
+            document.getElementById("drawerStats").innerHTML = `
+              <span>Hikayeler: ${storiesDone}/${allStories.length} okundu</span>
+              <span>Telc A2: ${telcDone}/${telcExams.length} çözüldü</span>
+            `;
+
+            const matchesFilter = (done) => {
+              if (drawerFilter === "done") return done;
+              if (drawerFilter === "todo") return !done;
+              return true;
+            };
+
+            const filteredStories = allStories.filter(s => matchesFilter(isStoryDone(s.id)));
+            const storiesHtml = `
+              <div class="drawer-group">
+                <div class="drawer-group-title">
+                  <span>📖 Hikayeler (A2)</span>
+                  <span>${storiesDone}/${allStories.length}</span>
+                </div>
+                ${
+                  filteredStories.length === 0
+                    ? `<div class="drawer-subcat">Bu filtrede hikaye yok.</div>`
+                    : filteredStories.map(s => {
+                        const done = isStoryDone(s.id);
+                        const isAct = activeTab === "story" && activeStoryId === s.id;
+                        return `
+                          <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickStoryFromDrawer('${s.id}')">
+                            <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Okundu işaretle" onclick="toggleStoryDone('${s.id}', event)">
+                              ${done ? "✓" : ""}
+                            </button>
+                            <div class="drawer-item-info">
+                              <span class="drawer-item-title">${escapeHtml(s.title)}</span>
+                              <span class="drawer-item-meta">${escapeHtml(s.author)}</span>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")
+                }
+              </div>
+            `;
+
+            const catOrder = [
+              "Ünlüler & Portreler",
+              "Kültür, Film & Müzik",
+              "Günlük Yaşam, İş & Okul",
+              "Spor & Oyun"
+            ];
+            const categories = [...new Set([...catOrder, ...telcExams.map(e => e.category || "Diğer")])];
+
+            let telcItemsCount = 0;
+            const telcGroupsHtml = categories.map(cat => {
+              const items = telcExams
+                .map((ex, idx) => ({ ex, num: idx + 1 }))
+                .filter(({ ex }) => (ex.category || "Diğer") === cat)
+                .filter(({ ex }) => matchesFilter(isTelcDone(ex.id)));
+              if (items.length === 0) return "";
+              telcItemsCount += items.length;
+              return `
+                <div class="drawer-subcat">${escapeHtml(cat)}</div>
+                ${items.map(({ ex, num }) => {
+                  const done = isTelcDone(ex.id);
+                  const prog = progress.telc[ex.id];
+                  const isAct = activeTab === "telc" && activeTelcId === ex.id;
+                  const scoreChip = prog && typeof prog.score === "number"
+                    ? `<span class="score-chip">${prog.score}/${prog.total}</span>`
+                    : "";
+                  return `
+                    <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickTelcFromDrawer('${ex.id}')">
+                      <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Çözüldü işaretle" onclick="toggleTelcDone('${ex.id}', event)">
+                        ${done ? "✓" : ""}
+                      </button>
+                      <div class="drawer-item-info">
+                        <span class="drawer-item-title">${num}. ${escapeHtml(ex.title)}</span>
+                        <span class="drawer-item-meta">${escapeHtml(ex.part)}</span>
+                      </div>
+                      ${scoreChip}
+                    </div>
+                  `;
+                }).join("")}
+              `;
+            }).join("");
+
+            const telcHtml = `
+              <div class="drawer-group">
+                <div class="drawer-group-title">
+                  <span>📝 Telc A2 — Lesen, Teil 2</span>
+                  <span>${telcDone}/${telcExams.length}</span>
+                </div>
+                ${telcItemsCount === 0 ? `<div class="drawer-subcat">Bu filtrede sınav metni yok.</div>` : telcGroupsHtml}
+              </div>
+            `;
+
+            document.getElementById("drawerBody").innerHTML = telcHtml + storiesHtml;
+          }
+
+          function pickStoryFromDrawer(id) {
+            closeDrawer();
+            showTab("story");
+            selectStory(id);
+          }
+
+          function pickTelcFromDrawer(id) {
+            closeDrawer();
+            showTab("telc");
+            selectTelcExam(id);
+          }
+
+          function selectTelcExam(id) {
+            activeTelcId = id;
+            localStorage.setItem("de_active_telc", id);
+            examAnswers = {};
+            examChecked = false;
+            closePopup();
+            renderTelcExam();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function renderTelcExam() {
+            const exam = getActiveTelcExam();
+            if (activeTab === "telc") {
+              document.getElementById("headerTitle").textContent = exam.title;
+            }
+            updateTelcControls();
+            renderReadableText(document.getElementById("telcTextView"), exam.text);
+          }
+
+          function openExamModal() {
+            const exam = getActiveTelcExam();
+            document.getElementById("examModalTitle").textContent = `${exam.part} — ${exam.title}`;
+            document.getElementById("examInstruction").textContent = exam.instruction;
+            renderExamQuestions();
+            document.getElementById("examModal").classList.add("show");
+          }
+
+          function closeExamModal() {
+            document.getElementById("examModal").classList.remove("show");
+          }
+
+          function onExamBackdropClick(e) {
+            if (e.target.id === "examModal") {
+              closeExamModal();
+            }
+          }
+
+          function pickExamAnswer(qNum, value) {
+            if (examChecked) return;
+            examAnswers[qNum] = value;
+            renderExamQuestions();
+          }
+
+          function checkExamAnswers() {
+            const exam = getActiveTelcExam();
+            const unanswered = exam.questions.filter(q => typeof examAnswers[q.num] !== "boolean");
+            if (unanswered.length > 0) {
+              const banner = document.getElementById("examResultBanner");
+              banner.textContent = `Lütfen tüm soruları yanıtla (eksik: ${unanswered.map(q => q.num).join(", ")}).`;
+              banner.style.display = "block";
+              return;
+            }
+            examChecked = true;
+            const correctCount = exam.questions.filter(q => examAnswers[q.num] === q.answer).length;
+            progress.telc[exam.id] = {
+              done: true,
+              score: correctCount,
+              total: exam.questions.length
+            };
+            saveProgress();
+            updateTelcControls();
+            renderExamQuestions();
+          }
+
+          function resetExam() {
+            examAnswers = {};
+            examChecked = false;
+            renderExamQuestions();
+          }
+
+          function renderExamQuestions() {
+            const exam = getActiveTelcExam();
+            const container = document.getElementById("examQuestionsContainer");
+            const banner = document.getElementById("examResultBanner");
+
+            if (examChecked) {
+              const correctCount = exam.questions.filter(q => examAnswers[q.num] === q.answer).length;
+              banner.textContent = `Sonuç: ${correctCount} / ${exam.questions.length} doğru (Çözüldü olarak işaretlendi ✓)`;
+              banner.style.display = "block";
+            } else {
+              banner.style.display = "none";
+            }
+
+            const exHtml = exam.example ? `
+              <div class="exam-q-item is-example">
+                <div class="exam-q-row">
+                  <div class="exam-q-text">
+                    <span class="exam-q-num">Beispiel ${exam.example.num}</span>${escapeHtml(exam.example.statement)}
+                  </div>
+                  <div class="exam-opts">
+                    <button class="exam-opt-btn ${exam.example.answer ? "right-ans" : ""}" type="button" disabled>+ richtig</button>
+                    <button class="exam-opt-btn ${!exam.example.answer ? "right-ans" : ""}" type="button" disabled>− falsch</button>
+                  </div>
+                </div>
+                <div class="exam-explain">${escapeHtml(exam.example.explanation)}</div>
+              </div>
+            ` : "";
+
+            const qHtml = exam.questions.map(q => {
+              const picked = examAnswers[q.num];
+              const isCorrect = examChecked && picked === q.answer;
+              const itemClass = examChecked ? (isCorrect ? "correct" : "wrong") : "";
+
+              const btnClass = (val) => {
+                if (!examChecked) {
+                  return picked === val ? "selected" : "";
+                }
+                if (q.answer === val) return "right-ans";
+                if (picked === val && picked !== q.answer) return "wrong-ans";
+                return "";
+              };
+
+              return `
+                <div class="exam-q-item ${itemClass}">
+                  <div class="exam-q-row">
+                    <div class="exam-q-text">
+                      <span class="exam-q-num">${q.num}</span>${escapeHtml(q.statement)}
+                    </div>
+                    <div class="exam-opts">
+                      <button class="exam-opt-btn ${btnClass(true)}" type="button" onclick="pickExamAnswer(${q.num}, true)">+ richtig</button>
+                      <button class="exam-opt-btn ${btnClass(false)}" type="button" onclick="pickExamAnswer(${q.num}, false)">− falsch</button>
+                    </div>
+                  </div>
+                  ${examChecked ? `<div class="exam-explain">${escapeHtml(q.explanation)}</div>` : ""}
+                </div>
+              `;
+            }).join("");
+
+            container.innerHTML = exHtml + qHtml;
+          }
+
+          function showTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll(".tab-btn").forEach(b => {
+              b.classList.toggle("active", b.dataset.tab === tab);
+            });
+            closePopup();
+            document.getElementById("storyBar").style.display = tab === "story" ? "flex" : "none";
+            document.getElementById("storySelector").style.display = tab === "story" ? "flex" : "none";
+            document.getElementById("storyView").style.display = tab === "story" ? "block" : "none";
+            document.getElementById("telcView").style.display = tab === "telc" ? "block" : "none";
+            document.getElementById("favsView").style.display = tab === "favs" ? "block" : "none";
+
+            if (tab === "story") {
+              const allStories = getAllStories();
+              const story = allStories.find(s => s.id === activeStoryId) || allStories[0];
+              document.getElementById("headerTitle").textContent = story.title;
+              updateStoryControls();
+            } else if (tab === "telc") {
+              const exam = getActiveTelcExam();
+              document.getElementById("headerTitle").textContent = exam.title;
+              renderTelcExam();
+            } else {
+              document.getElementById("headerTitle").textContent = "Favoriler";
               if (favMode === "quiz" && quizQueue.length === 0 && favorites.length > 0) {
                 startQuiz(false);
               } else {
@@ -1615,16 +2908,20 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           }
 
-          const storyView = document.getElementById("storyView");
-          storyView.addEventListener("click", (e) => {
+          function handleReadableClick(e) {
             const target = e.target.closest(".word");
             if (!target) return;
             onWordClick(target, target.dataset.word || "");
-          });
+          }
+
+          document.getElementById("storyView").addEventListener("click", handleReadableClick);
+          document.getElementById("telcTextView").addEventListener("click", handleReadableClick);
 
           applyReaderPrefs();
           renderStorySelector();
           renderStory();
+          updateStoryControls();
+          renderTelcExam();
     </script>
   </body>
 </html>
