@@ -1334,6 +1334,285 @@
         flex-wrap: wrap;
         margin-bottom: 12px;
       }
+      /* Telc Alt Sekmeler & Schreiben Teil 1 */
+      .telc-subtabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .telc-subtab-btn {
+        flex: 1 1 180px;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 12px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        text-align: center;
+        transition: border-color 0.15s, background 0.15s;
+        touch-action: manipulation;
+      }
+      .telc-subtab-btn:hover {
+        border-color: var(--accent);
+      }
+      .telc-subtab-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .schreiben-instruction-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      .schreiben-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.15fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .schreiben-sources {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .source-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      }
+      .source-card-title {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        margin: 0 0 10px 0;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      .source-kv-table {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 14px;
+        font-size: 14.5px;
+        line-height: 1.5;
+      }
+      .source-kv-key {
+        color: var(--muted);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .source-kv-val {
+        color: var(--heading);
+        font-weight: 600;
+      }
+      .source-card.is-bizcard {
+        background: linear-gradient(135deg, var(--surface) 0%, var(--highlight) 100%);
+        border: 1.5px solid var(--border);
+      }
+      .source-biz-lines {
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .source-biz-lines div:first-child {
+        font-weight: 800;
+        font-size: 15.5px;
+        color: var(--heading);
+        margin-bottom: 2px;
+      }
+      .source-card.is-note {
+        background: var(--surface);
+        border: 1.5px dashed var(--accent);
+      }
+      .source-note-body {
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: calc(var(--reader-font-size) - 4px);
+        line-height: 1.7;
+      }
+      .source-note-body p {
+        margin: 0 0 8px 0;
+      }
+      .source-note-body p:last-child {
+        margin-bottom: 0;
+      }
+      .schreiben-form-card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 3px 14px rgba(0, 0, 0, 0.06);
+      }
+      .schreiben-url-bar {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 3px 11px;
+        margin-bottom: 10px;
+      }
+      .schreiben-form-title {
+        margin: 0 0 6px 0;
+        font-size: 17px;
+        color: var(--heading);
+      }
+      .schreiben-form-intro {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin: 0 0 14px 0;
+        line-height: 1.55;
+      }
+      .schreiben-form-subhead {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent);
+        margin: 14px 0 8px 0;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+      .schreiben-row {
+        display: grid;
+        grid-template-columns: minmax(120px, 165px) 1fr auto;
+        align-items: center;
+        gap: 6px 10px;
+        padding: 7px 0;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.14);
+      }
+      .schreiben-row:last-of-type {
+        border-bottom: none;
+      }
+      .schreiben-label {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.35;
+      }
+      .schreiben-static-val {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 7px 11px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text);
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .schreiben-static-val.is-example {
+        background: var(--highlight);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .schreiben-input-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .schreiben-input {
+        width: 100%;
+        padding: 8px 11px;
+        border: 1.5px solid var(--accent);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14.5px;
+        font-weight: 600;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .schreiben-input:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+      }
+      .schreiben-input.is-correct {
+        border-color: #16a34a;
+        background: rgba(34, 197, 94, 0.12);
+      }
+      .schreiben-input.is-wrong {
+        border-color: #dc2626;
+        background: rgba(239, 68, 68, 0.1);
+      }
+      .schreiben-num-badge {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12.5px;
+        font-weight: 800;
+        background: var(--accent);
+        color: #fff;
+        flex-shrink: 0;
+      }
+      .schreiben-num-badge.is-example {
+        background: var(--muted);
+      }
+      .schreiben-num-badge.is-empty {
+        visibility: hidden;
+      }
+      .schreiben-num-badge.is-correct {
+        background: #16a34a;
+      }
+      .schreiben-num-badge.is-wrong {
+        background: #dc2626;
+      }
+      .schreiben-feedback {
+        grid-column: 1 / -1;
+        font-size: 12.5px;
+        line-height: 1.45;
+        padding: 6px 10px;
+        border-radius: 8px;
+        margin-top: 2px;
+      }
+      .schreiben-feedback.is-correct {
+        background: rgba(34, 197, 94, 0.12);
+        color: #15803d;
+      }
+      .schreiben-feedback.is-wrong {
+        background: rgba(239, 68, 68, 0.1);
+        color: #b91c1c;
+      }
+      body[data-theme="dark"] .schreiben-feedback.is-correct {
+        color: #86efac;
+      }
+      body[data-theme="dark"] .schreiben-feedback.is-wrong {
+        color: #fca5a5;
+      }
+      .schreiben-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .schreiben-actions .primary-btn {
+        flex: 2 1 180px;
+        width: auto;
+      }
+      .schreiben-actions .secondary-btn {
+        flex: 1 1 120px;
+      }
+      @media (max-width: 860px) {
+        .schreiben-layout {
+          grid-template-columns: 1fr;
+        }
+      }
       @media (max-width: 520px) {
         .vocab-grid {
           grid-template-columns: 1fr;
@@ -1342,6 +1621,448 @@
           padding: 6px 9px;
           font-size: 12px;
         }
+        .schreiben-row {
+          grid-template-columns: 1fr auto;
+        }
+        .schreiben-label {
+          grid-column: 1 / -1;
+        }
+      }
+      /* Seviye Seçimi, Sade Başlık & UX Yönergeleri */
+      .brand-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        margin: 0;
+        color: var(--heading);
+        letter-spacing: -0.01em;
+      }
+      .level-pill-btn {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1.5px solid var(--accent);
+        background: var(--highlight);
+        color: var(--accent-text);
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+        touch-action: manipulation;
+      }
+      .level-pill-btn:hover {
+        background: var(--accent);
+        color: #fff;
+      }
+      .page-hint {
+        font-size: 13px;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 13px;
+        margin-bottom: 12px;
+        line-height: 1.45;
+      }
+      .level-modal-card {
+        max-width: 460px;
+        text-align: center;
+      }
+      .level-modal-sub {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0 0 16px 0;
+        line-height: 1.5;
+      }
+      .level-choice-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .level-choice-btn {
+        text-align: left;
+        padding: 16px 14px;
+        border: 1.5px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 14px;
+        cursor: pointer;
+        transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      }
+      .level-choice-btn:hover,
+      .level-choice-btn.active {
+        border-color: var(--accent);
+        background: var(--highlight);
+      }
+      .level-choice-code {
+        display: inline-block;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+        line-height: 1.1;
+        margin-bottom: 4px;
+      }
+      .level-choice-name {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--heading);
+        margin-bottom: 4px;
+      }
+      .level-choice-desc {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+      .level-modal-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .drawer-level-box {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .drawer-level-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .level-seg {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .level-seg-btn {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .level-seg-btn.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+      .drawer-details {
+        margin-bottom: 12px;
+      }
+      .drawer-details > summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 8px 10px;
+        border-radius: 9px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        font-size: 12.5px;
+        font-weight: 800;
+        color: var(--heading);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        user-select: none;
+      }
+      .drawer-details > summary::-webkit-details-marker {
+        display: none;
+      }
+      .drawer-summary-meta {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .level-empty-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 28px 20px;
+        text-align: center;
+      }
+      .level-empty-card h3 {
+        margin: 0 0 8px 0;
+        font-size: 17px;
+        color: var(--heading);
+      }
+      .level-empty-card p {
+        margin: 0 0 16px 0;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .level-empty-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .level-empty-actions .primary-btn,
+      .level-empty-actions .secondary-btn {
+        width: auto;
+      }
+      /* Favoriler Geliştirmeleri */
+      .fav-filter-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .fav-item {
+        border: 1px solid var(--border);
+        align-items: flex-start;
+      }
+      .fav-item.is-known {
+        opacity: 0.78;
+        background: rgba(22, 163, 74, 0.07);
+        border-color: rgba(22, 163, 74, 0.3);
+      }
+      .fav-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .fav-actions {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .fav-suggest-btn {
+        margin-top: 6px;
+        padding: 4px 9px;
+        border-radius: 7px;
+        border: 1px dashed var(--accent);
+        background: var(--highlight);
+        color: var(--accent-text);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .fav-edit-row {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .fav-edit-input {
+        flex: 1 1 180px;
+        padding: 7px 10px;
+        border: 1.5px solid var(--accent);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 13.5px;
+      }
+      .fav-save-btn {
+        padding: 7px 12px;
+        border-radius: 8px;
+        border: none;
+        background: var(--accent);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      @media (max-width: 480px) {
+        .level-choice-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Schreiben Teil 2 Hazır Kalıplar */
+      .phrases-toolbar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 14px;
+      }
+      .phrase-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin-bottom: 14px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      }
+      .phrase-section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      .phrase-section-title {
+        margin: 0;
+        font-size: 16px;
+        color: var(--heading);
+      }
+      .phrase-section-badge {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--accent-text);
+        background: var(--highlight);
+        padding: 3px 9px;
+        border-radius: 999px;
+      }
+      .phrase-subhead {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+        margin: 12px 0 6px 2px;
+      }
+      .phrase-subhead:first-of-type {
+        margin-top: 2px;
+      }
+      .phrase-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .phrase-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 10px 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .phrase-card-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .phrase-de {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.45;
+        word-break: break-word;
+      }
+      .phrase-placeholder {
+        color: var(--accent);
+        background: var(--highlight);
+        padding: 0 5px;
+        border-radius: 5px;
+        font-weight: 800;
+      }
+      .phrase-tr {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.4;
+      }
+      .phrase-meta {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 6px;
+      }
+      .phrase-tag {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+      .phrase-tag.is-du {
+        background: rgba(37, 99, 235, 0.14);
+        color: var(--art-der);
+      }
+      .phrase-tag.is-sie {
+        background: rgba(124, 58, 237, 0.14);
+        color: var(--art-pl);
+      }
+      .phrase-tag.is-both {
+        background: rgba(21, 128, 61, 0.14);
+        color: var(--art-das);
+      }
+      .phrase-tag.is-boost {
+        background: rgba(217, 119, 6, 0.18);
+        color: var(--art-derdie);
+      }
+      .phrase-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .phrase-actions {
+        display: flex;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .phrase-tip-callout {
+        margin-top: 10px;
+        padding: 9px 12px;
+        border-radius: 9px;
+        background: var(--highlight);
+        color: var(--accent-text);
+        font-size: 12.5px;
+        line-height: 1.45;
+      }
+      .exam-tips-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 10px;
+      }
+      .exam-tip-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: 10px;
+        padding: 11px 13px;
+      }
+      .exam-tip-item strong {
+        display: block;
+        font-size: 13.5px;
+        color: var(--heading);
+        margin-bottom: 4px;
+      }
+      .exam-tip-item p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .sample-mail-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .sample-mail-box {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: calc(var(--reader-font-size) - 3px);
+        line-height: 1.75;
+      }
+      .sample-mail-box p {
+        margin: 0 0 10px 0;
+      }
+      .sample-mail-box p:last-child {
+        margin-bottom: 0;
+      }
+      .sample-mail-task {
+        font-family: inherit;
+        font-size: 13px;
+        color: var(--muted);
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+        border-bottom: 1px dashed var(--border);
+        line-height: 1.5;
       }
     </style>
   </head>
@@ -1351,22 +2072,31 @@
         <button
           class="menu-toggle-btn"
           type="button"
-          title="Metin Menüsü"
+          title="Menü"
           onclick="openDrawer()"
         >
-          ☰ Menü
+          ☰
         </button>
-        <h1 id="headerTitle">Deutsch Okuyucu</h1>
+        <h1 id="headerTitle" class="brand-title">Deutsch Okuyucu</h1>
+        <button
+          id="headerLevelBtn"
+          class="level-pill-btn"
+          type="button"
+          title="Seviye Değiştir"
+          onclick="openLevelModal()"
+        >
+          A2 ▾
+        </button>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="story" onclick="showTab('story')">
           Hikayeler
         </button>
         <button class="tab-btn" data-tab="telc" onclick="showTab('telc')">
-          Telc A2
+          Telc
         </button>
         <button class="tab-btn" data-tab="vocab" onclick="showTab('vocab')">
-          A2 Kelimeler
+          Kelimeler
         </button>
         <button class="tab-btn" data-tab="favs" onclick="showTab('favs')">
           Favoriler (<span id="favCount">0</span>)
@@ -1384,10 +2114,21 @@
     </header>
 
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
-    <aside id="navDrawer" class="nav-drawer" aria-label="Metin Menüsü">
+    <aside id="navDrawer" class="nav-drawer" aria-label="Menü">
       <div class="drawer-header">
-        <h2>📚 Metinler &amp; Sınavlar</h2>
+        <h2>Menü</h2>
         <button class="modal-close" type="button" onclick="closeDrawer()">✕</button>
+      </div>
+      <div class="drawer-level-box">
+        <div class="drawer-level-label">Aktif Seviye</div>
+        <div class="level-seg">
+          <button id="drawerLevelA1" class="level-seg-btn" type="button" onclick="selectLevel('A1')">
+            A1 · Başlangıç
+          </button>
+          <button id="drawerLevelA2" class="level-seg-btn" type="button" onclick="selectLevel('A2')">
+            A2 · Temel Üstü
+          </button>
+        </div>
       </div>
       <div id="drawerStats" class="drawer-stats"></div>
       <div class="drawer-filters">
@@ -1395,14 +2136,39 @@
           Tümü
         </button>
         <button class="drawer-filter-btn" data-filter="todo" type="button" onclick="setDrawerFilter('todo')">
-          Çözülmedi
+          Bekleyen
         </button>
         <button class="drawer-filter-btn" data-filter="done" type="button" onclick="setDrawerFilter('done')">
-          Çözüldü ✓
+          Tamamlanan ✓
         </button>
       </div>
       <div id="drawerBody" class="drawer-body"></div>
     </aside>
+
+    <div id="levelModal" class="modal-backdrop" onclick="onLevelBackdropClick(event)">
+      <div class="modal-card level-modal-card">
+        <div class="modal-header">
+          <h3>Seviyeni Seç</h3>
+          <button id="levelModalCloseBtn" class="modal-close" type="button" onclick="closeLevelModal()">✕</button>
+        </div>
+        <p class="level-modal-sub">
+          Hangi Almanca seviyesiyle çalışmak istersin? Seçimin tarayıcıda saklanır, istediğin zaman menüden değiştirebilirsin.
+        </p>
+        <div class="level-choice-grid">
+          <button id="levelChoiceA1" class="level-choice-btn" type="button" onclick="selectLevel('A1', true)">
+            <span class="level-choice-code">A1</span>
+            <span class="level-choice-name">Başlangıç</span>
+            <span class="level-choice-desc">Temel okuma, kelime ve A1 sınav hazırlığı</span>
+          </button>
+          <button id="levelChoiceA2" class="level-choice-btn" type="button" onclick="selectLevel('A2', true)">
+            <span class="level-choice-code">A2</span>
+            <span class="level-choice-name">Temel Üstü</span>
+            <span class="level-choice-desc">Hikayeler, 1.041 kelime, Telc A2 Lesen &amp; Schreiben</span>
+          </button>
+        </div>
+        <p class="level-modal-note">Sonraki açılışlarda seçtiğin seviye otomatik açılır.</p>
+      </div>
+    </div>
 
     <div id="aaPopover" class="aa-popover">
       <div class="aa-section">
@@ -1488,11 +2254,8 @@
 
     <div id="storyBar" class="reader-bar">
       <div class="reader-bar-group">
-        <button class="nav-step-btn" type="button" onclick="openDrawer()">
-          ☰ Hikaye Seç
-        </button>
         <button id="storyDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentStoryDone()">
-          ○ Okundu İşaretle
+          ○ Okundu
         </button>
       </div>
       <div class="reader-bar-group">
@@ -1501,45 +2264,123 @@
         </button>
       </div>
     </div>
+    <div id="storyHint" class="page-hint">
+      Anlamını görmek istediğin kelimeye dokun; cümle çevirisi için metni seç.
+    </div>
     <div id="storySelector" class="story-selector"></div>
     <div id="storyView" class="story-box"></div>
 
     <div id="telcView" style="display: none">
-      <div class="reader-bar">
-        <div class="reader-bar-group">
-          <button id="telcMenuBtn" class="nav-step-btn" type="button" onclick="openDrawer()">
-            ☰ Metinler
-          </button>
-          <button id="telcPrevBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(-1)" title="Önceki Metin">
-            ←
-          </button>
-          <button id="telcNextBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(1)" title="Sonraki Metin">
-            →
-          </button>
-          <button id="telcDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentTelcDone()">
-            ○ Çözüldü İşaretle
-          </button>
+      <div class="telc-subtabs">
+        <button id="telcSubLesenBtn" class="telc-subtab-btn active" type="button" onclick="setTelcSubMode('lesen')">
+          📖 Lesen (<span id="telcLesenCount">0</span>)
+        </button>
+        <button id="telcSubSchreibenBtn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('schreiben')">
+          ✍️ Schreiben (<span id="telcSchreibenCount">0</span>)
+        </button>
+        <button id="telcSubPhrasesBtn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('phrases')">
+          💬 Kalıplar
+        </button>
+      </div>
+
+      <div id="telcLesenPanel">
+        <div id="telcLesenBar" class="reader-bar">
+          <div class="reader-bar-group">
+            <button id="telcPrevBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(-1)" title="Önceki Metin">
+              ←
+            </button>
+            <button id="telcMenuBtn" class="nav-step-btn" type="button" onclick="openDrawer()">
+              1 / 12
+            </button>
+            <button id="telcNextBtn" class="nav-step-btn" type="button" onclick="stepTelcExam(1)" title="Sonraki Metin">
+              →
+            </button>
+            <button id="telcDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentTelcDone()">
+              ○ Çözüldü
+            </button>
+          </div>
+          <div class="reader-bar-group">
+            <button id="telcOpenTopBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
+              📝 Soruları Çöz
+            </button>
+          </div>
         </div>
-        <div class="reader-bar-group">
-          <span id="telcPartBadge" class="telc-badge">Telc A2 — Lesen, Teil 2</span>
-          <button id="telcOpenTopBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
-            📝 Soruları Aç
+        <div id="telcLesenHint" class="page-hint">
+          Metni oku (kelimelere dokunarak çeviri görebilirsin), ardından <strong>Soruları Çöz</strong> ile kendini test et.
+        </div>
+        <div id="telcTextView" class="story-box"></div>
+        <div id="telcBottomCta" class="telc-bottom-cta">
+          <button id="telcOpenBottomBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
+            📝 Soruları Çöz
           </button>
         </div>
       </div>
-      <div id="telcTextView" class="story-box"></div>
-      <div class="telc-bottom-cta">
-        <button id="telcOpenBottomBtn" class="telc-open-btn" type="button" onclick="openExamModal()">
-          📝 Sınav Sorularını Çöz
-        </button>
+
+      <div id="telcSchreibenPanel" style="display: none">
+        <div id="telcSchreibenBar" class="reader-bar">
+          <div class="reader-bar-group">
+            <button id="schreibenPrevBtn" class="nav-step-btn" type="button" onclick="stepSchreibenExam(-1)" title="Önceki Form">
+              ←
+            </button>
+            <button id="schreibenMenuBtn" class="nav-step-btn" type="button" onclick="openDrawer()">
+              1 / 3
+            </button>
+            <button id="schreibenNextBtn" class="nav-step-btn" type="button" onclick="stepSchreibenExam(1)" title="Sonraki Form">
+              →
+            </button>
+            <button id="schreibenDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentSchreibenDone()">
+              ○ Çözüldü
+            </button>
+          </div>
+          <div class="reader-bar-group">
+            <span id="schreibenPartBadge" class="telc-badge">Schreiben · Teil 1</span>
+          </div>
+        </div>
+        <div id="telcSchreibenHint" class="page-hint">
+          Soldaki kart ve notlardaki bilgileri kullanarak sağdaki formun <strong>1–5</strong> numaralı alanlarını doldur.
+        </div>
+        <div id="schreibenContainer"></div>
+      </div>
+
+      <div id="telcPhrasesPanel" style="display: none">
+        <div class="page-hint">
+          <strong>Schreiben · Teil 2</strong> (E-posta / kısa mesaj) için hazır kalıplar. Dinlemek için <strong>🔊</strong>, kopyalamak için <strong>📋</strong>, kartla çalışmak için <strong>☆</strong> simgesine dokun.
+        </div>
+        <div class="phrases-toolbar">
+          <div class="vocab-search-wrap">
+            <input
+              id="phraseSearchInput"
+              class="vocab-search-input"
+              type="text"
+              placeholder="Kalıp veya Türkçe anlam ara... (örn: Termin, weil, teşekkür)"
+              oninput="onPhraseSearchInput(this.value)"
+            />
+            <button
+              id="phraseSearchClear"
+              class="vocab-search-clear"
+              type="button"
+              title="Temizle"
+              onclick="clearPhraseSearch()"
+            >
+              ✕
+            </button>
+          </div>
+          <div id="phraseFilterRow" class="vocab-filter-row" style="margin-bottom: 0">
+            <button class="vocab-chip active" data-pfilter="all" type="button" onclick="setPhraseFilter('all')">Tümü</button>
+            <button class="vocab-chip" data-pfilter="du" type="button" onclick="setPhraseFilter('du')">🤝 Arkadaşça (du)</button>
+            <button class="vocab-chip" data-pfilter="sie" type="button" onclick="setPhraseFilter('sie')">💼 Resmi (Sie)</button>
+            <button class="vocab-chip" data-pfilter="boost" type="button" onclick="setPhraseFilter('boost')">⭐ Puan Artıran</button>
+          </div>
+        </div>
+        <div id="phrasesContainer"></div>
       </div>
     </div>
 
     <div id="vocabView" style="display: none">
-      <div class="vocab-panel">
+      <div id="vocabPanel" class="vocab-panel">
         <div class="vocab-top-row">
           <div class="vocab-title-wrap">
-            <h2>Almanca A2 Kelime Listesi</h2>
+            <h2 id="vocabHeading">A2 Kelime Listesi</h2>
             <div id="vocabProgressText" class="vocab-subtitle"></div>
           </div>
           <div class="fav-mode-group">
@@ -1566,7 +2407,7 @@
             id="vocabSearchInput"
             class="vocab-search-input"
             type="text"
-            placeholder="Almanca veya Türkçe kelime ara... (örn: Antrag, sınav, der)"
+            placeholder="Almanca veya Türkçe kelime ara..."
             oninput="onVocabSearchInput(this.value)"
           />
           <button
@@ -1792,6 +2633,11 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           ];
 
+          // Seviye Yönetimi (A1 / A2) — Tarayıcıda kalıcı
+          const savedLevelRaw = localStorage.getItem("de_level");
+          let hasChosenLevel = savedLevelRaw === "A1" || savedLevelRaw === "A2";
+          let activeLevel = hasChosenLevel ? savedLevelRaw : "A2";
+
           let customStories = [];
           try {
             customStories = JSON.parse(localStorage.getItem("de_custom_stories") || "[]");
@@ -1801,6 +2647,10 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
           function getAllStories() {
             return [...stories, ...customStories];
+          }
+
+          function getLevelStories() {
+            return getAllStories().filter(s => (s.level || "A2") === activeLevel);
           }
 
           let activeStoryId = localStorage.getItem("de_active_story") || stories[0].id;
@@ -1837,28 +2687,55 @@ Das ist wichtig, damit man sich selbst bleibt.`
             "fernseher": "televizyon",
             "obwohl": "-e rağmen",
             "arm": "fakir",
-            "spannende": "heyecan verici"
+            "spannende": "heyecan verici",
+            "bewegen": "hareket ettirmek",
+            "bewegt": "hareket ettiriyor / hareketli",
+            "umziehen": "taşınmak, üstünü değiştirmek",
+            "ziehen": "çekmek, taşınmak",
+            "bekommen": "almak, elde etmek",
+            "laufen": "koşmak, yürümek",
+            "fahren": "(araçla) gitmek, sürmek",
+            "tragen": "taşımak, giymek",
+            "bleiben": "kalmak",
+            "lassen": "bırakmak, izin vermek",
+            "stellen": "koymak (dik)",
+            "legen": "koymak (yatay)",
+            "setzen": "oturtmak, koymak",
+            "halten": "tutmak, durmak",
+            "schaffen": "başarmak, yetiştirmek",
+            "treiben": "(spor) yapmak, sürüklemek",
+            "kümmern": "ilgilenmek, bakmak",
+            "behandeln": "davranmak, tedavi etmek",
+            "passen": "uymak, yakışmak",
+            "bewerben": "başvurmak"
           };
 
-          let currentItem = { de: "", tr: "" };
+          let currentItem = { de: "", tr: "", favDe: "", favTr: "" };
           let favorites = [];
           try {
             favorites = JSON.parse(localStorage.getItem("de_favs") || "[]");
+            if (!Array.isArray(favorites)) favorites = [];
           } catch (e) {
             favorites = [];
           }
 
-          // 1. Çeviri Önbelleği (Cache)
+          function saveFavorites() {
+            try {
+              localStorage.setItem("de_favs", JSON.stringify(favorites));
+            } catch (e) {}
+          }
+
+          // 1. Çeviri Önbelleği (Cache v3 — tek kelime sözlük iyileştirmesi)
           let transCache = {};
           try {
-            transCache = JSON.parse(localStorage.getItem("de_trans_cache_v2") || "{}");
+            transCache = JSON.parse(localStorage.getItem("de_trans_cache_v3") || "{}");
           } catch (e) {
             transCache = {};
           }
 
           function saveTransCache() {
             try {
-              localStorage.setItem("de_trans_cache_v2", JSON.stringify(transCache));
+              localStorage.setItem("de_trans_cache_v3", JSON.stringify(transCache));
             } catch (e) {}
           }
 
@@ -1997,6 +2874,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
             const newStory = {
               id: "custom_" + Date.now(),
+              level: activeLevel,
               title,
               author,
               text,
@@ -2046,8 +2924,12 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
           function renderStorySelector() {
             const selector = document.getElementById("storySelector");
-            const allStories = getAllStories();
-            const pillsHtml = allStories.map(s => `
+            const levelStories = getLevelStories();
+            if (levelStories.length === 0) {
+              selector.innerHTML = "";
+              return;
+            }
+            selector.innerHTML = levelStories.map(s => `
               <button class="story-pill ${s.id === activeStoryId ? "active" : ""}" onclick="selectStory('${s.id}')">
                 <div class="story-pill-top">
                   <span class="story-pill-title">${escapeHtml(s.title)}</span>
@@ -2056,11 +2938,6 @@ Das ist wichtig, damit man sich selbst bleibt.`
                 <span class="story-pill-author">${escapeHtml(s.author)}</span>
               </button>
             `).join("");
-            selector.innerHTML = pillsHtml + `
-              <button class="add-story-pill" type="button" onclick="openAddStoryModal()">
-                + Hikaye Ekle
-              </button>
-            `;
           }
 
           function selectStory(id) {
@@ -2069,6 +2946,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
             closePopup();
             renderStorySelector();
             renderStory();
+            updateStoryControls();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
 
@@ -2102,13 +2980,50 @@ Das ist wichtig, damit man sich selbst bleibt.`
           let lastSelectionText = "";
           let hideSelTimer = null;
 
+          function renderEmptyLevelCard(sectionName, extraBtnHtml = "") {
+            const otherLevel = activeLevel === "A1" ? "A2" : "A1";
+            return `
+              <div class="level-empty-card">
+                <h3>${activeLevel} · ${escapeHtml(sectionName)}</h3>
+                <p>${activeLevel} seviyesi için bu bölümde henüz içerik eklenmedi. Yeni içerikler eklendikçe burada görünecek.</p>
+                <div class="level-empty-actions">
+                  <button class="primary-btn" type="button" onclick="selectLevel('${otherLevel}')">
+                    ${otherLevel} İçeriklerine Geç
+                  </button>
+                  ${extraBtnHtml}
+                </div>
+              </div>
+            `;
+          }
+
           function renderStory() {
-            const allStories = getAllStories();
-            const story = allStories.find(s => s.id === activeStoryId) || allStories[0];
-            document.getElementById("headerTitle").textContent = story.title;
+            const levelStories = getLevelStories();
+            const container = document.getElementById("storyView");
+            const doneBtn = document.getElementById("storyDoneBtn");
+            const hintEl = document.getElementById("storyHint");
+
+            if (levelStories.length === 0) {
+              if (doneBtn) doneBtn.style.display = "none";
+              if (hintEl) hintEl.style.display = "none";
+              container.className = "";
+              container.innerHTML = renderEmptyLevelCard(
+                "Hikayeler",
+                `<button class="secondary-btn" type="button" onclick="openAddStoryModal()">+ ${activeLevel} Hikaye Ekle</button>`
+              );
+              updateFavCount();
+              return;
+            }
+
+            if (doneBtn) doneBtn.style.display = "";
+            if (hintEl) hintEl.style.display = activeTab === "story" ? "block" : "none";
+            container.className = "story-box";
+            let story = levelStories.find(s => s.id === activeStoryId);
+            if (!story) {
+              story = levelStories[0];
+              activeStoryId = story.id;
+            }
             document.title = `${story.title} — Deutsch Okuyucu`;
 
-            const container = document.getElementById("storyView");
             const blocks = story.text
               .split(/\n\s*\n/)
               .map(b => b.trim())
@@ -2121,16 +3036,40 @@ Das ist wichtig, damit man sich selbst bleibt.`
               const sentencesHtml = splitSentences(block).map(wrapSentence).join(" ");
               return `<p>${sentencesHtml}</p>`;
             }).join("");
+            updateStoryControls();
             updateFavCount();
           }
 
           function cleanText(t) {
-            return t.replace(/[.,!?;:"()«»„“]/g, "").trim();
+            return t.replace(/[.,!?;:"()«»„“‚‘']/g, "").trim();
           }
 
           function clearHighlights() {
             document.querySelectorAll(".active-word").forEach(x => x.classList.remove("active-word"));
             document.querySelectorAll(".active-sentence").forEach(x => x.classList.remove("active-sentence"));
+          }
+
+          function getCleanDictionaryLookup(word) {
+            const key = cleanText(word).toLowerCase();
+            if (!key || key.includes(" ")) return null;
+            const a2Match = findA2Lookup(key);
+            if (a2Match) {
+              return {
+                de: a2Match.fullDe,
+                tr: a2Match.tr,
+                note: a2Match.art
+                  ? `A2 Sözlük (${a2Match.art} ${a2Match.word})`
+                  : "A2 Sözlük"
+              };
+            }
+            if (localDict[key]) {
+              return {
+                de: word,
+                tr: localDict[key],
+                note: "Yerel sözlük"
+              };
+            }
+            return null;
           }
 
           async function onWordClick(el, rawWord) {
@@ -2149,21 +3088,20 @@ Das ist wichtig, damit man sich selbst bleibt.`
             if (!word) return;
             openPopup(word, "Çevriliyor...", Boolean(currentSentenceEl), Boolean(sentenceText && sentenceText.includes(" ")));
 
-            const key = word.toLowerCase();
-            const a2Match = !localDict[key] ? findA2Lookup(key) : null;
-            const wordPromise = localDict[key]
-              ? Promise.resolve({ text: localDict[key], note: "Yerel sözlük" })
-              : a2Match
-                ? Promise.resolve({
-                    text: a2Match.tr,
-                    note: a2Match.art
-                      ? `A2 Kelime Listesi (${a2Match.art} ${a2Match.word})`
-                      : "A2 Kelime Listesi"
-                  })
-                : fetchTranslation(word).then(res => ({
-                    text: res.text,
-                    note: res.fromCache ? "Önbellek" : "Çevrimiçi çeviri"
-                  }));
+            const dictMatch = getCleanDictionaryLookup(word);
+            const wordPromise = dictMatch
+              ? Promise.resolve({
+                  text: dictMatch.tr,
+                  note: dictMatch.note,
+                  favDe: dictMatch.de,
+                  favTr: dictMatch.tr
+                })
+              : fetchTranslation(word).then(res => ({
+                  text: res.text,
+                  note: res.fromCache ? "Sözlük (Önbellek)" : "Çevrimiçi sözlük",
+                  favDe: word,
+                  favTr: res.text
+                }));
 
             const sentencePromise = sentenceText && sentenceText.includes(" ")
               ? fetchTranslation(sentenceText)
@@ -2171,7 +3109,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
             wordPromise.then(wRes => {
               if (currentItem.de === word) {
-                setPopupMeaning(word, wRes.text, wRes.note);
+                setPopupMeaning(word, wRes.text, wRes.note, wRes.favDe, wRes.favTr);
               }
             });
 
@@ -2209,24 +3147,37 @@ Das ist wichtig, damit man sich selbst bleibt.`
               ? data[0].map(part => part[0] || "").join("").trim()
               : "";
 
+            // Tek kelimelerde MT pivot hatalarını (örn. bewegen -> taşınmak) önlemek için
+            // öncelikle gerçek çift dilli sözlük (data[1]) anlamlarını kullan.
             if (isSingleWord && Array.isArray(data[1]) && data[1].length > 0) {
-              const extras = [];
+              const ranked = [];
               const seen = new Set();
-              if (mainTr) seen.add(mainTr.toLowerCase());
               for (const group of data[1]) {
-                const terms = Array.isArray(group[1]) ? group[1] : [];
-                for (const term of terms) {
-                  const clean = String(term).trim();
-                  if (clean && !seen.has(clean.toLowerCase())) {
-                    seen.add(clean.toLowerCase());
-                    extras.push(clean);
-                    if (extras.length >= 3) break;
+                const detailed = Array.isArray(group[2]) ? group[2] : [];
+                if (detailed.length > 0) {
+                  for (const entry of detailed) {
+                    const term = String(entry[0] || "").trim();
+                    const score = typeof entry[3] === "number" ? entry[3] : 0;
+                    if (term && !seen.has(term.toLowerCase())) {
+                      seen.add(term.toLowerCase());
+                      ranked.push({ term, score });
+                    }
+                  }
+                } else {
+                  const terms = Array.isArray(group[1]) ? group[1] : [];
+                  for (const termRaw of terms) {
+                    const term = String(termRaw || "").trim();
+                    if (term && !seen.has(term.toLowerCase())) {
+                      seen.add(term.toLowerCase());
+                      ranked.push({ term, score: 0 });
+                    }
                   }
                 }
-                if (extras.length >= 3) break;
               }
-              if (mainTr && extras.length > 0) {
-                return `${mainTr} (${extras.join(", ")})`;
+              ranked.sort((a, b) => b.score - a.score);
+              const topTerms = ranked.slice(0, 3).map(r => r.term);
+              if (topTerms.length > 0) {
+                return topTerms.join(", ");
               }
             }
             return mainTr;
@@ -2271,10 +3222,16 @@ Das ist wichtig, damit man sich selbst bleibt.`
             const btn = document.getElementById("selectionBtn");
             const storyEl = document.getElementById("storyView");
             const telcEl = document.getElementById("telcTextView");
+            const schreibenEl = document.getElementById("schreibenContainer");
+            const activeTag = document.activeElement?.tagName;
             const inReadable =
+              activeTag !== "INPUT" &&
+              activeTag !== "TEXTAREA" &&
               selObj &&
               selObj.rangeCount > 0 &&
-              (storyEl.contains(selObj.anchorNode) || telcEl.contains(selObj.anchorNode));
+              (storyEl.contains(selObj.anchorNode) ||
+                telcEl.contains(selObj.anchorNode) ||
+                (schreibenEl && schreibenEl.contains(selObj.anchorNode)));
 
             if (sel && sel.includes(" ") && inReadable) {
               clearTimeout(hideSelTimer);
@@ -2325,7 +3282,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
           }
 
           function openPopup(de, loadingText, showSentenceBtn = false, showContextLoading = false) {
-            currentItem = { de, tr: "" };
+            currentItem = { de, tr: "", favDe: de, favTr: "" };
             document.getElementById("popupWord").textContent = de;
             document.getElementById("popupMeaning").textContent = loadingText;
             document.getElementById("popupNote").textContent = "";
@@ -2343,8 +3300,8 @@ Das ist wichtig, damit man sich selbst bleibt.`
             updateFavBtnIcon();
           }
 
-          function setPopupMeaning(de, tr, note) {
-            currentItem = { de, tr };
+          function setPopupMeaning(de, tr, note, favDe = de, favTr = tr) {
+            currentItem = { de, tr, favDe: favDe || de, favTr: favTr || tr };
             document.getElementById("popupMeaning").textContent = tr;
             document.getElementById("popupNote").textContent = note;
             updateFavBtnIcon();
@@ -2368,31 +3325,52 @@ Das ist wichtig, damit man sich selbst bleibt.`
             speakText(currentItem.de);
           }
 
+          function getCurrentFavTarget() {
+            const de = (currentItem.favDe || currentItem.de || "").trim();
+            const tr = (currentItem.favTr || currentItem.tr || "").trim();
+            return { de, tr };
+          }
+
+          function findFavIndexByDe(de) {
+            const lower = (de || "").trim().toLowerCase();
+            return favorites.findIndex(f => (f.de || "").trim().toLowerCase() === lower);
+          }
+
           function toggleFav() {
-            if (!currentItem.de || !currentItem.tr) return;
-            const idx = favorites.findIndex(f => f.de.toLowerCase() === currentItem.de.toLowerCase());
+            const target = getCurrentFavTarget();
+            if (!target.de || !target.tr) return;
+            let idx = findFavIndexByDe(target.de);
+            if (idx === -1 && currentItem.de && currentItem.de.toLowerCase() !== target.de.toLowerCase()) {
+              idx = findFavIndexByDe(currentItem.de);
+            }
             if (idx > -1) {
               favorites.splice(idx, 1);
             } else {
-              favorites.unshift(currentItem);
+              favorites.unshift({ de: target.de, tr: target.tr, known: false });
             }
-            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            saveFavorites();
             updateFavBtnIcon();
             updateFavCount();
             renderFavs();
           }
 
           function updateFavBtnIcon() {
-            const exists = favorites.some(f => f.de.toLowerCase() === currentItem.de.toLowerCase());
+            const target = getCurrentFavTarget();
+            const exists =
+              findFavIndexByDe(target.de) > -1 ||
+              (currentItem.de ? findFavIndexByDe(currentItem.de) > -1 : false);
             document.getElementById("favToggleBtn").textContent = exists ? "★" : "☆";
           }
 
           function updateFavCount() {
-            document.getElementById("favCount").textContent = favorites.length;
+            const todoCount = favorites.filter(f => !f.known).length;
+            document.getElementById("favCount").textContent = todoCount;
           }
 
-          // 4. Favorilerden Flashcard / Mini Quiz
+          // 4. Favorilerden Flashcard / Mini Quiz (Biliyorum durumu tarayıcıda kalıcı)
           let favMode = "list";
+          let favFilter = "todo";
+          let editingFavIdx = -1;
           let quizQueue = [];
           let quizKnownCount = 0;
           let quizTotalCount = 0;
@@ -2400,6 +3378,7 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
           function setFavMode(mode) {
             favMode = mode;
+            editingFavIdx = -1;
             if (mode === "quiz") {
               startQuiz(false);
             } else {
@@ -2407,8 +3386,14 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
           }
 
+          function setFavFilter(filter) {
+            favFilter = filter;
+            editingFavIdx = -1;
+            renderFavs();
+          }
+
           function startQuiz(shuffle = true) {
-            quizQueue = favorites.map(f => ({ ...f }));
+            quizQueue = favorites.filter(f => !f.known).map(f => ({ ...f }));
             if (shuffle) {
               for (let i = quizQueue.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -2432,11 +3417,71 @@ Das ist wichtig, damit man sich selbst bleibt.`
             const current = quizQueue.shift();
             if (known) {
               quizKnownCount++;
+              const idx = findFavIndexByDe(current.de);
+              if (idx > -1) {
+                favorites[idx].known = true;
+                saveFavorites();
+                updateFavCount();
+              }
             } else {
               quizQueue.push(current);
             }
             quizRevealed = false;
             renderFavs();
+          }
+
+          function resetAllKnownFavs() {
+            if (!confirm("Biliyorum işaretlediğin tüm favori kelimeler tekrar çalışma listesine alınsın mı?")) return;
+            favorites.forEach(f => {
+              f.known = false;
+            });
+            saveFavorites();
+            updateFavCount();
+            startQuiz(true);
+          }
+
+          function toggleFavKnown(index) {
+            if (!favorites[index]) return;
+            favorites[index].known = !favorites[index].known;
+            saveFavorites();
+            updateFavCount();
+            renderFavs();
+          }
+
+          function startEditFav(index) {
+            editingFavIdx = editingFavIdx === index ? -1 : index;
+            renderFavs();
+            if (editingFavIdx > -1) {
+              const inp = document.getElementById(`favEditInput_${index}`);
+              if (inp) inp.focus();
+            }
+          }
+
+          function saveEditFav(index) {
+            const inp = document.getElementById(`favEditInput_${index}`);
+            if (!inp || !favorites[index]) return;
+            const val = inp.value.trim();
+            if (!val) return;
+            favorites[index].tr = val;
+            editingFavIdx = -1;
+            saveFavorites();
+            renderFavs();
+          }
+
+          function applyFavDictSuggestion(index, newTr) {
+            if (!favorites[index]) return;
+            favorites[index].tr = newTr;
+            editingFavIdx = -1;
+            saveFavorites();
+            renderFavs();
+          }
+
+          function getFavDictSuggestion(item) {
+            if (!item || !item.de) return null;
+            const lookup = getCleanDictionaryLookup(item.de);
+            if (!lookup) return null;
+            if ((item.tr || "").trim().toLowerCase() === lookup.tr.trim().toLowerCase()) return null;
+            return lookup.tr;
           }
 
           function speakQuizCard(e) {
@@ -2447,9 +3492,23 @@ Das ist wichtig, damit man sich selbst bleibt.`
           function renderFavs() {
             const view = document.getElementById("favsView");
             if (favorites.length === 0) {
-              view.innerHTML = `<p class="empty">Henüz favori kelime eklemedin.</p>`;
+              view.innerHTML = `
+                <div class="page-hint">
+                  Okuma ekranında veya Kelimeler listesinde <strong>☆</strong> simgesine dokunarak favori kelimelerini buraya ekleyebilirsin.
+                </div>
+                <p class="empty">Henüz favori kelime eklemedin.</p>
+              `;
               return;
             }
+
+            const todoCount = favorites.filter(f => !f.known).length;
+            const knownCount = favorites.filter(f => f.known).length;
+
+            const hint = `
+              <div class="page-hint">
+                <strong>Biliyorum ✓</strong> dediklerin tarayıcıda kaydedilir ve bir daha karşına çıkmaz. İstediğin anlamı ✏️ ile düzenleyebilirsin.
+              </div>
+            `;
 
             const toolbar = `
               <div class="fav-toolbar">
@@ -2458,35 +3517,108 @@ Das ist wichtig, damit man sich selbst bleibt.`
                     Liste (${favorites.length})
                   </button>
                   <button class="fav-mode-btn ${favMode === "quiz" ? "active" : ""}" onclick="setFavMode('quiz')">
-                    Kartla Tekrar
+                    Kartla Tekrar (${todoCount})
                   </button>
                 </div>
-                ${favMode === "quiz" ? `<button class="fav-mode-btn" onclick="startQuiz(true)">Karıştır</button>` : ""}
+                ${favMode === "quiz" && quizQueue.length > 0 ? `<button class="fav-mode-btn" onclick="startQuiz(true)">🔀 Karıştır</button>` : ""}
               </div>
             `;
 
             if (favMode === "list") {
-              view.innerHTML = toolbar + favorites.map((item, i) => `
-                <div class="fav-item">
-                  <div>
-                    <div class="fav-de">${escapeHtml(item.de)}</div>
-                    <div class="fav-tr">${escapeHtml(item.tr)}</div>
-                  </div>
-                  <button class="del-btn" onclick="removeFav(${i})">Sil</button>
+              const filterRow = `
+                <div class="fav-filter-row">
+                  <button class="vocab-chip ${favFilter === "todo" ? "active" : ""}" type="button" onclick="setFavFilter('todo')">
+                    Öğrenilecekler (${todoCount})
+                  </button>
+                  <button class="vocab-chip ${favFilter === "known" ? "active" : ""}" type="button" onclick="setFavFilter('known')">
+                    Bildiklerim ✓ (${knownCount})
+                  </button>
+                  <button class="vocab-chip ${favFilter === "all" ? "active" : ""}" type="button" onclick="setFavFilter('all')">
+                    Tümü (${favorites.length})
+                  </button>
                 </div>
-              `).join("");
+              `;
+
+              const visible = favorites
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item }) => {
+                  if (favFilter === "todo") return !item.known;
+                  if (favFilter === "known") return Boolean(item.known);
+                  return true;
+                });
+
+              const listHtml = visible.length === 0
+                ? `<p class="empty">${favFilter === "todo" ? "Harika! Öğrenilecek favori kelimen kalmadı." : "Bu görünümde kelime yok."}</p>`
+                : visible.map(({ item, idx }) => {
+                    const isEditing = editingFavIdx === idx;
+                    const suggestion = getFavDictSuggestion(item);
+                    return `
+                      <div class="fav-item ${item.known ? "is-known" : ""}">
+                        <button
+                          class="drawer-check ${item.known ? "checked" : ""}"
+                          type="button"
+                          title="${item.known ? "Tekrar öğrenileceklere al" : "Biliyorum olarak işaretle"}"
+                          onclick="toggleFavKnown(${idx})"
+                        >
+                          ${item.known ? "✓" : ""}
+                        </button>
+                        <div class="fav-main">
+                          <div class="fav-de">${escapeHtml(item.de)}</div>
+                          ${
+                            isEditing
+                              ? `<div class="fav-edit-row">
+                                  <input
+                                    id="favEditInput_${idx}"
+                                    class="fav-edit-input"
+                                    type="text"
+                                    value="${escapeHtml(item.tr)}"
+                                    onkeydown="if(event.key==='Enter'){saveEditFav(${idx});}"
+                                  />
+                                  <button class="fav-save-btn" type="button" onclick="saveEditFav(${idx})">Kaydet</button>
+                                  <button class="vocab-chip" type="button" onclick="startEditFav(-1)">İptal</button>
+                                </div>`
+                              : `<div class="fav-tr">${escapeHtml(item.tr)}</div>`
+                          }
+                          ${
+                            suggestion && !isEditing
+                              ? `<button
+                                  class="fav-suggest-btn"
+                                  type="button"
+                                  onclick='applyFavDictSuggestion(${idx}, ${JSON.stringify(suggestion)})'
+                                >
+                                  💡 Sözlük anlamı: ${escapeHtml(suggestion)} (Güncelle)
+                                </button>`
+                              : ""
+                          }
+                        </div>
+                        <div class="fav-actions">
+                          <button class="vocab-mini-btn" type="button" title="Dinle" onclick='speakText(${JSON.stringify(item.de)})'>🔊</button>
+                          <button class="vocab-mini-btn" type="button" title="Anlamı Düzenle" onclick="startEditFav(${idx})">✏️</button>
+                          <button class="del-btn" type="button" onclick="removeFav(${idx})">Sil</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("");
+
+              view.innerHTML = hint + toolbar + filterRow + listHtml;
               return;
             }
 
             if (quizQueue.length === 0) {
-              view.innerHTML = toolbar + `
+              view.innerHTML = hint + toolbar + `
                 <div class="quiz-wrap">
                   <div class="flashcard" style="cursor: default">
-                    <div class="flashcard-de">Tebrikler!</div>
-                    <div class="flashcard-hint">Tüm favori kelimeleri (${quizTotalCount}) tekrar ettin.</div>
-                    <button class="primary-btn" style="max-width: 240px; margin-top: 8px" onclick="startQuiz(true)">
-                      Karıştırıp Yeniden Başla
-                    </button>
+                    <div class="flashcard-de">Tebrikler! 🎉</div>
+                    <div class="flashcard-hint">
+                      ${knownCount > 0 ? `Tüm favori kelimelerini (${knownCount}) biliyorsun. Yeni kelime ekleyene kadar tekrar karşına çıkmayacaklar.` : "Tekrar edilecek favori kelime kalmadı."}
+                    </div>
+                    ${
+                      knownCount > 0
+                        ? `<button class="secondary-btn" style="margin-top: 8px" type="button" onclick="resetAllKnownFavs()">
+                            Bildiklerimi Sıfırla ve Tekrar Çalış
+                          </button>`
+                        : ""
+                    }
                   </div>
                 </div>
               `;
@@ -2494,11 +3626,11 @@ Das ist wichtig, damit man sich selbst bleibt.`
             }
 
             const card = quizQueue[0];
-            view.innerHTML = toolbar + `
+            view.innerHTML = hint + toolbar + `
               <div class="quiz-wrap">
                 <div class="quiz-meta">
                   <span>Kalan: ${quizQueue.length}</span>
-                  <span>Bildiğin: ${quizKnownCount} / ${quizTotalCount}</span>
+                  <span>Bu oturumda bildiğin: ${quizKnownCount} / ${quizTotalCount}</span>
                 </div>
                 <div class="flashcard" onclick="revealQuizCard()">
                   <div class="flashcard-de">${escapeHtml(card.de)}</div>
@@ -2525,7 +3657,8 @@ Das ist wichtig, damit man sich selbst bleibt.`
 
           function removeFav(index) {
             favorites.splice(index, 1);
-            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            editingFavIdx = -1;
+            saveFavorites();
             updateFavCount();
             renderFavs();
           }
@@ -3142,13 +4275,307 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             }
           ];
 
+          // Telc A2 — Schreiben, Teil 1 Sınavları (Formular ausfüllen)
+          const schreibenExams = [
+            {
+              id: "telc_a2_schreiben1_miguel",
+              part: "Telc A2 — Schreiben, Teil 1",
+              title: "Miguel Del Sol — Sprachschule DEUTSCH ONLINE",
+              instruction: "Ihr Freund Miguel lernt seit wenigen Tagen Deutsch in einer Sprachschule. Zusätzlich sucht er einen Online-Sprachkurs im Internet. Schreiben Sie die fünf fehlenden Informationen über Miguel in das Formular.",
+              sources: [
+                {
+                  type: "idcard",
+                  title: "🪪 Kimlik Bilgileri (Ausweis)",
+                  rows: [
+                    ["Name:", "Del Sol"],
+                    ["Vorname:", "Miguel"],
+                    ["geb. am:", "16.10.1972"],
+                    ["in:", "Valparaíso"],
+                    ["wohnhaft in:", "Avenida de la Paz, 25, Santiago (Chile)"]
+                  ]
+                },
+                {
+                  type: "bizcard",
+                  title: "💳 Kredi Kartı (Mastercard)",
+                  lines: [
+                    "BANCO DE LOS ANDES — Mastercard",
+                    "MIGUEL DEL SOL",
+                    "Nr: 3382 9824 8045 2670",
+                    "gültig: 12/2003 – 11/2006"
+                  ]
+                },
+                {
+                  type: "note",
+                  title: "📝 Bilgi Notu",
+                  paragraphs: [
+                    "Miguel hat in Santiago und Paris Medizin studiert. Seit seiner Rückkehr aus Frankreich lebt er wieder in Santiago.",
+                    "Er ist verheiratet mit Natalie (28) und hat zwei Töchter. Er ist Arzt, spielt in seiner Freizeit gerne Fußball und spricht natürlich sehr gut Französisch."
+                  ]
+                }
+              ],
+              form: {
+                url: "www.deutsch_online.de",
+                title: "Ihre Sprachschule DEUTSCH ONLINE — Anmeldung",
+                intro: "Willkommen bei der Sprachschule DEUTSCH ONLINE. Füllen Sie bitte die Anmeldung aus. Wenn Sie registriert sind, können Sie sofort mit dem Lernen beginnen.",
+                fields: [
+                  { type: "example", num: 0, label: "Familienname:", value: "Del Sol" },
+                  { type: "static", label: "Vorname:", value: "Miguel" },
+                  {
+                    type: "input",
+                    num: 1,
+                    label: "Wohnort:",
+                    placeholder: "Şehir adını yaz...",
+                    answer: "Santiago",
+                    accepted: ["Santiago", "Santiago (Chile)", "Santiago de Chile"],
+                    explanation: "Kimlikte 'wohnhaft in: ... Santiago (Chile)' ve notta 'lebt er wieder in Santiago' yazıyor."
+                  },
+                  { type: "static", label: "Land:", value: "Chile" },
+                  { type: "static", label: "Straße, Hausnummer:", value: "Avenida de la Paz, 25" },
+                  {
+                    type: "input",
+                    num: 2,
+                    label: "Geburtsdatum:",
+                    placeholder: "GG.AA.YYYY",
+                    answer: "16.10.1972",
+                    accepted: ["16.10.1972", "16.10.72", "16. Oktober 1972"],
+                    explanation: "Kimlikte 'geb. am: 16.10.1972' olarak geçiyor."
+                  },
+                  {
+                    type: "input",
+                    num: 3,
+                    label: "Geburtsort:",
+                    placeholder: "Doğum yerini yaz...",
+                    answer: "Valparaíso",
+                    accepted: ["Valparaíso", "Valparaiso"],
+                    explanation: "Kimlikte 'in: Valparaíso' (doğum yeri) olarak belirtilmiş."
+                  },
+                  { type: "static", label: "Nationalität:", value: "chilenisch" },
+                  { type: "static", label: "Geschlecht:", value: "☐ weiblich   ☑ männlich" },
+                  {
+                    type: "input",
+                    num: 4,
+                    label: "Familienstand:",
+                    placeholder: "Medeni durumu yaz...",
+                    answer: "verheiratet",
+                    accepted: ["verheiratet"],
+                    explanation: "Notta 'Er ist verheiratet mit Natalie (28)' yazıyor (evli = verheiratet)."
+                  },
+                  { type: "static", label: "Beruf:", value: "Arzt" },
+                  { type: "subheading", label: "Tragen Sie auch folgendes ein:" },
+                  { type: "static", label: "Muttersprache:", value: "Spanisch" },
+                  {
+                    type: "input",
+                    num: 5,
+                    label: "Fremdsprachen:",
+                    placeholder: "Yabancı dili yaz...",
+                    answer: "Französisch",
+                    accepted: ["Französisch", "Franzoesisch", "Französisch, Deutsch", "Französisch und Deutsch"],
+                    explanation: "Notta '...und spricht natürlich sehr gut Französisch.' belirtilmiş."
+                  }
+                ]
+              }
+            },
+            {
+              id: "telc_a2_schreiben1_adrian",
+              part: "Telc A2 — Schreiben, Teil 1",
+              title: "Adrian Nowak — Anmeldung zur GKV",
+              instruction: "Ihr Freund Adrian Nowak beginnt eine neue Stelle. Sein erster Tag ist der 1. April. Er muss zur Krankenkasse gehen und seine Familie anmelden. Er bekommt ein Anmeldeformular. Tragen Sie die fünf fehlenden Informationen in das Formular ein.",
+              sources: [
+                {
+                  type: "bizcard",
+                  title: "💼 Kartvizit (Visitenkarte)",
+                  lines: [
+                    "Adrian Nowak — Computertechniker / Leiter",
+                    "zuständig für Softwarekontrolle",
+                    "Siemens AG Berlin, 10258 Berlin, Rheinufer 1",
+                    "Tel: 0049 30 855 74 49",
+                    "E-Mail: nowaka@hotmail.de"
+                  ]
+                },
+                {
+                  type: "idcard",
+                  title: "🪪 Kişisel Bilgiler",
+                  rows: [
+                    ["Name:", "Nowak"],
+                    ["Vorname:", "Adrian"],
+                    ["Geb.am:", "09.05.1970"],
+                    ["Geb.in:", "Poznan"],
+                    ["Ehegattin / Alter:", "Eva / 27"],
+                    ["Kind / Alter:", "Jan / 5"],
+                    ["Adresse:", "Karl-Marx-Allee 952, 54129 Berlin"]
+                  ]
+                },
+                {
+                  type: "note",
+                  title: "📝 Bilgi Notu",
+                  paragraphs: [
+                    "Adrian ist seit sechs Jahren verheiratet und Vater eines Sohnes. Sein monatliches Bruttogehalt beträgt 3.500 Euro. Sein Sohn trägt bereits eine Brille."
+                  ]
+                }
+              ],
+              form: {
+                title: "Anmeldung zur GKV (Gesetzliche Krankenversicherung)",
+                fields: [
+                  { type: "example", num: 0, label: "Beginn der Versicherung:", value: "1. April" },
+                  {
+                    type: "input",
+                    num: 1,
+                    label: "Name, Vorname:",
+                    placeholder: "Soyad, Ad",
+                    answer: "Nowak Adrian",
+                    accepted: ["Nowak Adrian", "Nowak, Adrian", "Adrian Nowak"],
+                    explanation: "Bilgilerde 'Name: Nowak', 'Vorname: Adrian' verilmiş (Soyad, Ad: Nowak Adrian)."
+                  },
+                  { type: "static", label: "Wohnadresse:", value: "Karl-Marx-Allee 952, 54129 Berlin" },
+                  { type: "static", label: "Geburtsdatum / -ort:", value: "09.05.1970 / Poznan" },
+                  {
+                    type: "input",
+                    num: 2,
+                    label: "Familienstand:",
+                    placeholder: "Medeni durumu yaz...",
+                    answer: "verheiratet",
+                    accepted: ["verheiratet"],
+                    explanation: "Notta 'Adrian ist seit sechs Jahren verheiratet' yazıyor."
+                  },
+                  {
+                    type: "input",
+                    num: 3,
+                    label: "Name der Ehefrau/Alter:",
+                    placeholder: "Ad / Yaş",
+                    answer: "Eva / 27",
+                    accepted: ["Eva / 27", "Eva/27", "Eva, 27", "Eva 27", "Eva (27)"],
+                    explanation: "Bilgilerde 'Ehegattin / Alter: Eva / 27' olarak geçiyor."
+                  },
+                  {
+                    type: "input",
+                    num: 4,
+                    label: "Name des Kindes/Alter:",
+                    placeholder: "Ad / Yaş",
+                    answer: "Jan / 5",
+                    accepted: ["Jan / 5", "Jan/5", "Jan, 5", "Jan 5", "Jan (5)"],
+                    explanation: "Bilgilerde 'Kind / Alter: Jan / 5' olarak verilmiş."
+                  },
+                  { type: "static", label: "Hilfsmittel:", value: "Hörgerät, Brille" },
+                  { type: "static", label: "Ich arbeite bei:", value: "Siemens" },
+                  {
+                    type: "input",
+                    num: 5,
+                    label: "E-Mail-Adresse:",
+                    placeholder: "E-posta adresini yaz...",
+                    answer: "nowaka@hotmail.de",
+                    accepted: ["nowaka@hotmail.de"],
+                    explanation: "Kartvizitte 'E-Mail: nowaka@hotmail.de' yer alıyor."
+                  }
+                ]
+              }
+            },
+            {
+              id: "telc_a2_schreiben1_yumi",
+              part: "Telc A2 — Schreiben, Teil 1",
+              title: "Yumi Iwabuchi — Kurs-Anmeldeformular",
+              instruction: "Tragen Sie die fünf fehlenden Informationen über Yumi in das Kurs-Anmeldeformular ein.",
+              sources: [
+                {
+                  type: "idcard",
+                  title: "🪪 Kişisel Bilgiler",
+                  rows: [
+                    ["Name:", "Iwabuchi"],
+                    ["Vorname:", "Yumi"],
+                    ["geb. am:", "12.04.1974"],
+                    ["Ort:", "Tokio"],
+                    ["Wohnhaft:", "94032 Passau"],
+                    ["Straße:", "Donauallee 54 A"],
+                    ["Telefon:", "08051/547 5830"],
+                    ["Handy:", "0173/541 13 82"],
+                    ["Nationalität:", "Japanisch"]
+                  ]
+                },
+                {
+                  type: "note",
+                  title: "📝 Bilgi Notu",
+                  paragraphs: [
+                    "Yumi möchte in Deutschland als Bürokauffrau arbeiten. Deshalb will sie den Kurs ‚Briefe am PC‘ besuchen. Sie hat nur am Montagabend ab 17 Uhr Zeit für Kurse."
+                  ]
+                }
+              ],
+              form: {
+                title: "Kurs-Anmeldeformular",
+                fields: [
+                  { type: "example", num: 0, label: "Familienname:", value: "Iwabuchi" },
+                  { type: "static", label: "Vorname:", value: "Yumi" },
+                  { type: "static", label: "Straße, Hausnummer:", value: "Donauallee 54 A" },
+                  {
+                    type: "input",
+                    num: 1,
+                    label: "Postleitzahl:",
+                    placeholder: "Posta kodunu yaz...",
+                    answer: "94032",
+                    accepted: ["94032"],
+                    explanation: "'Wohnhaft: 94032 Passau' bilgisindeki posta kodu (Postleitzahl): 94032."
+                  },
+                  { type: "static", label: "Geburtsort:", value: "Tokio" },
+                  {
+                    type: "input",
+                    num: 2,
+                    label: "Geburtsdatum:",
+                    placeholder: "GG.AA.YYYY",
+                    answer: "12.04.1974",
+                    accepted: ["12.04.1974", "12.04.74", "12. April 1974"],
+                    explanation: "Bilgilerde 'geb. am: 12.04.1974' yazıyor."
+                  },
+                  { type: "static", label: "Telefon:", value: "08051/547 5830" },
+                  {
+                    type: "input",
+                    num: 3,
+                    label: "Beruf:",
+                    placeholder: "Mesleği yaz...",
+                    answer: "Bürokauffrau",
+                    accepted: ["Bürokauffrau", "Buerokauffrau"],
+                    explanation: "Notta 'Yumi möchte in Deutschland als Bürokauffrau arbeiten.' belirtilmiş."
+                  },
+                  { type: "static", label: "Nationalität:", value: "Japanisch" },
+                  {
+                    type: "input",
+                    num: 4,
+                    label: "Welcher Kurs:",
+                    placeholder: "Kurs adını yaz...",
+                    answer: "Briefe am PC",
+                    accepted: ["Briefe am PC"],
+                    explanation: "Notta 'Deshalb will sie den Kurs ‚Briefe am PC‘ besuchen.' yazıyor."
+                  },
+                  { type: "static", label: "Geschlecht:", value: "☐ männlich   ☑ weiblich" },
+                  {
+                    type: "input",
+                    num: 5,
+                    label: "Kurszeit:",
+                    placeholder: "Kurs zamanını yaz...",
+                    answer: "Montags ab 17 Uhr",
+                    accepted: [
+                      "Montags ab 17 Uhr",
+                      "Montagabend ab 17 Uhr",
+                      "am Montagabend ab 17 Uhr",
+                      "Montag ab 17 Uhr",
+                      "Montags ab 17:00 Uhr",
+                      "Montagabend ab 17:00 Uhr",
+                      "Montag ab 17:00 Uhr",
+                      "Montags ab 17:00",
+                      "Montagabend, ab 17 Uhr"
+                    ],
+                    explanation: "Notta 'Sie hat nur am Montagabend ab 17 Uhr Zeit für Kurse.' yazıyor."
+                  }
+                ]
+              }
+            }
+          ];
+
           // İlerleme ve Çözüldü İşaretleme (localStorage)
-          let progress = { telc: {}, stories: {}, vocab: {} };
+          let progress = { telc: {}, schreiben: {}, stories: {}, vocab: {} };
           try {
             const savedProg = JSON.parse(localStorage.getItem("de_progress_v1") || "null");
             if (savedProg && typeof savedProg === "object") {
               progress = {
                 telc: savedProg.telc || {},
+                schreiben: savedProg.schreiben || {},
                 stories: savedProg.stories || {},
                 vocab: savedProg.vocab || {}
               };
@@ -3165,13 +4592,110 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           if (!telcExams.some(e => e.id === activeTelcId)) {
             activeTelcId = telcExams[0].id;
           }
+          let activeSchreibenId = localStorage.getItem("de_active_schreiben") || schreibenExams[0].id;
+          if (!schreibenExams.some(e => e.id === activeSchreibenId)) {
+            activeSchreibenId = schreibenExams[0].id;
+          }
+          const savedSub = localStorage.getItem("de_telc_submode");
+          let telcSubMode = ["lesen", "schreiben", "phrases"].includes(savedSub) ? savedSub : "lesen";
+          let schreibenInputs = {};
+          let schreibenChecked = false;
           let examAnswers = {};
           let examChecked = false;
           let activeTab = "story";
           let drawerFilter = "all";
 
+          function getLevelTelcExams() {
+            return telcExams.filter(e => (e.level || "A2") === activeLevel);
+          }
+
+          function getLevelSchreibenExams() {
+            return schreibenExams.filter(e => (e.level || "A2") === activeLevel);
+          }
+
           function getActiveTelcExam() {
-            return telcExams.find(e => e.id === activeTelcId) || telcExams[0];
+            const list = getLevelTelcExams();
+            if (list.length === 0) return null;
+            return list.find(e => e.id === activeTelcId) || list[0];
+          }
+
+          function openLevelModal(required = false) {
+            const modal = document.getElementById("levelModal");
+            const closeBtn = document.getElementById("levelModalCloseBtn");
+            if (closeBtn) closeBtn.style.display = required ? "none" : "";
+            document.getElementById("levelChoiceA1").classList.toggle("active", hasChosenLevel && activeLevel === "A1");
+            document.getElementById("levelChoiceA2").classList.toggle("active", hasChosenLevel && activeLevel === "A2");
+            modal.dataset.required = required ? "1" : "0";
+            modal.classList.add("show");
+          }
+
+          function closeLevelModal() {
+            const modal = document.getElementById("levelModal");
+            if (modal.dataset.required === "1" && !hasChosenLevel) return;
+            modal.classList.remove("show");
+          }
+
+          function onLevelBackdropClick(e) {
+            if (e.target.id === "levelModal") {
+              closeLevelModal();
+            }
+          }
+
+          function updateLevelUI() {
+            const pill = document.getElementById("headerLevelBtn");
+            if (pill) pill.textContent = `${activeLevel} ▾`;
+            const btnA1 = document.getElementById("drawerLevelA1");
+            const btnA2 = document.getElementById("drawerLevelA2");
+            if (btnA1) btnA1.classList.toggle("active", activeLevel === "A1");
+            if (btnA2) btnA2.classList.toggle("active", activeLevel === "A2");
+            const vHead = document.getElementById("vocabHeading");
+            if (vHead) vHead.textContent = `${activeLevel} Kelime Listesi`;
+          }
+
+          function selectLevel(level, fromModal = false) {
+            if (level !== "A1" && level !== "A2") return;
+            activeLevel = level;
+            hasChosenLevel = true;
+            localStorage.setItem("de_level", level);
+            if (fromModal) {
+              document.getElementById("levelModal").dataset.required = "0";
+              document.getElementById("levelModal").classList.remove("show");
+            }
+            closePopup();
+            vocabLetterFilter = "all";
+            vocabArticleFilter = "all";
+            vocabStatusFilter = "all";
+            vocabSearch = "";
+            const searchInp = document.getElementById("vocabSearchInput");
+            if (searchInp) searchInp.value = "";
+            const searchClr = document.getElementById("vocabSearchClear");
+            if (searchClr) searchClr.style.display = "none";
+
+            const lvlStories = getLevelStories();
+            if (lvlStories.length && !lvlStories.some(s => s.id === activeStoryId)) {
+              activeStoryId = lvlStories[0].id;
+            }
+            const lvlTelc = getLevelTelcExams();
+            if (lvlTelc.length && !lvlTelc.some(e => e.id === activeTelcId)) {
+              activeTelcId = lvlTelc[0].id;
+              examAnswers = {};
+              examChecked = false;
+            }
+            const lvlSchreiben = getLevelSchreibenExams();
+            if (lvlSchreiben.length && !lvlSchreiben.some(e => e.id === activeSchreibenId)) {
+              activeSchreibenId = lvlSchreiben[0].id;
+              schreibenInputs = {};
+              schreibenChecked = false;
+            }
+
+            updateLevelUI();
+            renderStorySelector();
+            renderStory();
+            renderTelcExam();
+            renderSchreibenExam();
+            renderVocabAlphaBar();
+            renderVocabContent();
+            renderDrawer();
           }
 
           function renderReadableText(container, text) {
@@ -3248,52 +4772,63 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             if (!btn) return;
             const done = isStoryDone(activeStoryId);
             btn.classList.toggle("done", done);
-            btn.textContent = done ? "✓ Okundu" : "○ Okundu İşaretle";
+            btn.textContent = done ? "✓ Okundu" : "○ Okundu";
           }
 
           function updateTelcControls() {
+            const list = getLevelTelcExams();
+            const sList = getLevelSchreibenExams();
+            document.getElementById("telcLesenCount").textContent = list.length;
+            document.getElementById("telcSchreibenCount").textContent = sList.length;
+
             const exam = getActiveTelcExam();
-            const idx = telcExams.findIndex(e => e.id === exam.id);
-            const doneCount = telcExams.filter(e => isTelcDone(e.id)).length;
+            if (!exam) return;
+            const idx = list.findIndex(e => e.id === exam.id);
             const done = isTelcDone(exam.id);
             const prog = progress.telc[exam.id];
 
-            document.getElementById("telcMenuBtn").textContent = `☰ Metinler (${idx + 1}/${telcExams.length})`;
+            document.getElementById("telcMenuBtn").textContent = `${idx + 1} / ${list.length}`;
             document.getElementById("telcPrevBtn").disabled = idx <= 0;
-            document.getElementById("telcNextBtn").disabled = idx >= telcExams.length - 1;
+            document.getElementById("telcNextBtn").disabled = idx >= list.length - 1;
 
             const doneBtn = document.getElementById("telcDoneBtn");
             doneBtn.classList.toggle("done", done);
             if (done && prog && typeof prog.score === "number") {
               doneBtn.textContent = `✓ Çözüldü (${prog.score}/${prog.total})`;
             } else {
-              doneBtn.textContent = done ? "✓ Çözüldü" : "○ Çözüldü İşaretle";
+              doneBtn.textContent = done ? "✓ Çözüldü" : "○ Çözüldü";
             }
 
             const qFirst = exam.questions[0]?.num ?? 1;
             const qLast = exam.questions[exam.questions.length - 1]?.num ?? exam.questions.length;
-            document.getElementById("telcPartBadge").textContent = `${exam.part} · ${doneCount}/${telcExams.length} çözüldü`;
-            document.getElementById("telcOpenTopBtn").textContent = `📝 Soruları Aç (${qFirst}–${qLast})`;
-            document.getElementById("telcOpenBottomBtn").textContent = `📝 Sınav Sorularını Çöz (Aufgaben ${qFirst}–${qLast})`;
+            document.getElementById("telcOpenTopBtn").textContent = `📝 Soruları Çöz (${qFirst}–${qLast})`;
+            document.getElementById("telcOpenBottomBtn").textContent = `📝 Soruları Çöz (Aufgaben ${qFirst}–${qLast})`;
           }
 
           function stepTelcExam(delta) {
-            const idx = telcExams.findIndex(e => e.id === activeTelcId);
+            const list = getLevelTelcExams();
+            const idx = list.findIndex(e => e.id === activeTelcId);
             const nextIdx = idx + delta;
-            if (nextIdx < 0 || nextIdx >= telcExams.length) return;
-            selectTelcExam(telcExams[nextIdx].id);
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            selectTelcExam(list[nextIdx].id);
           }
 
           function renderDrawer() {
-            const allStories = getAllStories();
-            const storiesDone = allStories.filter(s => isStoryDone(s.id)).length;
-            const telcDone = telcExams.filter(e => isTelcDone(e.id)).length;
-            const vocabDone = a2Vocab.filter(v => isVocabLearned(v.id)).length;
+            updateLevelUI();
+            const levelStories = getLevelStories();
+            const levelTelc = getLevelTelcExams();
+            const levelSchreiben = getLevelSchreibenExams();
+            const levelVocab = getLevelVocab();
+
+            const storiesDone = levelStories.filter(s => isStoryDone(s.id)).length;
+            const telcDone = levelTelc.filter(e => isTelcDone(e.id)).length;
+            const schreibenDone = levelSchreiben.filter(e => isSchreibenDone(e.id)).length;
+            const vocabDone = levelVocab.filter(v => isVocabLearned(v.id)).length;
 
             document.getElementById("drawerStats").innerHTML = `
-              <span>Hikayeler: ${storiesDone}/${allStories.length}</span>
-              <span>Telc A2: ${telcDone}/${telcExams.length}</span>
-              <span>A2 Kelime: ${vocabDone}/${a2Vocab.length}</span>
+              <span>Hikaye ${storiesDone}/${levelStories.length}</span>
+              <span>Lesen ${telcDone}/${levelTelc.length}</span>
+              <span>Schreiben ${schreibenDone}/${levelSchreiben.length}</span>
             `;
 
             const matchesFilter = (done) => {
@@ -3302,33 +4837,35 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               return true;
             };
 
-            const filteredStories = allStories.filter(s => matchesFilter(isStoryDone(s.id)));
+            const filteredStories = levelStories.filter(s => matchesFilter(isStoryDone(s.id)));
             const storiesHtml = `
-              <div class="drawer-group">
-                <div class="drawer-group-title">
-                  <span>📖 Hikayeler (A2)</span>
-                  <span>${storiesDone}/${allStories.length}</span>
-                </div>
+              <details class="drawer-details" ${activeTab === "story" ? "open" : ""}>
+                <summary>
+                  <span>📖 Hikayeler (${activeLevel})</span>
+                  <span class="drawer-summary-meta">${storiesDone}/${levelStories.length}</span>
+                </summary>
                 ${
-                  filteredStories.length === 0
-                    ? `<div class="drawer-subcat">Bu filtrede hikaye yok.</div>`
-                    : filteredStories.map(s => {
-                        const done = isStoryDone(s.id);
-                        const isAct = activeTab === "story" && activeStoryId === s.id;
-                        return `
-                          <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickStoryFromDrawer('${s.id}')">
-                            <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Okundu işaretle" onclick="toggleStoryDone('${s.id}', event)">
-                              ${done ? "✓" : ""}
-                            </button>
-                            <div class="drawer-item-info">
-                              <span class="drawer-item-title">${escapeHtml(s.title)}</span>
-                              <span class="drawer-item-meta">${escapeHtml(s.author)}</span>
+                  levelStories.length === 0
+                    ? `<div class="drawer-subcat">${activeLevel} için henüz hikaye yok.</div>`
+                    : filteredStories.length === 0
+                      ? `<div class="drawer-subcat">Bu filtrede hikaye yok.</div>`
+                      : filteredStories.map(s => {
+                          const done = isStoryDone(s.id);
+                          const isAct = activeTab === "story" && activeStoryId === s.id;
+                          return `
+                            <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickStoryFromDrawer('${s.id}')">
+                              <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Okundu işaretle" onclick="toggleStoryDone('${s.id}', event)">
+                                ${done ? "✓" : ""}
+                              </button>
+                              <div class="drawer-item-info">
+                                <span class="drawer-item-title">${escapeHtml(s.title)}</span>
+                                <span class="drawer-item-meta">${escapeHtml(s.author)}</span>
+                              </div>
                             </div>
-                          </div>
-                        `;
-                      }).join("")
+                          `;
+                        }).join("")
                 }
-              </div>
+              </details>
             `;
 
             const catOrder = [
@@ -3337,11 +4874,11 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               "Günlük Yaşam, İş & Okul",
               "Spor & Oyun"
             ];
-            const categories = [...new Set([...catOrder, ...telcExams.map(e => e.category || "Diğer")])];
+            const categories = [...new Set([...catOrder, ...levelTelc.map(e => e.category || "Diğer")])];
 
             let telcItemsCount = 0;
             const telcGroupsHtml = categories.map(cat => {
-              const items = telcExams
+              const items = levelTelc
                 .map((ex, idx) => ({ ex, num: idx + 1 }))
                 .filter(({ ex }) => (ex.category || "Diğer") === cat)
                 .filter(({ ex }) => matchesFilter(isTelcDone(ex.id)));
@@ -3352,7 +4889,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
                 ${items.map(({ ex, num }) => {
                   const done = isTelcDone(ex.id);
                   const prog = progress.telc[ex.id];
-                  const isAct = activeTab === "telc" && activeTelcId === ex.id;
+                  const isAct = activeTab === "telc" && telcSubMode === "lesen" && activeTelcId === ex.id;
                   const scoreChip = prog && typeof prog.score === "number"
                     ? `<span class="score-chip">${prog.score}/${prog.total}</span>`
                     : "";
@@ -3363,7 +4900,6 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
                       </button>
                       <div class="drawer-item-info">
                         <span class="drawer-item-title">${num}. ${escapeHtml(ex.title)}</span>
-                        <span class="drawer-item-meta">${escapeHtml(ex.part)}</span>
                       </div>
                       ${scoreChip}
                     </div>
@@ -3373,36 +4909,90 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             }).join("");
 
             const telcHtml = `
-              <div class="drawer-group">
-                <div class="drawer-group-title">
-                  <span>📝 Telc A2 — Lesen, Teil 2</span>
-                  <span>${telcDone}/${telcExams.length}</span>
-                </div>
-                ${telcItemsCount === 0 ? `<div class="drawer-subcat">Bu filtrede sınav metni yok.</div>` : telcGroupsHtml}
-              </div>
+              <details class="drawer-details" ${activeTab === "telc" && telcSubMode === "lesen" ? "open" : ""}>
+                <summary>
+                  <span>📝 Telc ${activeLevel} · Lesen</span>
+                  <span class="drawer-summary-meta">${telcDone}/${levelTelc.length}</span>
+                </summary>
+                ${
+                  levelTelc.length === 0
+                    ? `<div class="drawer-subcat">${activeLevel} için henüz Lesen metni yok.</div>`
+                    : telcItemsCount === 0
+                      ? `<div class="drawer-subcat">Bu filtrede sınav metni yok.</div>`
+                      : telcGroupsHtml
+                }
+              </details>
+            `;
+
+            const filteredSchreiben = levelSchreiben
+              .map((ex, idx) => ({ ex, num: idx + 1 }))
+              .filter(({ ex }) => matchesFilter(isSchreibenDone(ex.id)));
+
+            const schreibenHtml = `
+              <details class="drawer-details" ${activeTab === "telc" && telcSubMode === "schreiben" ? "open" : ""}>
+                <summary>
+                  <span>✍️ Telc ${activeLevel} · Schreiben</span>
+                  <span class="drawer-summary-meta">${schreibenDone}/${levelSchreiben.length}</span>
+                </summary>
+                ${
+                  levelSchreiben.length === 0
+                    ? `<div class="drawer-subcat">${activeLevel} için henüz Schreiben formu yok.</div>`
+                    : filteredSchreiben.length === 0
+                      ? `<div class="drawer-subcat">Bu filtrede form yok.</div>`
+                      : filteredSchreiben.map(({ ex, num }) => {
+                          const done = isSchreibenDone(ex.id);
+                          const prog = progress.schreiben[ex.id];
+                          const isAct = activeTab === "telc" && telcSubMode === "schreiben" && activeSchreibenId === ex.id;
+                          const scoreChip = prog && typeof prog.score === "number"
+                            ? `<span class="score-chip">${prog.score}/${prog.total}</span>`
+                            : "";
+                          return `
+                            <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickSchreibenFromDrawer('${ex.id}')">
+                              <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Çözüldü işaretle" onclick="toggleSchreibenDone('${ex.id}', event)">
+                                ${done ? "✓" : ""}
+                              </button>
+                              <div class="drawer-item-info">
+                                <span class="drawer-item-title">${num}. ${escapeHtml(ex.title)}</span>
+                              </div>
+                              ${scoreChip}
+                            </div>
+                          `;
+                        }).join("")
+                }
+              </details>
             `;
 
             const vocabQuickHtml = `
-              <div class="drawer-group">
-                <div class="drawer-group-title">
-                  <span>🔤 Almanca A2 Kelime Listesi</span>
-                  <span>${vocabDone}/${a2Vocab.length}</span>
-                </div>
+              <div class="drawer-group" style="margin-bottom: 12px">
                 <div class="drawer-item ${activeTab === "vocab" ? "active" : ""}" onclick="pickVocabFromDrawer()">
                   <div class="drawer-item-info">
-                    <span class="drawer-item-title">A2 Kelime Listesi &amp; Kartlar</span>
-                    <span class="drawer-item-meta">A–Z · ${a2Vocab.length} kelime · ${vocabDone} öğrenildi</span>
+                    <span class="drawer-item-title">🔤 ${activeLevel} Kelime Listesi</span>
+                    <span class="drawer-item-meta">${levelVocab.length} kelime · ${vocabDone} öğrenildi</span>
+                  </div>
+                </div>
+                <div class="drawer-item ${activeTab === "telc" && telcSubMode === "phrases" ? "active" : ""}" onclick="pickPhrasesFromDrawer()">
+                  <div class="drawer-item-info">
+                    <span class="drawer-item-title">💬 Schreiben Kalıpları (Teil 2)</span>
+                    <span class="drawer-item-meta">Hitap, giriş, ana maddeler, kapanış &amp; ipuçları</span>
                   </div>
                 </div>
               </div>
             `;
 
-            document.getElementById("drawerBody").innerHTML = vocabQuickHtml + telcHtml + storiesHtml;
+            document.getElementById("drawerBody").innerHTML = vocabQuickHtml + storiesHtml + telcHtml + schreibenHtml;
           }
 
           function pickVocabFromDrawer() {
             closeDrawer();
             showTab("vocab");
+          }
+
+          function pickPhrasesFromDrawer() {
+            closeDrawer();
+            telcSubMode = "phrases";
+            localStorage.setItem("de_telc_submode", "phrases");
+            showTab("telc");
+            renderSchreibenPhrases();
           }
 
           function pickStoryFromDrawer(id) {
@@ -3413,8 +5003,338 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
 
           function pickTelcFromDrawer(id) {
             closeDrawer();
+            telcSubMode = "lesen";
+            localStorage.setItem("de_telc_submode", "lesen");
             showTab("telc");
             selectTelcExam(id);
+          }
+
+          function pickSchreibenFromDrawer(id) {
+            closeDrawer();
+            telcSubMode = "schreiben";
+            localStorage.setItem("de_telc_submode", "schreiben");
+            showTab("telc");
+            selectSchreibenExam(id);
+          }
+
+          function setTelcSubMode(mode, silent = false) {
+            telcSubMode = ["lesen", "schreiben", "phrases"].includes(mode) ? mode : "lesen";
+            localStorage.setItem("de_telc_submode", telcSubMode);
+            document.getElementById("telcSubLesenBtn").classList.toggle("active", telcSubMode === "lesen");
+            document.getElementById("telcSubSchreibenBtn").classList.toggle("active", telcSubMode === "schreiben");
+            document.getElementById("telcSubPhrasesBtn").classList.toggle("active", telcSubMode === "phrases");
+            document.getElementById("telcLesenPanel").style.display = telcSubMode === "lesen" ? "block" : "none";
+            document.getElementById("telcSchreibenPanel").style.display = telcSubMode === "schreiben" ? "block" : "none";
+            document.getElementById("telcPhrasesPanel").style.display = telcSubMode === "phrases" ? "block" : "none";
+            if (!silent) {
+              closePopup();
+              if (activeTab === "telc") {
+                if (telcSubMode === "lesen") {
+                  renderTelcExam();
+                } else if (telcSubMode === "schreiben") {
+                  renderSchreibenExam();
+                } else {
+                  renderSchreibenPhrases();
+                }
+              }
+            }
+          }
+
+          function getActiveSchreibenExam() {
+            const list = getLevelSchreibenExams();
+            if (list.length === 0) return null;
+            return list.find(e => e.id === activeSchreibenId) || list[0];
+          }
+
+          function isSchreibenDone(id) {
+            return Boolean(progress.schreiben && progress.schreiben[id]?.done);
+          }
+
+          function toggleSchreibenDone(id, e) {
+            if (e) e.stopPropagation();
+            if (!progress.schreiben) progress.schreiben = {};
+            const cur = progress.schreiben[id] || {};
+            progress.schreiben[id] = { ...cur, done: !cur.done };
+            saveProgress();
+            updateSchreibenControls();
+            renderDrawer();
+          }
+
+          function toggleCurrentSchreibenDone() {
+            toggleSchreibenDone(activeSchreibenId);
+          }
+
+          function stepSchreibenExam(delta) {
+            const list = getLevelSchreibenExams();
+            const idx = list.findIndex(e => e.id === activeSchreibenId);
+            const nextIdx = idx + delta;
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            selectSchreibenExam(list[nextIdx].id);
+          }
+
+          function selectSchreibenExam(id) {
+            activeSchreibenId = id;
+            localStorage.setItem("de_active_schreiben", id);
+            schreibenInputs = {};
+            schreibenChecked = false;
+            closePopup();
+            renderSchreibenExam();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function updateSchreibenControls() {
+            const list = getLevelSchreibenExams();
+            document.getElementById("telcLesenCount").textContent = getLevelTelcExams().length;
+            document.getElementById("telcSchreibenCount").textContent = list.length;
+
+            const exam = getActiveSchreibenExam();
+            if (!exam) return;
+            const idx = list.findIndex(e => e.id === exam.id);
+            const done = isSchreibenDone(exam.id);
+            const prog = progress.schreiben?.[exam.id];
+
+            document.getElementById("schreibenMenuBtn").textContent = `${idx + 1} / ${list.length}`;
+            document.getElementById("schreibenPrevBtn").disabled = idx <= 0;
+            document.getElementById("schreibenNextBtn").disabled = idx >= list.length - 1;
+
+            const doneBtn = document.getElementById("schreibenDoneBtn");
+            doneBtn.classList.toggle("done", done);
+            if (done && prog && typeof prog.score === "number") {
+              doneBtn.textContent = `✓ Çözüldü (${prog.score}/${prog.total})`;
+            } else {
+              doneBtn.textContent = done ? "✓ Çözüldü" : "○ Çözüldü";
+            }
+            document.getElementById("schreibenPartBadge").textContent = `Schreiben · Teil 1`;
+          }
+
+          function wrapClickableInline(text) {
+            return splitSentences(text).map(wrapSentence).join(" ");
+          }
+
+          function normalizeSchreibenVal(str) {
+            return String(str || "")
+              .trim()
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .replace(/[„“"'‚‘`]/g, "")
+              .replace(/\s*\/\s*/g, " / ")
+              .replace(/\s*,\s*/g, ", ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function normalizeSchreibenLoose(str) {
+            return normalizeSchreibenVal(str)
+              .replace(/[,/()]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function isSchreibenFieldCorrect(field, userVal) {
+            const norm = normalizeSchreibenVal(userVal);
+            if (!norm) return false;
+            const loose = normalizeSchreibenLoose(userVal);
+            const candidates = field.accepted && field.accepted.length ? field.accepted : [field.answer];
+            return candidates.some(ans => {
+              return normalizeSchreibenVal(ans) === norm || normalizeSchreibenLoose(ans) === loose;
+            });
+          }
+
+          function onSchreibenInput(num, value) {
+            schreibenInputs[num] = value;
+          }
+
+          function onSchreibenKeydown(e, num) {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            const exam = getActiveSchreibenExam();
+            const inputNums = exam.form.fields.filter(f => f.type === "input").map(f => f.num);
+            const pos = inputNums.indexOf(num);
+            if (pos > -1 && pos < inputNums.length - 1) {
+              const nextEl = document.getElementById(`schreibenInput_${inputNums[pos + 1]}`);
+              if (nextEl) nextEl.focus();
+            } else {
+              checkSchreibenAnswers();
+            }
+          }
+
+          function checkSchreibenAnswers() {
+            const exam = getActiveSchreibenExam();
+            const inputFields = exam.form.fields.filter(f => f.type === "input");
+            schreibenChecked = true;
+            const correctCount = inputFields.filter(f => isSchreibenFieldCorrect(f, schreibenInputs[f.num] || "")).length;
+            if (!progress.schreiben) progress.schreiben = {};
+            progress.schreiben[exam.id] = {
+              done: true,
+              score: correctCount,
+              total: inputFields.length
+            };
+            saveProgress();
+            updateSchreibenControls();
+            renderSchreibenExam();
+          }
+
+          function revealSchreibenAnswers() {
+            const exam = getActiveSchreibenExam();
+            exam.form.fields.forEach(f => {
+              if (f.type === "input") {
+                schreibenInputs[f.num] = f.answer;
+              }
+            });
+            schreibenChecked = true;
+            renderSchreibenExam();
+          }
+
+          function resetSchreibenExam() {
+            schreibenInputs = {};
+            schreibenChecked = false;
+            renderSchreibenExam();
+          }
+
+          function renderSchreibenExam() {
+            const exam = getActiveSchreibenExam();
+            const barEl = document.getElementById("telcSchreibenBar");
+            const hintEl = document.getElementById("telcSchreibenHint");
+            const container = document.getElementById("schreibenContainer");
+
+            updateSchreibenControls();
+            if (!exam) {
+              if (barEl) barEl.style.display = "none";
+              if (hintEl) hintEl.style.display = "none";
+              container.innerHTML = renderEmptyLevelCard("Telc Schreiben");
+              return;
+            }
+            if (barEl) barEl.style.display = "flex";
+            if (hintEl) hintEl.style.display = "";
+
+            const inputFields = exam.form.fields.filter(f => f.type === "input");
+            const correctCount = schreibenChecked
+              ? inputFields.filter(f => isSchreibenFieldCorrect(f, schreibenInputs[f.num] || "")).length
+              : 0;
+
+            const sourcesHtml = exam.sources.map(src => {
+              if (src.type === "idcard") {
+                return `
+                  <div class="source-card">
+                    <div class="source-card-title">${escapeHtml(src.title)}</div>
+                    <div class="source-kv-table">
+                      ${src.rows.map(([k, v]) => `
+                        <div class="source-kv-key">${wrapClickableInline(k)}</div>
+                        <div class="source-kv-val">${wrapClickableInline(v)}</div>
+                      `).join("")}
+                    </div>
+                  </div>
+                `;
+              }
+              if (src.type === "bizcard") {
+                return `
+                  <div class="source-card is-bizcard">
+                    <div class="source-card-title">${escapeHtml(src.title)}</div>
+                    <div class="source-biz-lines">
+                      ${src.lines.map(line => `<div>${wrapClickableInline(line)}</div>`).join("")}
+                    </div>
+                  </div>
+                `;
+              }
+              return `
+                <div class="source-card is-note">
+                  <div class="source-card-title">${escapeHtml(src.title)}</div>
+                  <div class="source-note-body">
+                    ${src.paragraphs.map(p => `<p>${wrapClickableInline(p)}</p>`).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("");
+
+            const fieldsHtml = exam.form.fields.map(f => {
+              if (f.type === "subheading") {
+                return `<div class="schreiben-form-subhead">${wrapClickableInline(f.label)}</div>`;
+              }
+              if (f.type === "example") {
+                return `
+                  <div class="schreiben-row">
+                    <div class="schreiben-label">${wrapClickableInline(f.label)}</div>
+                    <div class="schreiben-static-val is-example">${escapeHtml(f.value)}</div>
+                    <span class="schreiben-num-badge is-example" title="Beispiel">0</span>
+                  </div>
+                `;
+              }
+              if (f.type === "static") {
+                return `
+                  <div class="schreiben-row">
+                    <div class="schreiben-label">${wrapClickableInline(f.label)}</div>
+                    <div class="schreiben-static-val">${wrapClickableInline(f.value)}</div>
+                    <span class="schreiben-num-badge is-empty"></span>
+                  </div>
+                `;
+              }
+              const val = schreibenInputs[f.num] || "";
+              const ok = schreibenChecked && isSchreibenFieldCorrect(f, val);
+              const bad = schreibenChecked && !ok;
+              const statusClass = ok ? "is-correct" : bad ? "is-wrong" : "";
+              const feedbackHtml = schreibenChecked
+                ? `<div class="schreiben-feedback ${statusClass}">
+                    ${ok ? `✓ Doğru! (${escapeHtml(f.answer)})` : `✕ Doğru cevap: <strong>${escapeHtml(f.answer)}</strong>`}
+                    ${f.explanation ? ` — ${escapeHtml(f.explanation)}` : ""}
+                  </div>`
+                : "";
+              return `
+                <div class="schreiben-row">
+                  <div class="schreiben-label">${wrapClickableInline(f.label)}</div>
+                  <div class="schreiben-input-wrap">
+                    <input
+                      id="schreibenInput_${f.num}"
+                      class="schreiben-input ${statusClass}"
+                      type="text"
+                      value="${escapeHtml(val)}"
+                      placeholder="${escapeHtml(f.placeholder || "")}"
+                      autocomplete="off"
+                      spellcheck="false"
+                      oninput="onSchreibenInput(${f.num}, this.value)"
+                      onkeydown="onSchreibenKeydown(event, ${f.num})"
+                    />
+                  </div>
+                  <span class="schreiben-num-badge ${statusClass}">${f.num}</span>
+                  ${feedbackHtml}
+                </div>
+              `;
+            }).join("");
+
+            const bannerHtml = schreibenChecked
+              ? `<div class="exam-result-banner" style="display: block">
+                  Sonuç: ${correctCount} / ${inputFields.length} doğru ${correctCount === inputFields.length ? "🎉 Mükemmel!" : "(Çözüldü olarak işaretlendi ✓)"}
+                </div>`
+              : "";
+
+            container.innerHTML = `
+              <div class="schreiben-instruction-box">
+                ${wrapClickableInline(exam.instruction)}
+              </div>
+              <div class="schreiben-layout">
+                <div class="schreiben-sources">
+                  ${sourcesHtml}
+                </div>
+                <div class="schreiben-form-card">
+                  ${exam.form.url ? `<div class="schreiben-url-bar">🌐 ${escapeHtml(exam.form.url)}</div>` : ""}
+                  <h3 class="schreiben-form-title">${wrapClickableInline(exam.form.title)}</h3>
+                  ${exam.form.intro ? `<p class="schreiben-form-intro">${wrapClickableInline(exam.form.intro)}</p>` : ""}
+                  ${bannerHtml}
+                  ${fieldsHtml}
+                  <div class="schreiben-actions">
+                    <button class="primary-btn" type="button" onclick="checkSchreibenAnswers()">
+                      Cevapları Kontrol Et
+                    </button>
+                    <button class="secondary-btn" type="button" onclick="revealSchreibenAnswers()">
+                      Cevapları Göster
+                    </button>
+                    <button class="secondary-btn" type="button" onclick="resetSchreibenExam()">
+                      Tekrar Çöz
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
           }
 
           function selectTelcExam(id) {
@@ -3429,15 +5349,30 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
 
           function renderTelcExam() {
             const exam = getActiveTelcExam();
-            if (activeTab === "telc") {
-              document.getElementById("headerTitle").textContent = exam.title;
-            }
+            const barEl = document.getElementById("telcLesenBar");
+            const hintEl = document.getElementById("telcLesenHint");
+            const ctaEl = document.getElementById("telcBottomCta");
+            const textEl = document.getElementById("telcTextView");
+
             updateTelcControls();
-            renderReadableText(document.getElementById("telcTextView"), exam.text);
+            if (!exam) {
+              if (barEl) barEl.style.display = "none";
+              if (hintEl) hintEl.style.display = "none";
+              if (ctaEl) ctaEl.style.display = "none";
+              textEl.className = "";
+              textEl.innerHTML = renderEmptyLevelCard("Telc Lesen");
+              return;
+            }
+            if (barEl) barEl.style.display = "flex";
+            if (hintEl) hintEl.style.display = "";
+            if (ctaEl) ctaEl.style.display = "";
+            textEl.className = "story-box";
+            renderReadableText(textEl, exam.text);
           }
 
           function openExamModal() {
             const exam = getActiveTelcExam();
+            if (!exam) return;
             document.getElementById("examModalTitle").textContent = `${exam.part} — ${exam.title}`;
             document.getElementById("examInstruction").textContent = exam.instruction;
             renderExamQuestions();
@@ -4671,9 +6606,14 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             return base;
           }
 
+          function getLevelVocab() {
+            return activeLevel === "A2" ? a2Vocab : [];
+          }
+
           function getFilteredVocab() {
+            const list = getLevelVocab();
             const q = vocabSearch.trim().toLowerCase();
-            return a2Vocab.filter(item => {
+            return list.filter(item => {
               if (vocabLetterFilter !== "all" && item.letter !== vocabLetterFilter) return false;
               if (vocabArticleFilter === "none") {
                 if (item.art !== "") return false;
@@ -4689,8 +6629,9 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           }
 
           function updateVocabProgressUI() {
-            const total = a2Vocab.length;
-            const done = a2Vocab.filter(v => isVocabLearned(v.id)).length;
+            const list = getLevelVocab();
+            const total = list.length;
+            const done = list.filter(v => isVocabLearned(v.id)).length;
             const pct = total ? Math.round((done / total) * 100) : 0;
             const textEl = document.getElementById("vocabProgressText");
             const fillEl = document.getElementById("vocabProgressFill");
@@ -4701,9 +6642,10 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           function renderVocabAlphaBar() {
             const bar = document.getElementById("vocabAlphaBar");
             if (!bar) return;
+            const letters = [...new Set(getLevelVocab().map(v => v.letter))].sort((a, b) => a.localeCompare(b, "de"));
             const btns = [
               `<button class="vocab-alpha-btn ${vocabLetterFilter === "all" ? "active" : ""}" type="button" onclick="setVocabLetterFilter('all')">Tümü</button>`,
-              ...a2Letters.map(L => `<button class="vocab-alpha-btn ${vocabLetterFilter === L ? "active" : ""}" type="button" onclick="setVocabLetterFilter('${L}')">${L}</button>`)
+              ...letters.map(L => `<button class="vocab-alpha-btn ${vocabLetterFilter === L ? "active" : ""}" type="button" onclick="setVocabLetterFilter('${L}')">${L}</button>`)
             ];
             bar.innerHTML = btns.join("");
           }
@@ -4839,9 +6781,9 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             if (idx > -1) {
               favorites.splice(idx, 1);
             } else {
-              favorites.unshift({ de: item.fullDe, tr: item.tr });
+              favorites.unshift({ de: item.fullDe, tr: item.tr, known: false });
             }
-            localStorage.setItem("de_favs", JSON.stringify(favorites));
+            saveFavorites();
             updateFavCount();
             renderVocabContent();
           }
@@ -4860,8 +6802,16 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
 
           function renderVocabContent() {
             updateVocabProgressUI();
+            const panel = document.getElementById("vocabPanel");
             const container = document.getElementById("vocabContent");
             if (!container) return;
+
+            if (getLevelVocab().length === 0) {
+              if (panel) panel.style.display = "none";
+              container.innerHTML = renderEmptyLevelCard("Kelime Listesi");
+              return;
+            }
+            if (panel) panel.style.display = "";
 
             if (vocabMode === "quiz") {
               if (vocabQuizTotal === 0) {
@@ -5019,35 +6969,622 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             }
           });
 
+          // Schreiben Teil 2 Hazır Kalıplar, İpuçları ve Örnek E-postalar
+          const schreibenPhraseSections = [
+            {
+              id: "anrede",
+              title: "1. Hitap (Anrede)",
+              badge: "Başlangıç",
+              tip: "Hitaptan sonra virgül (,) konur; alt satıra küçük harfle başlanır (isim veya 'Ich' değilse).",
+              groups: [
+                {
+                  label: "Arkadaş / Tanıdık (du)",
+                  items: [
+                    {
+                      id: "p_anrede_1",
+                      de: "Liebe [Ad], / Lieber [Ad],",
+                      speak: "Liebe Anna, Lieber Thomas",
+                      tr: "Sevgili ...",
+                      reg: "du",
+                      note: "Kadın için Liebe, erkek için Lieber"
+                    },
+                    {
+                      id: "p_anrede_2",
+                      de: "Hallo [Ad],",
+                      speak: "Hallo Anna",
+                      tr: "Merhaba ...",
+                      reg: "du",
+                      note: "En güvenli hitap, cinsiyet hatası yaptırmaz"
+                    }
+                  ]
+                },
+                {
+                  label: "Resmi / Kurum (Sie)",
+                  items: [
+                    {
+                      id: "p_anrede_3",
+                      de: "Sehr geehrte Frau [Soyadı], / Sehr geehrter Herr [Soyadı],",
+                      speak: "Sehr geehrte Frau Müller, Sehr geehrter Herr Weber",
+                      tr: "Sayın Bayan ... / Sayın Bay ...",
+                      reg: "sie",
+                      note: "Alıcının soyadı biliniyorsa"
+                    },
+                    {
+                      id: "p_anrede_4",
+                      de: "Sehr geehrte Damen und Herren,",
+                      speak: "Sehr geehrte Damen und Herren",
+                      tr: "Sayın Yetkililer,",
+                      reg: "sie",
+                      note: "Alıcının adını bilmiyorsan en güvenli resmi hitap"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "einleitung",
+              title: "2. Giriş Cümlesi (Neden yazıyorsun?)",
+              badge: "Giriş",
+              tip: "'weil' bağlacı ile fiili cümle sonuna atmak A2 seviyesinde dil puanını belirgin şekilde artırır.",
+              groups: [
+                {
+                  label: "Teşekkür / Dönüş",
+                  items: [
+                    {
+                      id: "p_ein_1",
+                      de: "Vielen Dank für deine/Ihre Nachricht.",
+                      speak: "Vielen Dank für deine Nachricht.",
+                      tr: "Mesajın/mesajınız için çok teşekkürler.",
+                      reg: "both"
+                    },
+                    {
+                      id: "p_ein_2",
+                      de: "Ich habe deine E-Mail bekommen.",
+                      speak: "Ich habe deine E-Mail bekommen.",
+                      tr: "E-postanı aldım.",
+                      reg: "du"
+                    },
+                    {
+                      id: "p_ein_3",
+                      de: "Vielen Dank für deine Einladung! Ich habe mich sehr gefreut.",
+                      speak: "Vielen Dank für deine Einladung! Ich habe mich sehr gefreut.",
+                      tr: "Davetin için çok teşekkürler! Çok sevindim.",
+                      reg: "du",
+                      boost: true,
+                      note: "Davet (Einladung) konularında güçlü giriş"
+                    },
+                    {
+                      id: "p_ein_4",
+                      de: "Wie geht es dir? Mir geht es gut.",
+                      speak: "Wie geht es dir? Mir geht es gut.",
+                      tr: "Nasılsın? Ben iyiyim.",
+                      reg: "du",
+                      note: "Arkadaşa yazarken sıcak başlangıç"
+                    }
+                  ]
+                },
+                {
+                  label: "Doğrudan Konuya Girme",
+                  items: [
+                    {
+                      id: "p_ein_5",
+                      de: "Ich schreibe dir, weil ich eine Frage habe.",
+                      speak: "Ich schreibe dir, weil ich eine Frage habe.",
+                      tr: "Sana yazıyorum çünkü bir sorum var.",
+                      reg: "du",
+                      boost: true,
+                      note: "'weil' yan cümlesi (fiil sonda)"
+                    },
+                    {
+                      id: "p_ein_6",
+                      de: "Ich möchte mich für den Kurs/Termin anmelden.",
+                      speak: "Ich möchte mich für den Kurs anmelden.",
+                      tr: "Kurs/randevu için kayıt olmak istiyorum.",
+                      reg: "sie"
+                    },
+                    {
+                      id: "p_ein_7",
+                      de: "Ich schreibe Ihnen, weil ich mich für [Thema] interessiere.",
+                      speak: "Ich schreibe Ihnen, weil ich mich für Ihren Deutschkurs interessiere.",
+                      tr: "Size yazıyorum çünkü [konu] ile ilgileniyorum.",
+                      reg: "sie",
+                      boost: true,
+                      note: "Bilgi isteme / kurs başvurusu için ideal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "hauptteil",
+              title: "3. Ana Maddeler (W-Fragen / 3–4 Nokta İçin)",
+              badge: "Gövde",
+              tip: "Sınav yönergesindeki her madde için ayrı bir cümle kur; hiçbir maddeyi atlama!",
+              groups: [
+                {
+                  label: "Zaman / Tarih",
+                  items: [
+                    {
+                      id: "p_main_1",
+                      de: "Passt es dir am [Tag] um [Uhrzeit]?",
+                      speak: "Passt es dir am Samstag um 15 Uhr?",
+                      tr: "[Gün] saat [saat] sana uyar mı?",
+                      reg: "du"
+                    },
+                    {
+                      id: "p_main_2",
+                      de: "Haben Sie am [Tag] um [Uhrzeit] Zeit?",
+                      speak: "Haben Sie am Montag um 10 Uhr Zeit?",
+                      tr: "[Gün] saat [saat] müsait misiniz?",
+                      reg: "sie"
+                    }
+                  ]
+                },
+                {
+                  label: "Yer / Ulaşım",
+                  items: [
+                    {
+                      id: "p_main_3",
+                      de: "Wir können uns um [Uhrzeit] am/im [Ort] treffen.",
+                      speak: "Wir können uns um 18 Uhr am Bahnhof treffen.",
+                      tr: "[Saat]'te [yer]'de buluşabiliriz.",
+                      reg: "du"
+                    },
+                    {
+                      id: "p_main_4",
+                      de: "Wie komme ich am besten zu dir / zu Ihnen?",
+                      speak: "Wie komme ich am besten zu dir?",
+                      tr: "Sana / size en kolay nasıl gelebilirim?",
+                      reg: "both",
+                      note: "Adres / yol tarifi maddesi için"
+                    }
+                  ]
+                },
+                {
+                  label: "Özür / Erteleme / Kabul & Reddetme",
+                  items: [
+                    {
+                      id: "p_main_5",
+                      de: "Es tut mir leid, aber ich kann am [Tag] leider nicht.",
+                      speak: "Es tut mir leid, aber ich kann am Freitag leider nicht.",
+                      tr: "Üzgünüm ama [gün] maalesef gelemem.",
+                      reg: "both"
+                    },
+                    {
+                      id: "p_main_6",
+                      de: "Leider muss ich unseren Termin verschieben, weil ich krank bin.",
+                      speak: "Leider muss ich unseren Termin verschieben, weil ich krank bin.",
+                      tr: "Maalesef randevumuzu ertelemek zorundayım çünkü hastayım.",
+                      reg: "both",
+                      boost: true,
+                      note: "Randevu iptali / erteleme sorularında"
+                    },
+                    {
+                      id: "p_main_7",
+                      de: "Ich komme sehr gern zu deiner Party!",
+                      speak: "Ich komme sehr gern zu deiner Party!",
+                      tr: "Partine çok severek gelirim!",
+                      reg: "du"
+                    }
+                  ]
+                },
+                {
+                  label: "İstek / Rica / Bilgi Sorma",
+                  items: [
+                    {
+                      id: "p_main_8",
+                      de: "Könntest du bitte [Sache] mitbringen?",
+                      speak: "Könntest du bitte Getränke mitbringen?",
+                      tr: "Lütfen [şey]'i getirebilir misin?",
+                      reg: "du",
+                      boost: true,
+                      note: "Konjunktiv II ile kibar rica"
+                    },
+                    {
+                      id: "p_main_9",
+                      de: "Könnten Sie mir bitte Informationen schicken?",
+                      speak: "Könnten Sie mir bitte Informationen schicken?",
+                      tr: "Bana lütfen bilgi gönderebilir misiniz?",
+                      reg: "sie",
+                      boost: true,
+                      note: "Resmi bilgi talebi"
+                    },
+                    {
+                      id: "p_main_10",
+                      de: "Ich möchte noch wissen, wie viel der Kurs kostet.",
+                      speak: "Ich möchte noch wissen, wie viel der Kurs kostet.",
+                      tr: "Kursun ne kadar tuttuğunu da bilmek istiyorum.",
+                      reg: "sie",
+                      boost: true,
+                      note: "Dolaylı soru (fiil sonda) — ek puan"
+                    }
+                  ]
+                },
+                {
+                  label: "Öneri (Konjunktiv II ile Puan Artırma)",
+                  items: [
+                    {
+                      id: "p_main_11",
+                      de: "Wir könnten zusammen [Verb im Infinitiv].",
+                      speak: "Wir könnten zusammen ins Kino gehen.",
+                      tr: "Birlikte [fiil] yapabiliriz.",
+                      reg: "du",
+                      boost: true,
+                      note: "Konjunktiv II önerisi"
+                    },
+                    {
+                      id: "p_main_12",
+                      de: "Hast du Lust, am Wochenende [Verb] zu gehen?",
+                      speak: "Hast du Lust, am Wochenende spazieren zu gehen?",
+                      tr: "Hafta sonu [fiil] yapmaya ne dersin?",
+                      reg: "du",
+                      boost: true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              id: "abschluss",
+              title: "4. Kapanış (Abschluss & Gruß)",
+              badge: "Bitiş",
+              tip: "'Viele Grüße' veya 'Mit freundlichen Grüßen' sonrasına virgül KONMAZ; bir alt satıra sadece isim yazılır.",
+              groups: [
+                {
+                  label: "Arkadaşça (du)",
+                  items: [
+                    {
+                      id: "p_end_1",
+                      de: "Gib mir bitte kurz Bescheid.",
+                      speak: "Gib mir bitte kurz Bescheid.",
+                      tr: "Bana lütfen kısaca haber ver.",
+                      reg: "du"
+                    },
+                    {
+                      id: "p_end_2",
+                      de: "Ich freue mich auf deine Antwort.",
+                      speak: "Ich freue mich auf deine Antwort.",
+                      tr: "Cevabını dört gözle bekliyorum.",
+                      reg: "du"
+                    },
+                    {
+                      id: "p_end_3",
+                      de: "Viele Grüße / Liebe Grüße / Bis bald",
+                      speak: "Viele Grüße, Bis bald",
+                      tr: "Selamlar / Sevgiler / Görüşürüz",
+                      reg: "du"
+                    }
+                  ]
+                },
+                {
+                  label: "Resmi (Sie)",
+                  items: [
+                    {
+                      id: "p_end_4",
+                      de: "Vielen Dank im Voraus für Ihre Hilfe.",
+                      speak: "Vielen Dank im Voraus für Ihre Hilfe.",
+                      tr: "Yardımınız için şimdiden teşekkürler.",
+                      reg: "sie",
+                      boost: true
+                    },
+                    {
+                      id: "p_end_5",
+                      de: "Ich freue mich auf Ihre Antwort.",
+                      speak: "Ich freue mich auf Ihre Antwort.",
+                      tr: "Cevabınızı bekliyorum.",
+                      reg: "sie"
+                    },
+                    {
+                      id: "p_end_6",
+                      de: "Mit freundlichen Grüßen",
+                      speak: "Mit freundlichen Grüßen",
+                      tr: "Saygılarımla",
+                      reg: "sie"
+                    }
+                  ]
+                }
+              ]
+            }
+          ];
+
+          const schreibenExamTips = [
+            {
+              title: "Bağlaçlarla Puan Artır",
+              body: "Kısa cümleleri arka arkaya dizmek yerine en az 1–2 yerde 'weil' (fiil sonda!), 'deshalb' (fiil 2. sırada!), 'aber' veya 'wenn' kullan."
+            },
+            {
+              title: "du / Sie Tutarlılığı",
+              body: "'Hallo Anna,' ile başladıysan 'deine / dir / Viele Grüße'; 'Sehr geehrte...' ile başladıysan 'Ihre / Ihnen / Mit freundlichen Grüßen' kullan. İkisini asla karıştırma."
+            },
+            {
+              title: "3–4 Maddenin Tamamını Yaz",
+              body: "Her maddeye ayrı bir cümle kur. Bir madde bile eksik kalırsa içerik puanı düşer; bitirince maddeleri tek tek işaretle."
+            },
+            {
+              title: "İdeal Uzunluk: 40–60 Kelime",
+              body: "Telc A2 Teil 2 için 40–60 kelime hem tüm maddeleri karşılar hem de gereksiz gramer hatası riskini azaltır."
+            },
+            {
+              title: "Büyük/Küçük Harf & Virgül",
+              body: "İsimler (Nomen) ve resmi 'Sie / Ihnen / Ihr' büyük harfle yazılır. Hitap virgülünden sonraki ilk kelime ('Ich' veya isim değilse) küçük harfle başlar."
+            }
+          ];
+
+          const schreibenSampleEmails = {
+            du: {
+              task: "Örnek Görev (Arkadaşça): Arkadaşın Lukas seni Cumartesi doğum gününe davet etti. 1) Teşekkür et ve geleceğini yaz, 2) Ne getirebileceğini sor, 3) Saat kaçta geleceğini sor.",
+              paragraphs: [
+                "Hallo Lukas,",
+                "vielen Dank für deine Einladung! Ich habe mich sehr gefreut und komme sehr gern zu deiner Party.",
+                "Könntest du mir bitte sagen, um wie viel Uhr die Party beginnt? Ich möchte auch etwas mitbringen. Soll ich Getränke oder einen Kuchen mitbringen?",
+                "Gib mir bitte kurz Bescheid. Ich freue mich auf deine Antwort!",
+                "Viele Grüße",
+                "Ali"
+              ]
+            },
+            sie: {
+              task: "Örnek Görev (Resmi): Bir dil okulundan A2 akşam kursu hakkında bilgi istiyorsun. 1) Neden yazdığını belirt, 2) Kurs günlerini/saatlerini sor, 3) Ücreti sor.",
+              paragraphs: [
+                "Sehr geehrte Damen und Herren,",
+                "ich schreibe Ihnen, weil ich mich für Ihren A2-Abendkurs interessiere. Ich möchte mich gern für den nächsten Kurs anmelden.",
+                "Könnten Sie mir bitte Informationen schicken? Ich möchte noch wissen, an welchen Tagen der Kurs stattfindet und wie viel er kostet.",
+                "Vielen Dank im Voraus für Ihre Hilfe. Ich freue mich auf Ihre Antwort.",
+                "Mit freundlichen Grüßen",
+                "Ali Yılmaz"
+              ]
+            }
+          };
+
+          let phraseFilter = "all";
+          let phraseSearch = "";
+          let activeSampleMail = "du";
+
+          function formatPhraseDeHtml(text) {
+            return escapeHtml(text).replace(
+              /\[([^\]]+)\]/g,
+              '<span class="phrase-placeholder">[$1]</span>'
+            );
+          }
+
+          function findPhraseById(id) {
+            for (const sec of schreibenPhraseSections) {
+              for (const g of sec.groups) {
+                const found = g.items.find(it => it.id === id);
+                if (found) return found;
+              }
+            }
+            return null;
+          }
+
+          function onPhraseSearchInput(val) {
+            phraseSearch = val;
+            const clr = document.getElementById("phraseSearchClear");
+            if (clr) clr.style.display = val ? "block" : "none";
+            renderSchreibenPhrases();
+          }
+
+          function clearPhraseSearch() {
+            phraseSearch = "";
+            const inp = document.getElementById("phraseSearchInput");
+            if (inp) {
+              inp.value = "";
+              inp.focus();
+            }
+            const clr = document.getElementById("phraseSearchClear");
+            if (clr) clr.style.display = "none";
+            renderSchreibenPhrases();
+          }
+
+          function setPhraseFilter(filter) {
+            phraseFilter = filter;
+            document.querySelectorAll("#phraseFilterRow .vocab-chip").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.pfilter === filter);
+            });
+            renderSchreibenPhrases();
+          }
+
+          function setSampleMailType(type) {
+            activeSampleMail = type === "sie" ? "sie" : "du";
+            renderSchreibenPhrases();
+          }
+
+          function speakPhraseById(id) {
+            const item = findPhraseById(id);
+            if (!item) return;
+            speakText(item.speak || item.de.replace(/\[[^\]]+\]/g, ""));
+          }
+
+          function copyPhraseById(id, btnEl) {
+            const item = findPhraseById(id);
+            if (!item) return;
+            const showOk = () => {
+              if (!btnEl) return;
+              const prev = btnEl.textContent;
+              btnEl.textContent = "✓";
+              setTimeout(() => {
+                btnEl.textContent = prev;
+              }, 1100);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(item.de).then(showOk).catch(showOk);
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = item.de;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              showOk();
+            }
+          }
+
+          function togglePhraseFavById(id) {
+            const item = findPhraseById(id);
+            if (!item) return;
+            const idx = findFavIndexByDe(item.de);
+            if (idx > -1) {
+              favorites.splice(idx, 1);
+            } else {
+              favorites.unshift({ de: item.de, tr: item.tr, known: false });
+            }
+            saveFavorites();
+            updateFavCount();
+            renderSchreibenPhrases();
+          }
+
+          function renderSchreibenPhrases() {
+            const container = document.getElementById("phrasesContainer");
+            if (!container) return;
+
+            const q = phraseSearch.trim().toLowerCase();
+            const favSet = new Set(favorites.map(f => (f.de || "").trim().toLowerCase()));
+
+            const matchesItem = (item) => {
+              if (phraseFilter === "du" && item.reg !== "du" && item.reg !== "both") return false;
+              if (phraseFilter === "sie" && item.reg !== "sie" && item.reg !== "both") return false;
+              if (phraseFilter === "boost" && !item.boost) return false;
+              if (q) {
+                const hay = `${item.de} ${item.tr} ${item.note || ""}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+              }
+              return true;
+            };
+
+            const regTagHtml = (item) => {
+              const tags = [];
+              if (item.reg === "du") tags.push('<span class="phrase-tag is-du">du · Arkadaşça</span>');
+              else if (item.reg === "sie") tags.push('<span class="phrase-tag is-sie">Sie · Resmi</span>');
+              else tags.push('<span class="phrase-tag is-both">du / Sie</span>');
+              if (item.boost) tags.push('<span class="phrase-tag is-boost">⭐ Puan Artıran</span>');
+              if (item.note) tags.push(`<span class="phrase-note">${escapeHtml(item.note)}</span>`);
+              return `<div class="phrase-meta">${tags.join("")}</div>`;
+            };
+
+            let sectionsHtml = "";
+            let totalVisible = 0;
+
+            schreibenPhraseSections.forEach(sec => {
+              let groupsHtml = "";
+              sec.groups.forEach(g => {
+                const items = g.items.filter(matchesItem);
+                if (items.length === 0) return;
+                totalVisible += items.length;
+                groupsHtml += `
+                  <div class="phrase-subhead">${escapeHtml(g.label)}</div>
+                  <div class="phrase-list">
+                    ${items.map(item => {
+                      const isFav = favSet.has(item.de.trim().toLowerCase());
+                      return `
+                        <div class="phrase-card">
+                          <div class="phrase-card-main">
+                            <div class="phrase-de">${formatPhraseDeHtml(item.de)}</div>
+                            <div class="phrase-tr">${escapeHtml(item.tr)}</div>
+                            ${regTagHtml(item)}
+                          </div>
+                          <div class="phrase-actions">
+                            <button class="vocab-mini-btn" type="button" title="Dinle" onclick="speakPhraseById('${item.id}')">🔊</button>
+                            <button class="vocab-mini-btn" type="button" title="Kopyala" onclick="copyPhraseById('${item.id}', this)">📋</button>
+                            <button class="vocab-mini-btn ${isFav ? "fav-active" : ""}" type="button" title="${isFav ? "Favoriden çıkar" : "Favoriye ekle"}" onclick="togglePhraseFavById('${item.id}')">
+                              ${isFav ? "★" : "☆"}
+                            </button>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                `;
+              });
+
+              if (!groupsHtml) return;
+              sectionsHtml += `
+                <section class="phrase-section">
+                  <div class="phrase-section-head">
+                    <h3 class="phrase-section-title">${escapeHtml(sec.title)}</h3>
+                    <span class="phrase-section-badge">${escapeHtml(sec.badge)}</span>
+                  </div>
+                  ${groupsHtml}
+                  ${sec.tip ? `<div class="phrase-tip-callout">💡 ${escapeHtml(sec.tip)}</div>` : ""}
+                </section>
+              `;
+            });
+
+            if (totalVisible === 0) {
+              sectionsHtml = `<p class="empty">Arama veya filtreye uyan kalıp bulunamadı.</p>`;
+            }
+
+            const sample = schreibenSampleEmails[activeSampleMail];
+            const sampleHtml = `
+              <section class="phrase-section">
+                <div class="phrase-section-head">
+                  <h3 class="phrase-section-title">✉️ Tam Puanlık Örnek E-Posta İskeleti</h3>
+                  <span class="phrase-section-badge">1 → 2 → 3 → 4</span>
+                </div>
+                <div class="sample-mail-tabs">
+                  <button class="vocab-chip ${activeSampleMail === "du" ? "active" : ""}" type="button" onclick="setSampleMailType('du')">
+                    🤝 Arkadaşça Örnek (du)
+                  </button>
+                  <button class="vocab-chip ${activeSampleMail === "sie" ? "active" : ""}" type="button" onclick="setSampleMailType('sie')">
+                    💼 Resmi Örnek (Sie)
+                  </button>
+                </div>
+                <div class="sample-mail-box">
+                  <div class="sample-mail-task">${escapeHtml(sample.task)}</div>
+                  ${sample.paragraphs.map(p => `<p>${wrapClickableInline(p)}</p>`).join("")}
+                </div>
+              </section>
+            `;
+
+            const tipsHtml = `
+              <section class="phrase-section">
+                <div class="phrase-section-head">
+                  <h3 class="phrase-section-title">🎯 Sınav Stratejisi &amp; Puan İpuçları</h3>
+                  <span class="phrase-section-badge">Telc A2</span>
+                </div>
+                <div class="exam-tips-grid">
+                  ${schreibenExamTips.map(t => `
+                    <div class="exam-tip-item">
+                      <strong>${escapeHtml(t.title)}</strong>
+                      <p>${escapeHtml(t.body)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `;
+
+            container.innerHTML = sectionsHtml + sampleHtml + tipsHtml;
+          }
+
           function showTab(tab) {
             activeTab = tab;
             document.querySelectorAll(".tab-btn").forEach(b => {
               b.classList.toggle("active", b.dataset.tab === tab);
             });
             closePopup();
-            document.getElementById("storyBar").style.display = tab === "story" ? "flex" : "none";
-            document.getElementById("storySelector").style.display = tab === "story" ? "flex" : "none";
-            document.getElementById("storyView").style.display = tab === "story" ? "block" : "none";
+            const isStory = tab === "story";
+            document.getElementById("storyBar").style.display = isStory ? "flex" : "none";
+            document.getElementById("storyHint").style.display = isStory && getLevelStories().length > 0 ? "block" : "none";
+            document.getElementById("storySelector").style.display = isStory ? "flex" : "none";
+            document.getElementById("storyView").style.display = isStory ? "block" : "none";
             document.getElementById("telcView").style.display = tab === "telc" ? "block" : "none";
             document.getElementById("vocabView").style.display = tab === "vocab" ? "block" : "none";
             document.getElementById("favsView").style.display = tab === "favs" ? "block" : "none";
 
             if (tab === "story") {
-              const allStories = getAllStories();
-              const story = allStories.find(s => s.id === activeStoryId) || allStories[0];
-              document.getElementById("headerTitle").textContent = story.title;
-              updateStoryControls();
+              renderStory();
             } else if (tab === "telc") {
-              const exam = getActiveTelcExam();
-              document.getElementById("headerTitle").textContent = exam.title;
-              renderTelcExam();
+              setTelcSubMode(telcSubMode, true);
+              if (telcSubMode === "schreiben") {
+                renderSchreibenExam();
+              } else if (telcSubMode === "phrases") {
+                renderSchreibenPhrases();
+              } else {
+                renderTelcExam();
+              }
             } else if (tab === "vocab") {
-              document.getElementById("headerTitle").textContent = "A2 Kelime Listesi";
               renderVocabAlphaBar();
               renderVocabContent();
             } else {
-              document.getElementById("headerTitle").textContent = "Favoriler";
-              if (favMode === "quiz" && quizQueue.length === 0 && favorites.length > 0) {
+              if (favMode === "quiz") {
                 startQuiz(false);
               } else {
                 renderFavs();
@@ -5063,12 +7600,21 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
 
           document.getElementById("storyView").addEventListener("click", handleReadableClick);
           document.getElementById("telcTextView").addEventListener("click", handleReadableClick);
+          document.getElementById("schreibenContainer").addEventListener("click", handleReadableClick);
+          document.getElementById("phrasesContainer").addEventListener("click", handleReadableClick);
 
           applyReaderPrefs();
+          updateLevelUI();
           renderStorySelector();
           renderStory();
           updateStoryControls();
           renderTelcExam();
+          renderSchreibenExam();
+          renderSchreibenPhrases();
+          setTelcSubMode(telcSubMode, true);
+          if (!hasChosenLevel) {
+            openLevelModal(true);
+          }
     </script>
   </body>
 </html>
