@@ -6,7 +6,33 @@
 //   GEMINI_MODEL   (default: gemini-2.5-flash)
 
 const crypto = require("crypto");
-const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+const DEFAULT_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-flash-latest"
+];
+
+async function discoverFlashModels(apiKey) {
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+      headers: { "x-goog-api-key": apiKey }
+    });
+    if (!res.ok) return [];
+    const data = await res.json().catch(() => ({}));
+    const models = Array.isArray(data.models) ? data.models : [];
+    return models
+      .filter(m =>
+        Array.isArray(m.supportedGenerationMethods) &&
+        m.supportedGenerationMethods.includes("generateContent") &&
+        /gemini.*flash/i.test(m.name || "")
+      )
+      .map(m => String(m.name).replace(/^models\//, ""))
+      .reverse();
+  } catch (e) {
+    return [];
+  }
+}
 
 function isValidPassword(inputPass) {
   const rawExpected = String(process.env.SCHREIBEN_PASS || "145328").trim();
@@ -185,9 +211,24 @@ module.exports = async function handler(req, res) {
         break;
       } catch (err) {
         lastError = err;
-        // Try next fallback model only on 404 (model not found) or 429/503 (quota/overload)
-        if (![404, 429, 503].includes(err.status)) {
+        // Try next fallback model on 404 (not found), 400 (retired), or 429/503 (quota/overload)
+        if (![400, 404, 429, 503].includes(err.status)) {
           break;
+        }
+      }
+    }
+
+    if (!result && lastError && [400, 404].includes(lastError.status)) {
+      const discovered = await discoverFlashModels(apiKey);
+      for (const model of discovered) {
+        if (modelsToTry.includes(model)) continue;
+        try {
+          usedModel = model;
+          result = await callGemini(apiKey, model, promptText);
+          break;
+        } catch (err) {
+          lastError = err;
+          if (![400, 404, 429, 503].includes(err.status)) break;
         }
       }
     }
