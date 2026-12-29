@@ -9350,8 +9350,14 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
                   body: JSON.stringify({ action: "verify", password: pass })
                 });
                 const data = await res.json().catch(() => ({}));
-                if (!res.ok) {
+                if (res.status === 401) {
                   throw new Error(data.error || "Şifre hatalı.");
+                }
+                if (res.status === 404) {
+                  throw new Error("Sunucuda /api/evaluate bulunamadı (404). 'api/evaluate.js' klasörünün de Vercel'e deploy edildiğinden emin olun.");
+                }
+                if (!res.ok) {
+                  throw new Error(data.error || `Sunucu hatası (${res.status}).`);
                 }
               }
               s2AuthPass = pass;
