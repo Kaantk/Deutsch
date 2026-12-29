@@ -9,13 +9,27 @@ const crypto = require("crypto");
 const DEFAULT_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
 
 function isValidPassword(inputPass) {
-  const expected = String(process.env.SCHREIBEN_PASS || "145328");
-  const provided = String(inputPass || "");
+  const rawExpected = String(process.env.SCHREIBEN_PASS || "145328").trim();
+  const expected = rawExpected.replace(/^["']|["']$/g, "");
+  const provided = String(inputPass || "").trim();
   if (!expected || !provided) return false;
   const a = Buffer.from(provided, "utf8");
   const b = Buffer.from(expected, "utf8");
   if (a.length !== b.length) return false;
   return crypto.timingSafeEqual(a, b);
+}
+
+async function readJsonBody(req) {
+  if (req.body && typeof req.body === "object") return req.body;
+  if (typeof req.body === "string" && req.body.trim()) {
+    return JSON.parse(req.body);
+  }
+  const chunks = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
+  }
+  const raw = Buffer.concat(chunks).toString("utf8").trim();
+  return raw ? JSON.parse(raw) : {};
 }
 
 function buildPrompt({ level, taskTitle, situation, points, register, userText }) {
@@ -122,7 +136,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
+    const body = await readJsonBody(req);
 
     if (!isValidPassword(body.password)) {
       return res.status(401).json({ error: "Şifre hatalı. Lütfen doğru erişim şifresini girin." });
