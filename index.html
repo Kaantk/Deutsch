@@ -2064,6 +2064,540 @@
         border-bottom: 1px dashed var(--border);
         line-height: 1.5;
       }
+      /* Sınav Kelimeleri (Schreiben Teil 1 & Lesen Teil 1) */
+      .exam-vocab-part-banner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 18px 0 10px 0;
+        padding: 10px 14px;
+        background: var(--highlight);
+        border: 1.5px solid var(--accent);
+        border-radius: 12px;
+        color: var(--accent-text);
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .exam-vocab-part-banner:first-of-type {
+        margin-top: 4px;
+      }
+      .exam-vocab-cat-header {
+        background: var(--accent);
+        color: #fff;
+        font-size: 13.5px;
+        font-weight: 800;
+        padding: 6px 13px;
+        border-radius: 9px;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .exam-vocab-tag {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--highlight);
+        color: var(--accent-text);
+        margin-bottom: 4px;
+      }
+      /* Telc A2 Sprechen Teil 2 Kartları */
+      .sprechen-themes-bar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .sprechen-theme-pill {
+        padding: 8px 14px;
+        border: 1.5px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 11px;
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .sprechen-theme-pill:hover {
+        border-color: var(--accent);
+      }
+      .sprechen-theme-pill.active {
+        background: var(--highlight);
+        border-color: var(--accent);
+        color: var(--accent-text);
+      }
+      .sprechen-stage {
+        max-width: 580px;
+        margin: 0 auto;
+      }
+      .sprechen-card {
+        background: var(--surface);
+        border: 2px solid var(--accent);
+        border-radius: 18px;
+        padding: 22px 20px;
+        min-height: 290px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+        cursor: pointer;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.09);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+        user-select: none;
+      }
+      .sprechen-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.13);
+      }
+      .sprechen-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .sprechen-theme-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+      .sprechen-counter {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--muted);
+      }
+      .sprechen-front-center {
+        text-align: center;
+        padding: 26px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .sprechen-prompt-word {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--heading);
+        line-height: 1.2;
+      }
+      .sprechen-theme-sub {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .sprechen-flip-hint {
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+        padding-top: 10px;
+        border-top: 1px dashed var(--border);
+      }
+      .sprechen-back-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        user-select: text;
+      }
+      .sprechen-qa-block {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 12px;
+        padding: 12px 14px;
+      }
+      .sprechen-qa-block.is-answer {
+        border-left-color: #16a34a;
+      }
+      .sprechen-qa-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 4px;
+      }
+      .sprechen-qa-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+      }
+      .sprechen-qa-block.is-answer .sprechen-qa-label {
+        color: #15803d;
+      }
+      body[data-theme="dark"] .sprechen-qa-block.is-answer .sprechen-qa-label {
+        color: #4ade80;
+      }
+      .sprechen-qa-de {
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: calc(var(--reader-font-size) - 2px);
+        font-weight: 700;
+        color: var(--heading);
+        line-height: 1.5;
+      }
+      .sprechen-qa-tr {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .sprechen-nav-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .sprechen-nav-row button {
+        flex: 1;
+        padding: 11px 12px;
+        border-radius: 11px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      .sprechen-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .sprechen-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+      .sprechen-dot.active {
+        background: var(--accent);
+        transform: scale(1.18);
+      }
+      .sprechen-list-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+      }
+      .sprechen-list-prompt {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent-text);
+        background: var(--highlight);
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+      }
+      /* Telc A2 Schreiben Teil 2 (Mektup & AI Değerlendirme) */
+      .s2-layout {
+        display: grid;
+        grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.25fr);
+        gap: 16px;
+        align-items: start;
+      }
+      .s2-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+      }
+      .s2-task-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .s2-task-title {
+        margin: 0;
+        font-size: 17px;
+        color: var(--heading);
+      }
+      .s2-situation {
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: calc(var(--reader-font-size) - 3px);
+        line-height: 1.7;
+        margin: 0 0 14px 0;
+        padding: 12px 14px;
+        background: var(--bg);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+      }
+      .s2-points-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 12px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .s2-point-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+      }
+      .s2-point-de {
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--heading);
+        line-height: 1.45;
+      }
+      .s2-point-tr {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .s2-textarea {
+        width: 100%;
+        min-height: 230px;
+        padding: 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Verdana, Geneva, sans-serif;
+        font-size: 15.5px;
+        line-height: 1.65;
+        resize: vertical;
+      }
+      .s2-textarea:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: -1px;
+        border-color: var(--accent);
+      }
+      .s2-live-bar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 10px 0 14px 0;
+      }
+      .s2-chip {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .s2-chip.is-ok {
+        background: rgba(22, 163, 74, 0.14);
+        border-color: rgba(22, 163, 74, 0.4);
+        color: #15803d;
+      }
+      .s2-chip.is-warn {
+        background: rgba(217, 119, 6, 0.16);
+        border-color: rgba(217, 119, 6, 0.45);
+        color: #b45309;
+      }
+      .s2-chip.is-bad {
+        background: rgba(220, 38, 38, 0.12);
+        border-color: rgba(220, 38, 38, 0.4);
+        color: #b91c1c;
+      }
+      body[data-theme="dark"] .s2-chip.is-ok {
+        color: #86efac;
+      }
+      body[data-theme="dark"] .s2-chip.is-warn {
+        color: #fcd34d;
+      }
+      body[data-theme="dark"] .s2-chip.is-bad {
+        color: #fca5a5;
+      }
+      .s2-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .s2-actions .primary-btn {
+        flex: 2 1 200px;
+        width: auto;
+      }
+      .s2-actions .secondary-btn {
+        flex: 1 1 120px;
+      }
+      .s2-model-box {
+        margin-top: 14px;
+        padding: 14px;
+        background: var(--bg);
+        border: 1.5px dashed var(--accent);
+        border-radius: 12px;
+      }
+      .s2-result-card {
+        margin-top: 16px;
+        background: var(--surface);
+        border: 1.5px solid var(--accent);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+      }
+      .s2-score-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+      }
+      .s2-score-circle {
+        min-width: 72px;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .s2-score-circle.is-high {
+        background: #16a34a;
+      }
+      .s2-score-circle.is-mid {
+        background: #d97706;
+      }
+      .s2-score-circle.is-low {
+        background: #dc2626;
+      }
+      .s2-verdict {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--heading);
+      }
+      .s2-summary {
+        font-size: 14px;
+        color: var(--text);
+        margin-top: 4px;
+        line-height: 1.5;
+      }
+      .s2-res-section {
+        margin-top: 14px;
+      }
+      .s2-res-section h4 {
+        margin: 0 0 8px 0;
+        font-size: 13.5px;
+        font-weight: 800;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .s2-check-row {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        padding: 8px 10px;
+        border-radius: 9px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        margin-bottom: 6px;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      .s2-corr-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-left: 3px solid #dc2626;
+        border-radius: 9px;
+        padding: 9px 12px;
+        margin-bottom: 8px;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .s2-corr-wrong {
+        color: #dc2626;
+        text-decoration: line-through;
+        font-weight: 700;
+      }
+      .s2-corr-right {
+        color: #16a34a;
+        font-weight: 800;
+      }
+      body[data-theme="dark"] .s2-corr-wrong {
+        color: #fca5a5;
+      }
+      body[data-theme="dark"] .s2-corr-right {
+        color: #86efac;
+      }
+      .s2-error-box {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 11px;
+        background: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.35);
+        color: #b91c1c;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      body[data-theme="dark"] .s2-error-box {
+        color: #fca5a5;
+      }
+      .s2-lock-card {
+        max-width: 420px;
+        margin: 18px auto;
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 20px;
+        text-align: center;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+      }
+      .s2-lock-icon {
+        font-size: 34px;
+        line-height: 1;
+        margin-bottom: 10px;
+      }
+      .s2-lock-card h3 {
+        margin: 0 0 6px 0;
+        font-size: 18px;
+        color: var(--heading);
+      }
+      .s2-lock-card p {
+        margin: 0 0 16px 0;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .s2-lock-form {
+        text-align: left;
+      }
+      .s2-remember-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        margin: 10px 0 14px 0;
+        cursor: pointer;
+        user-select: none;
+      }
+      @media (max-width: 860px) {
+        .s2-layout {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -2276,7 +2810,13 @@
           📖 Lesen (<span id="telcLesenCount">0</span>)
         </button>
         <button id="telcSubSchreibenBtn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('schreiben')">
-          ✍️ Schreiben (<span id="telcSchreibenCount">0</span>)
+          ✍️ Schreiben 1 (<span id="telcSchreibenCount">0</span>)
+        </button>
+        <button id="telcSubSchreiben2Btn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('schreiben2')">
+          ✉️ Schreiben 2 (<span id="telcSchreiben2Count">0</span>)
+        </button>
+        <button id="telcSubSprechenBtn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('sprechen')">
+          🗣️ Sprechen (<span id="telcSprechenCount">0</span>)
         </button>
         <button id="telcSubPhrasesBtn" class="telc-subtab-btn" type="button" onclick="setTelcSubMode('phrases')">
           💬 Kalıplar
@@ -2342,6 +2882,37 @@
         <div id="schreibenContainer"></div>
       </div>
 
+      <div id="telcSchreiben2Panel" style="display: none">
+        <div id="telcSchreiben2Bar" class="reader-bar">
+          <div class="reader-bar-group">
+            <button id="s2PrevBtn" class="nav-step-btn" type="button" onclick="stepSchreiben2Task(-1)" title="Önceki Görev">
+              ←
+            </button>
+            <button id="s2MenuBtn" class="nav-step-btn" type="button" onclick="openDrawer()">
+              1 / 1
+            </button>
+            <button id="s2NextBtn" class="nav-step-btn" type="button" onclick="stepSchreiben2Task(1)" title="Sonraki Görev">
+              →
+            </button>
+            <button id="s2DoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentSchreiben2Done()">
+              ○ Çözüldü
+            </button>
+          </div>
+          <div class="reader-bar-group">
+            <button class="nav-step-btn" type="button" onclick="setTelcSubMode('phrases')">
+              💬 Kalıplara Bak
+            </button>
+            <button class="nav-step-btn" type="button" title="Schreiben 2 Kilitle" onclick="lockSchreiben2()">
+              🔒 Kilitle
+            </button>
+          </div>
+        </div>
+        <div id="telcSchreiben2Hint" class="page-hint">
+          Soldaki göreve göre mektubunu yaz, ardından <strong>🤖 Yapay Zeka ile Değerlendir</strong> butonuyla Telc A2 kriterlerine göre analiz al.
+        </div>
+        <div id="schreiben2Container"></div>
+      </div>
+
       <div id="telcPhrasesPanel" style="display: none">
         <div class="page-hint">
           <strong>Schreiben · Teil 2</strong> (E-posta / kısa mesaj) için hazır kalıplar. Dinlemek için <strong>🔊</strong>, kopyalamak için <strong>📋</strong>, kartla çalışmak için <strong>☆</strong> simgesine dokun.
@@ -2374,69 +2945,162 @@
         </div>
         <div id="phrasesContainer"></div>
       </div>
+
+      <div id="telcSprechenPanel" style="display: none">
+        <div class="page-hint">
+          <strong>Sprechen · Teil 2</strong> kartları: Ön yüzdeki tema ve anahtar kelimeye bakarak soru kurup cevapla, ardından örnek soru ve cevabı görmek için karta dokun.
+        </div>
+        <div id="sprechenThemesBar" class="sprechen-themes-bar"></div>
+        <div id="sprechenBar" class="reader-bar">
+          <div class="reader-bar-group">
+            <div class="fav-mode-group">
+              <button id="sprechenModeCardBtn" class="fav-mode-btn active" type="button" onclick="setSprechenViewMode('card')">
+                Kart Modu
+              </button>
+              <button id="sprechenModeListBtn" class="fav-mode-btn" type="button" onclick="setSprechenViewMode('list')">
+                Tüm Liste
+              </button>
+            </div>
+            <button id="sprechenShuffleBtn" class="nav-step-btn" type="button" onclick="shuffleSprechenCards()">
+              🔀 Karıştır
+            </button>
+          </div>
+          <div class="reader-bar-group">
+            <button id="sprechenDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentSprechenDone()">
+              ○ Çalıştım
+            </button>
+          </div>
+        </div>
+        <div id="sprechenContainer"></div>
+      </div>
     </div>
 
     <div id="vocabView" style="display: none">
-      <div id="vocabPanel" class="vocab-panel">
-        <div class="vocab-top-row">
-          <div class="vocab-title-wrap">
-            <h2 id="vocabHeading">A2 Kelime Listesi</h2>
-            <div id="vocabProgressText" class="vocab-subtitle"></div>
-          </div>
-          <div class="fav-mode-group">
-            <button id="vocabModeListBtn" class="fav-mode-btn active" type="button" onclick="setVocabMode('list')">
-              Liste
-            </button>
-            <button id="vocabModeQuizBtn" class="fav-mode-btn" type="button" onclick="setVocabMode('quiz')">
-              Kartla Tekrar
-            </button>
-          </div>
-        </div>
-        <div class="vocab-progress-bar">
-          <div id="vocabProgressFill" class="vocab-progress-fill" style="width: 0%"></div>
-        </div>
-        <div class="vocab-legend">
-          <span class="art-der">● der</span>
-          <span class="art-die">● die</span>
-          <span class="art-das">● das</span>
-          <span class="art-derdie">● der/die</span>
-          <span class="art-pl">● die (Pl.)</span>
-        </div>
-        <div class="vocab-search-wrap">
-          <input
-            id="vocabSearchInput"
-            class="vocab-search-input"
-            type="text"
-            placeholder="Almanca veya Türkçe kelime ara..."
-            oninput="onVocabSearchInput(this.value)"
-          />
-          <button
-            id="vocabSearchClear"
-            class="vocab-search-clear"
-            type="button"
-            title="Temizle"
-            onclick="clearVocabSearch()"
-          >
-            ✕
-          </button>
-        </div>
-        <div id="vocabArticleFilters" class="vocab-filter-row">
-          <button class="vocab-chip active" data-art="all" type="button" onclick="setVocabArticleFilter('all')">Tümü</button>
-          <button class="vocab-chip" data-art="der" type="button" onclick="setVocabArticleFilter('der')"><span class="art-der">der</span></button>
-          <button class="vocab-chip" data-art="die" type="button" onclick="setVocabArticleFilter('die')"><span class="art-die">die</span></button>
-          <button class="vocab-chip" data-art="das" type="button" onclick="setVocabArticleFilter('das')"><span class="art-das">das</span></button>
-          <button class="vocab-chip" data-art="der/die" type="button" onclick="setVocabArticleFilter('der/die')"><span class="art-derdie">der/die</span></button>
-          <button class="vocab-chip" data-art="die (Pl.)" type="button" onclick="setVocabArticleFilter('die (Pl.)')"><span class="art-pl">die (Pl.)</span></button>
-          <button class="vocab-chip" data-art="none" type="button" onclick="setVocabArticleFilter('none')">Artikelsiz</button>
-        </div>
-        <div id="vocabStatusFilters" class="vocab-filter-row">
-          <button class="vocab-chip active" data-status="all" type="button" onclick="setVocabStatusFilter('all')">Tüm Durumlar</button>
-          <button class="vocab-chip" data-status="todo" type="button" onclick="setVocabStatusFilter('todo')">Öğrenilmedi</button>
-          <button class="vocab-chip" data-status="done" type="button" onclick="setVocabStatusFilter('done')">Öğrenildi ✓</button>
-        </div>
-        <div id="vocabAlphaBar" class="vocab-alpha-bar"></div>
+      <div class="telc-subtabs">
+        <button id="vocabSubAzBtn" class="telc-subtab-btn active" type="button" onclick="setVocabSubMode('az')">
+          🔤 A–Z Kelime Listesi
+        </button>
+        <button id="vocabSubExamBtn" class="telc-subtab-btn" type="button" onclick="setVocabSubMode('exam')">
+          🎯 Sınav Kelimeleri (<span id="examVocabTotalBadge">0</span>)
+        </button>
       </div>
-      <div id="vocabContent"></div>
+
+      <div id="vocabAzPanel">
+        <div id="vocabPanel" class="vocab-panel">
+          <div class="vocab-top-row">
+            <div class="vocab-title-wrap">
+              <h2 id="vocabHeading">A2 Kelime Listesi</h2>
+              <div id="vocabProgressText" class="vocab-subtitle"></div>
+            </div>
+            <div class="fav-mode-group">
+              <button id="vocabModeListBtn" class="fav-mode-btn active" type="button" onclick="setVocabMode('list')">
+                Liste
+              </button>
+              <button id="vocabModeQuizBtn" class="fav-mode-btn" type="button" onclick="setVocabMode('quiz')">
+                Kartla Tekrar
+              </button>
+            </div>
+          </div>
+          <div class="vocab-progress-bar">
+            <div id="vocabProgressFill" class="vocab-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="vocab-legend">
+            <span class="art-der">● der</span>
+            <span class="art-die">● die</span>
+            <span class="art-das">● das</span>
+            <span class="art-derdie">● der/die</span>
+            <span class="art-pl">● die (Pl.)</span>
+          </div>
+          <div class="vocab-search-wrap">
+            <input
+              id="vocabSearchInput"
+              class="vocab-search-input"
+              type="text"
+              placeholder="Almanca veya Türkçe kelime ara..."
+              oninput="onVocabSearchInput(this.value)"
+            />
+            <button
+              id="vocabSearchClear"
+              class="vocab-search-clear"
+              type="button"
+              title="Temizle"
+              onclick="clearVocabSearch()"
+            >
+              ✕
+            </button>
+          </div>
+          <div id="vocabArticleFilters" class="vocab-filter-row">
+            <button class="vocab-chip active" data-art="all" type="button" onclick="setVocabArticleFilter('all')">Tümü</button>
+            <button class="vocab-chip" data-art="der" type="button" onclick="setVocabArticleFilter('der')"><span class="art-der">der</span></button>
+            <button class="vocab-chip" data-art="die" type="button" onclick="setVocabArticleFilter('die')"><span class="art-die">die</span></button>
+            <button class="vocab-chip" data-art="das" type="button" onclick="setVocabArticleFilter('das')"><span class="art-das">das</span></button>
+            <button class="vocab-chip" data-art="der/die" type="button" onclick="setVocabArticleFilter('der/die')"><span class="art-derdie">der/die</span></button>
+            <button class="vocab-chip" data-art="die (Pl.)" type="button" onclick="setVocabArticleFilter('die (Pl.)')"><span class="art-pl">die (Pl.)</span></button>
+            <button class="vocab-chip" data-art="none" type="button" onclick="setVocabArticleFilter('none')">Artikelsiz</button>
+          </div>
+          <div id="vocabStatusFilters" class="vocab-filter-row">
+            <button class="vocab-chip active" data-status="all" type="button" onclick="setVocabStatusFilter('all')">Tüm Durumlar</button>
+            <button class="vocab-chip" data-status="todo" type="button" onclick="setVocabStatusFilter('todo')">Öğrenilmedi</button>
+            <button class="vocab-chip" data-status="done" type="button" onclick="setVocabStatusFilter('done')">Öğrenildi ✓</button>
+          </div>
+          <div id="vocabAlphaBar" class="vocab-alpha-bar"></div>
+        </div>
+        <div id="vocabContent"></div>
+      </div>
+
+      <div id="vocabExamPanel" style="display: none">
+        <div class="page-hint">
+          <strong>Schreiben · Teil 1</strong> (form &amp; başvuru) ve <strong>Lesen · Teil 1</strong> (AVM &amp; mağazalar) için kategorili sınav kelimeleri. Dinlemek için kelimeye dokun, <strong>✓</strong> ile öğrendiklerini işaretle.
+        </div>
+        <div class="vocab-panel">
+          <div class="vocab-top-row">
+            <div class="vocab-title-wrap">
+              <h2>Sınav Kelimeleri</h2>
+              <div id="examVocabProgressText" class="vocab-subtitle"></div>
+            </div>
+            <div class="fav-mode-group">
+              <button id="examVocabModeListBtn" class="fav-mode-btn active" type="button" onclick="setExamVocabMode('list')">
+                Liste
+              </button>
+              <button id="examVocabModeQuizBtn" class="fav-mode-btn" type="button" onclick="setExamVocabMode('quiz')">
+                Kartla Tekrar
+              </button>
+            </div>
+          </div>
+          <div class="vocab-progress-bar">
+            <div id="examVocabProgressFill" class="vocab-progress-fill" style="width: 0%"></div>
+          </div>
+          <div id="examVocabPartFilters" class="vocab-filter-row">
+            <button class="vocab-chip active" data-evpart="all" type="button" onclick="setExamVocabPartFilter('all')">Tümü</button>
+            <button class="vocab-chip" data-evpart="schreiben1" type="button" onclick="setExamVocabPartFilter('schreiben1')">✍️ Schreiben · Teil 1</button>
+            <button class="vocab-chip" data-evpart="lesen1" type="button" onclick="setExamVocabPartFilter('lesen1')">📖 Lesen · Teil 1</button>
+          </div>
+          <div class="vocab-search-wrap">
+            <input
+              id="examVocabSearchInput"
+              class="vocab-search-input"
+              type="text"
+              placeholder="Sınav kelimesi veya kategori ara... (örn: Postleitzahl, Erdgeschoss, mağaza)"
+              oninput="onExamVocabSearchInput(this.value)"
+            />
+            <button
+              id="examVocabSearchClear"
+              class="vocab-search-clear"
+              type="button"
+              title="Temizle"
+              onclick="clearExamVocabSearch()"
+            >
+              ✕
+            </button>
+          </div>
+          <div id="examVocabStatusFilters" class="vocab-filter-row" style="margin-bottom: 0">
+            <button class="vocab-chip active" data-evstatus="all" type="button" onclick="setExamVocabStatusFilter('all')">Tüm Durumlar</button>
+            <button class="vocab-chip" data-evstatus="todo" type="button" onclick="setExamVocabStatusFilter('todo')">Öğrenilmedi</button>
+            <button class="vocab-chip" data-evstatus="done" type="button" onclick="setExamVocabStatusFilter('done')">Öğrenildi ✓</button>
+          </div>
+        </div>
+        <div id="examVocabContent"></div>
+      </div>
     </div>
 
     <div id="favsView" style="display: none"></div>
@@ -4569,15 +5233,18 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           ];
 
           // İlerleme ve Çözüldü İşaretleme (localStorage)
-          let progress = { telc: {}, schreiben: {}, stories: {}, vocab: {} };
+          let progress = { telc: {}, schreiben: {}, schreiben2: {}, sprechen: {}, stories: {}, vocab: {}, examVocab: {} };
           try {
             const savedProg = JSON.parse(localStorage.getItem("de_progress_v1") || "null");
             if (savedProg && typeof savedProg === "object") {
               progress = {
                 telc: savedProg.telc || {},
                 schreiben: savedProg.schreiben || {},
+                schreiben2: savedProg.schreiben2 || {},
+                sprechen: savedProg.sprechen || {},
                 stories: savedProg.stories || {},
-                vocab: savedProg.vocab || {}
+                vocab: savedProg.vocab || {},
+                examVocab: savedProg.examVocab || {}
               };
             }
           } catch (e) {}
@@ -4597,7 +5264,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             activeSchreibenId = schreibenExams[0].id;
           }
           const savedSub = localStorage.getItem("de_telc_submode");
-          let telcSubMode = ["lesen", "schreiben", "phrases"].includes(savedSub) ? savedSub : "lesen";
+          let telcSubMode = ["lesen", "schreiben", "schreiben2", "sprechen", "phrases"].includes(savedSub) ? savedSub : "lesen";
           let schreibenInputs = {};
           let schreibenChecked = false;
           let examAnswers = {};
@@ -4693,6 +5360,8 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             renderStory();
             renderTelcExam();
             renderSchreibenExam();
+            renderSchreiben2View();
+            renderSprechenView();
             renderVocabAlphaBar();
             renderVocabContent();
             renderDrawer();
@@ -4818,17 +5487,21 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             const levelStories = getLevelStories();
             const levelTelc = getLevelTelcExams();
             const levelSchreiben = getLevelSchreibenExams();
+            const levelSchreiben2 = getLevelSchreiben2Tasks();
+            const levelSprechen = getLevelSprechenThemes();
             const levelVocab = getLevelVocab();
 
             const storiesDone = levelStories.filter(s => isStoryDone(s.id)).length;
             const telcDone = levelTelc.filter(e => isTelcDone(e.id)).length;
             const schreibenDone = levelSchreiben.filter(e => isSchreibenDone(e.id)).length;
+            const schreiben2Done = levelSchreiben2.filter(e => isSchreiben2Done(e.id)).length;
+            const sprechenDone = levelSprechen.filter(t => isSprechenDone(t.id)).length;
             const vocabDone = levelVocab.filter(v => isVocabLearned(v.id)).length;
 
             document.getElementById("drawerStats").innerHTML = `
-              <span>Hikaye ${storiesDone}/${levelStories.length}</span>
               <span>Lesen ${telcDone}/${levelTelc.length}</span>
-              <span>Schreiben ${schreibenDone}/${levelSchreiben.length}</span>
+              <span>Schreiben ${schreibenDone + schreiben2Done}/${levelSchreiben.length + levelSchreiben2.length}</span>
+              <span>Sprechen ${sprechenDone}/${levelSprechen.length}</span>
             `;
 
             const matchesFilter = (done) => {
@@ -4962,12 +5635,91 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               </details>
             `;
 
+            const filteredSchreiben2 = levelSchreiben2
+              .map((ex, idx) => ({ ex, num: idx + 1 }))
+              .filter(({ ex }) => matchesFilter(isSchreiben2Done(ex.id)));
+
+            const schreiben2Html = `
+              <details class="drawer-details" ${activeTab === "telc" && telcSubMode === "schreiben2" ? "open" : ""}>
+                <summary>
+                  <span>✉️ Telc ${activeLevel} · Schreiben 2</span>
+                  <span class="drawer-summary-meta">${schreiben2Done}/${levelSchreiben2.length}</span>
+                </summary>
+                ${
+                  levelSchreiben2.length === 0
+                    ? `<div class="drawer-subcat">${activeLevel} için henüz mektup görevi yok.</div>`
+                    : filteredSchreiben2.length === 0
+                      ? `<div class="drawer-subcat">Bu filtrede görev yok.</div>`
+                      : filteredSchreiben2.map(({ ex, num }) => {
+                          const done = isSchreiben2Done(ex.id);
+                          const prog = progress.schreiben2?.[ex.id];
+                          const isAct = activeTab === "telc" && telcSubMode === "schreiben2" && activeSchreiben2Id === ex.id;
+                          const scoreChip = prog && typeof prog.score === "number"
+                            ? `<span class="score-chip">${prog.score}/${prog.total || 10}</span>`
+                            : "";
+                          return `
+                            <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickSchreiben2FromDrawer('${ex.id}')">
+                              <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Çözüldü işaretle" onclick="toggleSchreiben2Done('${ex.id}', event)">
+                                ${done ? "✓" : ""}
+                              </button>
+                              <div class="drawer-item-info">
+                                <span class="drawer-item-title">${num}. ${escapeHtml(ex.title)}</span>
+                              </div>
+                              ${scoreChip}
+                            </div>
+                          `;
+                        }).join("")
+                }
+              </details>
+            `;
+
+            const filteredSprechen = levelSprechen
+              .map((th, idx) => ({ th, num: idx + 1 }))
+              .filter(({ th }) => matchesFilter(isSprechenDone(th.id)));
+
+            const sprechenHtml = `
+              <details class="drawer-details" ${activeTab === "telc" && telcSubMode === "sprechen" ? "open" : ""}>
+                <summary>
+                  <span>🗣️ Telc ${activeLevel} · Sprechen</span>
+                  <span class="drawer-summary-meta">${sprechenDone}/${levelSprechen.length}</span>
+                </summary>
+                ${
+                  levelSprechen.length === 0
+                    ? `<div class="drawer-subcat">${activeLevel} için henüz Sprechen teması yok.</div>`
+                    : filteredSprechen.length === 0
+                      ? `<div class="drawer-subcat">Bu filtrede tema yok.</div>`
+                      : filteredSprechen.map(({ th, num }) => {
+                          const done = isSprechenDone(th.id);
+                          const isAct = activeTab === "telc" && telcSubMode === "sprechen" && activeSprechenId === th.id;
+                          return `
+                            <div class="drawer-item ${isAct ? "active" : ""} ${done ? "is-done" : ""}" onclick="pickSprechenFromDrawer('${th.id}')">
+                              <button class="drawer-check ${done ? "checked" : ""}" type="button" title="Çalıştım işaretle" onclick="toggleSprechenDone('${th.id}', event)">
+                                ${done ? "✓" : ""}
+                              </button>
+                              <div class="drawer-item-info">
+                                <span class="drawer-item-title">${th.icon || "🗣️"} ${escapeHtml(th.theme)}</span>
+                                <span class="drawer-item-meta">${escapeHtml(th.themeTr)} · ${th.cards.length} kart</span>
+                              </div>
+                            </div>
+                          `;
+                        }).join("")
+                }
+              </details>
+            `;
+
+            const examVocabDone = examVocabFlat.filter(v => isExamVocabLearned(v.id)).length;
             const vocabQuickHtml = `
               <div class="drawer-group" style="margin-bottom: 12px">
-                <div class="drawer-item ${activeTab === "vocab" ? "active" : ""}" onclick="pickVocabFromDrawer()">
+                <div class="drawer-item ${activeTab === "vocab" && vocabSubMode === "az" ? "active" : ""}" onclick="pickVocabFromDrawer('az')">
                   <div class="drawer-item-info">
                     <span class="drawer-item-title">🔤 ${activeLevel} Kelime Listesi</span>
                     <span class="drawer-item-meta">${levelVocab.length} kelime · ${vocabDone} öğrenildi</span>
+                  </div>
+                </div>
+                <div class="drawer-item ${activeTab === "vocab" && vocabSubMode === "exam" ? "active" : ""}" onclick="pickVocabFromDrawer('exam')">
+                  <div class="drawer-item-info">
+                    <span class="drawer-item-title">🎯 Sınav Kelimeleri (Lesen 1 · Schreiben 1)</span>
+                    <span class="drawer-item-meta">${examVocabFlat.length} kelime · ${examVocabDone} öğrenildi</span>
                   </div>
                 </div>
                 <div class="drawer-item ${activeTab === "telc" && telcSubMode === "phrases" ? "active" : ""}" onclick="pickPhrasesFromDrawer()">
@@ -4979,11 +5731,29 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               </div>
             `;
 
-            document.getElementById("drawerBody").innerHTML = vocabQuickHtml + storiesHtml + telcHtml + schreibenHtml;
+            document.getElementById("drawerBody").innerHTML = vocabQuickHtml + storiesHtml + telcHtml + schreibenHtml + schreiben2Html + sprechenHtml;
           }
 
-          function pickVocabFromDrawer() {
+          function pickSchreiben2FromDrawer(id) {
             closeDrawer();
+            telcSubMode = "schreiben2";
+            localStorage.setItem("de_telc_submode", "schreiben2");
+            showTab("telc");
+            selectSchreiben2Task(id);
+          }
+
+          function pickSprechenFromDrawer(id) {
+            closeDrawer();
+            telcSubMode = "sprechen";
+            localStorage.setItem("de_telc_submode", "sprechen");
+            showTab("telc");
+            selectSprechenTheme(id);
+          }
+
+          function pickVocabFromDrawer(sub = "az") {
+            closeDrawer();
+            vocabSubMode = sub === "exam" ? "exam" : "az";
+            localStorage.setItem("de_vocab_submode", vocabSubMode);
             showTab("vocab");
           }
 
@@ -5018,13 +5788,17 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           }
 
           function setTelcSubMode(mode, silent = false) {
-            telcSubMode = ["lesen", "schreiben", "phrases"].includes(mode) ? mode : "lesen";
+            telcSubMode = ["lesen", "schreiben", "schreiben2", "sprechen", "phrases"].includes(mode) ? mode : "lesen";
             localStorage.setItem("de_telc_submode", telcSubMode);
             document.getElementById("telcSubLesenBtn").classList.toggle("active", telcSubMode === "lesen");
             document.getElementById("telcSubSchreibenBtn").classList.toggle("active", telcSubMode === "schreiben");
+            document.getElementById("telcSubSchreiben2Btn").classList.toggle("active", telcSubMode === "schreiben2");
+            document.getElementById("telcSubSprechenBtn").classList.toggle("active", telcSubMode === "sprechen");
             document.getElementById("telcSubPhrasesBtn").classList.toggle("active", telcSubMode === "phrases");
             document.getElementById("telcLesenPanel").style.display = telcSubMode === "lesen" ? "block" : "none";
             document.getElementById("telcSchreibenPanel").style.display = telcSubMode === "schreiben" ? "block" : "none";
+            document.getElementById("telcSchreiben2Panel").style.display = telcSubMode === "schreiben2" ? "block" : "none";
+            document.getElementById("telcSprechenPanel").style.display = telcSubMode === "sprechen" ? "block" : "none";
             document.getElementById("telcPhrasesPanel").style.display = telcSubMode === "phrases" ? "block" : "none";
             if (!silent) {
               closePopup();
@@ -5033,6 +5807,10 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
                   renderTelcExam();
                 } else if (telcSubMode === "schreiben") {
                   renderSchreibenExam();
+                } else if (telcSubMode === "schreiben2") {
+                  renderSchreiben2View();
+                } else if (telcSubMode === "sprechen") {
+                  renderSprechenView();
                 } else {
                   renderSchreibenPhrases();
                 }
@@ -7554,6 +8332,1514 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             container.innerHTML = sectionsHtml + sampleHtml + tipsHtml;
           }
 
+          // Sınav Kelimeleri (Schreiben Teil 1 & Lesen Teil 1 — Kategorili)
+          const examVocabParts = [
+            {
+              partId: "schreiben1",
+              partTitle: "✍️ Schreiben, Teil 1 — Form & Başvuru Kelimeleri",
+              shortLabel: "Schreiben · Teil 1",
+              categories: [
+                {
+                  name: "Kişisel Bilgiler & Kimlik",
+                  items: [
+                    ["Vorname", "Ön ad (İsim)"],
+                    ["Nachname / Name", "Soyad"],
+                    ["Geschlecht", "Cinsiyet"],
+                    ["Weiblich", "Kadın"],
+                    ["Männlich", "Erkek"],
+                    ["Alter", "Yaş"],
+                    ["Geburtsdatum", "Doğum tarihi"],
+                    ["Geboren am / geb. am", "Doğum tarihi"],
+                    ["Geburtsjahr", "Doğum yılı"],
+                    ["Geburtsort", "Doğum yeri"],
+                    ["Geboren in / geb. in", "Doğum yeri"],
+                    ["Nationalität / Herkunft", "Uyruk / ülke"],
+                    ["Herkunftsort", "Ana vatan / geldiğiniz yer"],
+                    ["Herkunftsland", "Ana vatan / ülke"],
+                    ["Heimatland", "Ana vatan"]
+                  ]
+                },
+                {
+                  name: "Aile, Medeni Durum & Kişi Sayısı",
+                  items: [
+                    ["Familienstand", "Medeni hal"],
+                    ["Verheiratet", "Evli"],
+                    ["Ledig", "Bekar"],
+                    ["geschieden", "Ayrı (boşanmış)"],
+                    ["verwitwet", "Dul"],
+                    ["Vorname der Ehepartnerin", "(Bayan) Eşin Adı"],
+                    ["Vorname des Ehepartners", "(Bay) Eşin Adı"],
+                    ["Name der Kinder", "Çocukların ismi"],
+                    ["Alter (der) Kinder", "Çocukların yaşı"],
+                    ["Zahl (der) Kinder / Anzahl der Kinder", "Çocukların sayısı"],
+                    ["Wie viele Kinder?", "Kaç tane çocuk?"],
+                    ["Davon Kinder", "Bunlardan çocuk olanı"],
+                    ["Anzahl (der) Erwachsenen", "Yetişkinler sayısı"],
+                    ["Wie viele Erwachsene?", "Kaç tane yetişkin?"],
+                    ["Anzahl (der) Personen", "Kişi sayısı"],
+                    ["Familienkarte", "Aile kartı"],
+                    ["Gruppenkarte", "Grup kartı"]
+                  ]
+                },
+                {
+                  name: "Adres & İletişim",
+                  items: [
+                    ["Adresse", "Adres"],
+                    ["Straße (Strasse)", "Sokak / cadde"],
+                    ["Postleitzahl", "Posta kodu"],
+                    ["Stadt", "Şehir"],
+                    ["Wohnort", "Oturduğu yer"],
+                    ["Land", "Ülke"],
+                    ["Ort", "Yer"],
+                    ["Telefonnummer / Rufnummer / Nummer", "Telefon Numarası"],
+                    ["Telefonanschluss", "Telefon Hattı"],
+                    ["E-Mail", "E-posta"],
+                    ["Absender", "Gönderen"],
+                    ["Empfänger", "Alıcı"]
+                  ]
+                },
+                {
+                  name: "Eğitim, Kurs, Meslek & Diller",
+                  items: [
+                    ["Anmeldung", "Kayıt"],
+                    ["Beruf", "Meslek"],
+                    ["Berufskenntnisse", "Meslek bilgisi"],
+                    ["Arzt", "Doktor"],
+                    ["Studium", "Öğrenim (Üniversite)"],
+                    ["Anfänger", "Yeni başlayan"],
+                    ["Gelernt", "Öğrendi"],
+                    ["Kurstermin", "Kurs randevusu"],
+                    ["Kurszeit", "Kurs zamanı"],
+                    ["Arbeitszeit", "Çalışma saati / zamanı"],
+                    ["Sprache", "Dil"],
+                    ["Muttersprache", "Ana dil"],
+                    ["Fremdsprachen", "Yabancı diller"],
+                    ["Andere Sprachen", "Başka diller"],
+                    ["Fließend sprechen", "Akıcı konuşmak"],
+                    ["Bücher", "Kitaplar"]
+                  ]
+                },
+                {
+                  name: "Ödeme, Konaklama & Seyahat",
+                  items: [
+                    ["Zahlungsmethode", "Ödeme yöntemi"],
+                    ["Bar", "Nakit"],
+                    ["Überweisung", "Havale / EFT"],
+                    ["Mit Kreditkarte", "Kredi kartı ile"],
+                    ["Ohne Kreditkarte", "Kredi kartsız"],
+                    ["Miete", "Kira"],
+                    ["Gemietet", "Kiraladı"],
+                    ["Raum (Räume)", "Oda (odalar)"],
+                    ["Einzelzimmer", "Tek kişilik oda"],
+                    ["Doppelzimmer", "Çift kişilik oda"],
+                    ["Mit Garten", "Bahçe ile"],
+                    ["Ohne Garten", "Bahçesiz"],
+                    ["Reiseort", "Gidilecek yer"],
+                    ["Reisezeit", "Seyahat zamanı"],
+                    ["Reiseführer", "Gezi rehberi"],
+                    ["Stadtführer", "Şehir Rehberi"],
+                    ["Urlaubsort", "Tatil yeri"],
+                    ["Ausflug", "Gezi"],
+                    ["Besichtigen", "Gezmek (görmek)"],
+                    ["Begleiten", "Eşlik etmek"],
+                    ["Sitzplatz", "Oturma yeri"]
+                  ]
+                },
+                {
+                  name: "Zaman, Sıklık & Bağlantı İfadeleri",
+                  items: [
+                    ["Termin", "Zaman / Tarih / Randevu"],
+                    ["Zeit", "Zaman"],
+                    ["Beginn", "Başlangıç"],
+                    ["Dauer", "Süre"],
+                    ["Vormittag", "Öğleden Önce"],
+                    ["Nachmittag", "Öğleden Sonra"],
+                    ["Wöchentlich", "Haftalık"],
+                    ["Monatlich", "Aylık"],
+                    ["Jährlich", "Yıllık"],
+                    ["Einmal", "Bir kere / bir kez"],
+                    ["Ab wann?", "Ne zamandan itibaren?"],
+                    ["Wie lange?", "Ne kadar?"],
+                    ["Welche?", "Hangi?"],
+                    ["Jetzt", "Şimdi"],
+                    ["Schon", "Zaten / çoktan"],
+                    ["weiter", "Devam / daha"],
+                    ["Zusammen", "Birlikte (beraber)"],
+                    ["Beide", "Her ikisi"],
+                    ["dort", "Orada"],
+                    ["Von dort", "Oradan"],
+                    ["Für", "İçin"],
+                    ["Dafür", "Bunun için"],
+                    ["Deshalb", "Bu yüzden"]
+                  ]
+                }
+              ]
+            },
+            {
+              partId: "lesen1",
+              partTitle: "📖 Lesen, Teil 1 — AVM, Kat Rehberi & Mağaza Kelimeleri",
+              shortLabel: "Lesen · Teil 1",
+              categories: [
+                {
+                  name: "AVM Katları & Genel Alanlar",
+                  items: [
+                    ["Einkaufszentrum", "Alışveriş merkezi"],
+                    ["Stock / Etage", "Kat"],
+                    ["1. Stock", "1. kat"],
+                    ["Erdgeschoss", "Zemin kat"],
+                    ["Untergeschoss", "Alt kat"],
+                    ["Kassen", "Kasalar"],
+                    ["Geldautomat", "ATM"],
+                    ["Toilette", "Tuvalet"],
+                    ["Kunden-WC", "Müşteri tuvaleti"],
+                    ["Wickelraum", "Bebek alt alma / kundaklama odası"],
+                    ["Garderobe", "Soyunma odası / vestiyer"],
+                    ["Erste Hilfe", "İlk yardım"],
+                    ["Fundbüro", "Kayıp bürosu (kayıp eşya bürosu)"],
+                    ["Fernsprecher", "Telefon"]
+                  ]
+                },
+                {
+                  name: "Hizmetler & Tamir",
+                  items: [
+                    ["Service", "Servis"],
+                    ["Umtausch", "Değişim"],
+                    ["Reparatur", "Tamir"],
+                    ["Tax-Free-Service", "Vergisiz hizmet"],
+                    ["Änderungsschneiderei", "Terzi"],
+                    ["Reinigung", "Temizleme (kuru temizleme salonu)"],
+                    ["Schlüsseldienst", "Anahtarcı"],
+                    ["Schuhreparatur-Service", "Ayakkabı tamir servisi, ayakkabı tamircisi"],
+                    ["Handyservice", "Cep telefonu teknik servisi"],
+                    ["Copyshop", "Fotokopi dükkanı"],
+                    ["Foto / Fotoannahme", "Fotoğraf / fotoğraf kabul"],
+                    ["Kartenvorverkauf", "Bilet ön satış"],
+                    ["Ticketshop", "Bilet dükkanı"],
+                    ["Friseursalon", "Kuaför"],
+                    ["Nagelstudio", "Tırnak bakım stüdyosu"],
+                    ["Optiker", "Gözlükçü"]
+                  ]
+                },
+                {
+                  name: "Yeme – İçme & Gıda",
+                  items: [
+                    ["Restaurant", "Lokanta"],
+                    ["SB-Restaurant", "Self servis lokanta"],
+                    ["Pizzeria", "Pizzacı"],
+                    ["Café", "Kafe"],
+                    ["Internetcafé", "İnternet kafe"],
+                    ["Bäcker", "Ekmek fırını, fırın"],
+                    ["Lebensmittel", "Gıda, yiyecekler"],
+                    ["Getränkemarkt", "İçecek dükkanı"]
+                  ]
+                },
+                {
+                  name: "Giyim, Moda, Çocuk & Aksesuar",
+                  items: [
+                    ["Damenbekleidung", "Bayan giyim"],
+                    ["Damenboutique", "Bayan butiği"],
+                    ["Herrenbekleidung", "Erkek giyim"],
+                    ["Herrenboutique", "Erkek butiği"],
+                    ["Kinderbekleidung", "Çocuk giyim"],
+                    ["Kindermode", "Çocuk modası"],
+                    ["Kinderwelt", "Çocuk dünyası"],
+                    ["Kinderwagen", "Çocuk / bebek arabası"],
+                    ["Bade- und Strandmoden", "Deniz modası (sahil için giyim)"],
+                    ["Nachtwäsche", "Gece çamaşırı"],
+                    ["Pelze", "Kürkler"],
+                    ["Schuhe", "Ayakkabılar"],
+                    ["Schuhgeschäft", "Ayakkabı dükkanı"],
+                    ["Stock und Schirm", "Baston / sopa ve şemsiye"],
+                    ["Juwelier", "Kuyumcu"],
+                    ["Uhren", "Saatler"],
+                    ["Uhren & Schmuck", "Saat & takı"],
+                    ["Parfümerie", "Parfümeri"],
+                    ["Drogerie", "Parfümeri / kişisel bakım mağazası"],
+                    ["Kosmetik", "Kozmetik"]
+                  ]
+                },
+                {
+                  name: "Elektronik, Teknoloji & Medya",
+                  items: [
+                    ["Elektrogeschäft", "Elektronik mağazası"],
+                    ["Elektrogeräte", "Elektronik aletler"],
+                    ["Elektroartikel", "Elektro ürünleri"],
+                    ["Technik", "Teknik"],
+                    ["Computer", "Bilgisayar"],
+                    ["Tablets / Notebooks / PCs / Monitore", "Tablet / Dizüstü Bilgisayar / PC / Ekran"],
+                    ["Speichermedien", "Kayıt medyaları"],
+                    ["Drucker und Scanner", "Yazıcı ve tarayıcı"],
+                    ["Software / Netzwerk", "Yazılım / bilişim ağı"],
+                    ["Computerspiele", "Bilgisayar oyunları"],
+                    ["Telefone", "Telefon"],
+                    ["Telefonzubehör", "Telefon aksesuarı"],
+                    ["Handys", "Cep telefonları"],
+                    ["Smartphones / MP3-Player", "Cep telefonları / MP3 çalarlar"],
+                    ["TV / Radio", "TV / Radyo"],
+                    ["Radio & Fernsehen", "Radyo & televizyon"],
+                    ["CD – DVD – Video", "CD - DVD - Video"],
+                    ["DVD Rekorder", "DVD kayıt edici"],
+                    ["Hi-Fi / Sat-Anlagen", "Hi-Fi stereo seti"]
+                  ]
+                },
+                {
+                  name: "Ev, Mutfak, Kırtasiye, Spor & Hobi",
+                  items: [
+                    ["Einrichtung & Möbel", "Döşeme & mobilya"],
+                    ["Haushaltsartikel", "Ev eşyaları"],
+                    ["Alles für die Küche", "Mutfak için her şey"],
+                    ["Küchengeräte", "Mutfak aletleri"],
+                    ["Glas", "Cam"],
+                    ["Porzellan", "Porselen"],
+                    ["Betten / Matratzen", "Yatak / döşek"],
+                    ["Bett- und Tischwaren", "Yatak ve masa ürünleri"],
+                    ["Gardinen", "Perdeler"],
+                    ["Beleuchtung", "Aydınlatma"],
+                    ["Lampen & Beleuchtung", "Lambalar / aydınlatma"],
+                    ["Putz- und Waschmittel", "Temizlik malzemeleri"],
+                    ["Handarbeiten", "El işçiliği"],
+                    ["Schreibwarenladen", "Kırtasiye"],
+                    ["Büro- und Schreibwaren", "Ofis ve kırtasiye ürünleri"],
+                    ["Buchhandlung", "Kitapçı"],
+                    ["Bücher", "Kitaplar"],
+                    ["Spielzeugladen", "Oyuncak dükkanı"],
+                    ["Spielwaren", "Oyuncak"],
+                    ["Geschenkartikel", "Hediyelik eşya"],
+                    ["Blumenladen", "Çiçekçi"],
+                    ["Sportgeschäft", "Spor mağazası"],
+                    ["Sportartikel", "Spor ürünleri"],
+                    ["Fahrräder", "Bisikletler"],
+                    ["Autozubehör", "Araba aksesuarı"]
+                  ]
+                }
+              ]
+            }
+          ];
+
+          const examVocabFlat = [];
+          examVocabParts.forEach((part, pIdx) => {
+            part.categories.forEach((cat, cIdx) => {
+              cat.items.forEach(([de, tr], iIdx) => {
+                examVocabFlat.push({
+                  id: `ev_${part.partId}_${cIdx}_${iIdx}`,
+                  partId: part.partId,
+                  partTitle: part.partTitle,
+                  partLabel: part.shortLabel,
+                  category: cat.name,
+                  de,
+                  tr,
+                  searchKey: `${de} ${tr} ${cat.name} ${part.shortLabel}`.toLowerCase()
+                });
+              });
+            });
+          });
+
+          let vocabSubMode = localStorage.getItem("de_vocab_submode") === "exam" ? "exam" : "az";
+          let examVocabMode = "list";
+          let examVocabPartFilter = "all";
+          let examVocabStatusFilter = "all";
+          let examVocabSearch = "";
+          let examVocabQuizQueue = [];
+          let examVocabQuizKnown = 0;
+          let examVocabQuizTotal = 0;
+          let examVocabQuizRevealed = false;
+          let examVocabQuizDir = "de-tr";
+
+          function setVocabSubMode(mode, silent = false) {
+            vocabSubMode = mode === "exam" ? "exam" : "az";
+            localStorage.setItem("de_vocab_submode", vocabSubMode);
+            document.getElementById("vocabSubAzBtn").classList.toggle("active", vocabSubMode === "az");
+            document.getElementById("vocabSubExamBtn").classList.toggle("active", vocabSubMode === "exam");
+            document.getElementById("vocabAzPanel").style.display = vocabSubMode === "az" ? "block" : "none";
+            document.getElementById("vocabExamPanel").style.display = vocabSubMode === "exam" ? "block" : "none";
+            const badge = document.getElementById("examVocabTotalBadge");
+            if (badge) badge.textContent = examVocabFlat.length;
+            if (!silent) {
+              closePopup();
+              if (vocabSubMode === "exam") {
+                renderExamVocabContent();
+              } else {
+                renderVocabAlphaBar();
+                renderVocabContent();
+              }
+            }
+          }
+
+          function isExamVocabLearned(id) {
+            return Boolean(progress.examVocab && progress.examVocab[id]);
+          }
+
+          function getFilteredExamVocab() {
+            const q = examVocabSearch.trim().toLowerCase();
+            return examVocabFlat.filter(item => {
+              if (examVocabPartFilter !== "all" && item.partId !== examVocabPartFilter) return false;
+              const learned = isExamVocabLearned(item.id);
+              if (examVocabStatusFilter === "done" && !learned) return false;
+              if (examVocabStatusFilter === "todo" && learned) return false;
+              if (q && !item.searchKey.includes(q)) return false;
+              return true;
+            });
+          }
+
+          function updateExamVocabProgressUI() {
+            const scope = examVocabPartFilter === "all"
+              ? examVocabFlat
+              : examVocabFlat.filter(v => v.partId === examVocabPartFilter);
+            const total = scope.length;
+            const done = scope.filter(v => isExamVocabLearned(v.id)).length;
+            const pct = total ? Math.round((done / total) * 100) : 0;
+            const textEl = document.getElementById("examVocabProgressText");
+            const fillEl = document.getElementById("examVocabProgressFill");
+            if (textEl) textEl.textContent = `${total} kelime · ${done} öğrenildi (%${pct})`;
+            if (fillEl) fillEl.style.width = `${pct}%`;
+            const badge = document.getElementById("examVocabTotalBadge");
+            if (badge) badge.textContent = examVocabFlat.length;
+          }
+
+          function onExamVocabSearchInput(val) {
+            examVocabSearch = val;
+            const clr = document.getElementById("examVocabSearchClear");
+            if (clr) clr.style.display = val ? "block" : "none";
+            if (examVocabMode === "quiz") startExamVocabQuiz(false);
+            else renderExamVocabContent();
+          }
+
+          function clearExamVocabSearch() {
+            examVocabSearch = "";
+            const inp = document.getElementById("examVocabSearchInput");
+            if (inp) {
+              inp.value = "";
+              inp.focus();
+            }
+            const clr = document.getElementById("examVocabSearchClear");
+            if (clr) clr.style.display = "none";
+            if (examVocabMode === "quiz") startExamVocabQuiz(false);
+            else renderExamVocabContent();
+          }
+
+          function setExamVocabPartFilter(part) {
+            examVocabPartFilter = part;
+            document.querySelectorAll("#examVocabPartFilters .vocab-chip").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.evpart === part);
+            });
+            if (examVocabMode === "quiz") startExamVocabQuiz(false);
+            else renderExamVocabContent();
+          }
+
+          function setExamVocabStatusFilter(status) {
+            examVocabStatusFilter = status;
+            document.querySelectorAll("#examVocabStatusFilters .vocab-chip").forEach(btn => {
+              btn.classList.toggle("active", btn.dataset.evstatus === status);
+            });
+            if (examVocabMode === "quiz") startExamVocabQuiz(false);
+            else renderExamVocabContent();
+          }
+
+          function setExamVocabMode(mode) {
+            examVocabMode = mode;
+            document.getElementById("examVocabModeListBtn").classList.toggle("active", mode === "list");
+            document.getElementById("examVocabModeQuizBtn").classList.toggle("active", mode === "quiz");
+            if (mode === "quiz") startExamVocabQuiz(true);
+            else renderExamVocabContent();
+          }
+
+          function setExamVocabQuizDir(dir) {
+            examVocabQuizDir = dir;
+            examVocabQuizRevealed = false;
+            renderExamVocabContent();
+          }
+
+          function startExamVocabQuiz(shuffle = true) {
+            const list = getFilteredExamVocab().map(it => ({ ...it }));
+            if (shuffle) {
+              for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+              }
+            }
+            examVocabQuizQueue = list;
+            examVocabQuizKnown = 0;
+            examVocabQuizTotal = list.length;
+            examVocabQuizRevealed = false;
+            renderExamVocabContent();
+          }
+
+          function revealExamVocabQuizCard() {
+            if (examVocabQuizRevealed) return;
+            examVocabQuizRevealed = true;
+            renderExamVocabContent();
+          }
+
+          function answerExamVocabQuiz(known, markLearned = false) {
+            if (examVocabQuizQueue.length === 0) return;
+            const current = examVocabQuizQueue.shift();
+            if (known) {
+              examVocabQuizKnown++;
+              if (markLearned) {
+                if (!progress.examVocab) progress.examVocab = {};
+                progress.examVocab[current.id] = true;
+                saveProgress();
+                updateExamVocabProgressUI();
+              }
+            } else {
+              examVocabQuizQueue.push(current);
+            }
+            examVocabQuizRevealed = false;
+            renderExamVocabContent();
+          }
+
+          function speakExamVocabQuizCard(e) {
+            e.stopPropagation();
+            if (examVocabQuizQueue[0]) speakText(examVocabQuizQueue[0].de);
+          }
+
+          function toggleExamVocabLearnedById(id) {
+            if (!progress.examVocab) progress.examVocab = {};
+            if (progress.examVocab[id]) delete progress.examVocab[id];
+            else progress.examVocab[id] = true;
+            saveProgress();
+            updateExamVocabProgressUI();
+            renderExamVocabContent();
+          }
+
+          function toggleExamVocabFavById(id) {
+            const item = examVocabFlat.find(v => v.id === id);
+            if (!item) return;
+            const idx = findFavIndexByDe(item.de);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.unshift({ de: item.de, tr: item.tr, known: false });
+            saveFavorites();
+            updateFavCount();
+            renderExamVocabContent();
+          }
+
+          function renderExamVocabContent() {
+            updateExamVocabProgressUI();
+            const container = document.getElementById("examVocabContent");
+            if (!container) return;
+
+            if (examVocabMode === "quiz") {
+              if (examVocabQuizTotal === 0) {
+                container.innerHTML = `<p class="empty">Bu filtreye uyan sınav kelimesi bulunamadı.</p>`;
+                return;
+              }
+              const controls = `
+                <div class="vocab-quiz-controls">
+                  <div class="fav-mode-group">
+                    <button class="vocab-chip ${examVocabQuizDir === "de-tr" ? "active" : ""}" type="button" onclick="setExamVocabQuizDir('de-tr')">DE → TR</button>
+                    <button class="vocab-chip ${examVocabQuizDir === "tr-de" ? "active" : ""}" type="button" onclick="setExamVocabQuizDir('tr-de')">TR → DE</button>
+                  </div>
+                  <button class="vocab-chip" type="button" onclick="startExamVocabQuiz(true)">🔀 Karıştır</button>
+                </div>
+              `;
+              if (examVocabQuizQueue.length === 0) {
+                container.innerHTML = controls + `
+                  <div class="quiz-wrap">
+                    <div class="flashcard" style="cursor: default">
+                      <div class="flashcard-de">Tebrikler! 🎉</div>
+                      <div class="flashcard-hint">Seçili ${examVocabQuizTotal} sınav kelimesini tamamladın.</div>
+                      <button class="primary-btn" style="max-width: 240px; margin-top: 8px" onclick="startExamVocabQuiz(true)">
+                        Karıştırıp Yeniden Başla
+                      </button>
+                    </div>
+                  </div>
+                `;
+                return;
+              }
+
+              const card = examVocabQuizQueue[0];
+              const isFav = findFavIndexByDe(card.de) > -1;
+              const frontHtml = examVocabQuizDir === "de-tr"
+                ? `<div class="flashcard-de">${escapeHtml(card.de)}</div>
+                   <button class="quiz-speak-btn" type="button" onclick="speakExamVocabQuizCard(event)">🔊 Dinle</button>`
+                : `<div class="flashcard-de">${escapeHtml(card.tr)}</div>`;
+              const backHtml = examVocabQuizDir === "de-tr"
+                ? `<div class="flashcard-tr">${escapeHtml(card.tr)}</div>`
+                : `<div class="flashcard-tr">${escapeHtml(card.de)}</div>
+                   <button class="quiz-speak-btn" type="button" onclick="speakExamVocabQuizCard(event)">🔊 Dinle</button>`;
+
+              container.innerHTML = controls + `
+                <div class="quiz-wrap">
+                  <div class="quiz-meta">
+                    <span>Kalan: ${examVocabQuizQueue.length}</span>
+                    <span>Bildiğin: ${examVocabQuizKnown} / ${examVocabQuizTotal}</span>
+                  </div>
+                  <div class="flashcard" onclick="revealExamVocabQuizCard()">
+                    <span class="exam-vocab-tag">${escapeHtml(card.partLabel)} · ${escapeHtml(card.category)}</span>
+                    ${frontHtml}
+                    ${
+                      examVocabQuizRevealed
+                        ? backHtml
+                        : `<div class="flashcard-hint">Cevabı görmek için karta dokun</div>`
+                    }
+                    <button
+                      class="vocab-chip"
+                      type="button"
+                      style="margin-top: 4px"
+                      onclick="event.stopPropagation(); toggleExamVocabFavById('${card.id}')"
+                    >
+                      ${isFav ? "★ Favorilerde" : "☆ Favoriye Ekle"}
+                    </button>
+                  </div>
+                  ${
+                    examVocabQuizRevealed
+                      ? `
+                        <div class="quiz-actions">
+                          <button class="quiz-btn-again" type="button" onclick="answerExamVocabQuiz(false, false)">Tekrar Sor</button>
+                          <button class="quiz-btn-know" type="button" onclick="answerExamVocabQuiz(true, true)">Biliyorum ✓</button>
+                        </div>
+                      `
+                      : ""
+                  }
+                </div>
+              `;
+              return;
+            }
+
+            const filtered = getFilteredExamVocab();
+            if (filtered.length === 0) {
+              container.innerHTML = `<p class="empty">Arama veya filtreye uyan sınav kelimesi bulunamadı.</p>`;
+              return;
+            }
+
+            const favSet = new Set(favorites.map(f => (f.de || "").trim().toLowerCase()));
+            const byPart = new Map();
+            filtered.forEach(item => {
+              if (!byPart.has(item.partId)) {
+                byPart.set(item.partId, { title: item.partTitle, cats: new Map(), count: 0 });
+              }
+              const p = byPart.get(item.partId);
+              p.count++;
+              if (!p.cats.has(item.category)) p.cats.set(item.category, []);
+              p.cats.get(item.category).push(item);
+            });
+
+            let html = `
+              <div class="vocab-meta-bar">
+                <span>${filtered.length} sınav kelimesi gösteriliyor</span>
+                <span>Dinlemek için kelimeye veya 🔊 simgesine dokun</span>
+              </div>
+            `;
+
+            byPart.forEach(partObj => {
+              html += `
+                <div class="exam-vocab-part-banner">
+                  <span>${escapeHtml(partObj.title)}</span>
+                  <span style="font-size: 12.5px">${partObj.count} kelime</span>
+                </div>
+              `;
+              partObj.cats.forEach((items, catName) => {
+                html += `
+                  <section class="vocab-letter-group">
+                    <div class="exam-vocab-cat-header">
+                      <span>${escapeHtml(catName)}</span>
+                      <span class="vocab-letter-count">${items.length} kelime</span>
+                    </div>
+                    <div class="vocab-grid">
+                      ${items.map(item => {
+                        const learned = isExamVocabLearned(item.id);
+                        const isFav = favSet.has(item.de.trim().toLowerCase());
+                        return `
+                          <div class="vocab-card ${learned ? "is-learned" : ""}" data-evid="${item.id}">
+                            <button class="drawer-check ${learned ? "checked" : ""}" type="button" data-evaction="learn" title="Öğrendim işaretle">
+                              ${learned ? "✓" : ""}
+                            </button>
+                            <div class="vocab-card-body" data-evaction="speak">
+                              <div class="vocab-de">${escapeHtml(item.de)}</div>
+                              <div class="vocab-tr">${escapeHtml(item.tr)}</div>
+                            </div>
+                            <div class="vocab-card-actions">
+                              <button class="vocab-mini-btn" type="button" data-evaction="speak" title="Dinle">🔊</button>
+                              <button class="vocab-mini-btn ${isFav ? "fav-active" : ""}" type="button" data-evaction="fav" title="${isFav ? "Favoriden çıkar" : "Favoriye ekle"}">
+                                ${isFav ? "★" : "☆"}
+                              </button>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </section>
+                `;
+              });
+            });
+
+            container.innerHTML = html;
+          }
+
+          document.getElementById("examVocabContent").addEventListener("click", (e) => {
+            const actionEl = e.target.closest("[data-evaction]");
+            if (!actionEl) return;
+            const card = actionEl.closest("[data-evid]");
+            if (!card) return;
+            const id = card.dataset.evid;
+            const action = actionEl.dataset.evaction;
+            if (action === "learn") {
+              toggleExamVocabLearnedById(id);
+            } else if (action === "fav") {
+              toggleExamVocabFavById(id);
+            } else if (action === "speak") {
+              const item = examVocabFlat.find(v => v.id === id);
+              if (item) speakText(item.de);
+            }
+          });
+
+          // Telc A2 — Sprechen, Teil 2 (Tema & Anahtar Kelime Kartları)
+          const sprechenThemes = [
+            {
+              id: "sprechen_arbeit",
+              level: "A2",
+              theme: "Arbeit",
+              themeTr: "İş / Meslek",
+              icon: "💼",
+              cards: [
+                {
+                  prompt: "Was ...?",
+                  question: "Was bist du von Beruf?",
+                  questionTr: "Mesleğin nedir?",
+                  answer: "Ich bin Programmierer.",
+                  answerTr: "Ben programcıyım / yazılımcıyım."
+                },
+                {
+                  prompt: "Wo ...?",
+                  question: "Wo arbeitest du?",
+                  questionTr: "Nerede çalışıyorsun?",
+                  answer: "Ich arbeite bei TMSF.",
+                  answerTr: "TMSF'de çalışıyorum."
+                },
+                {
+                  prompt: "Wie oft ...?",
+                  question: "Wie oft machst du Pause bei der Arbeit?",
+                  questionTr: "İşte ne sıklıkla mola veriyorsun?",
+                  answer: "Ich mache jeden Tag eine Stunde Pause.",
+                  answerTr: "Her gün bir saat mola veriyorum."
+                },
+                {
+                  prompt: "Wann ...?",
+                  question: "Wann gehst du zur Arbeit?",
+                  questionTr: "İşe ne zaman gidiyorsun?",
+                  answer: "Ich stehe um 6 Uhr auf und fahre um 7 Uhr zur Arbeit.",
+                  answerTr: "Saat 6'da kalkıyorum ve saat 7'de işe gidiyorum."
+                },
+                {
+                  prompt: "Wie lange ...?",
+                  question: "Wie lange dauert dein Arbeitstag?",
+                  questionTr: "İş günün ne kadar sürüyor?",
+                  answer: "Ich arbeite 8 Stunden am Tag.",
+                  answerTr: "Günde 8 saat çalışıyorum."
+                },
+                {
+                  prompt: "Gerne ...?",
+                  question: "Arbeitest du gerne?",
+                  questionTr: "Severek mi çalışıyorsun?",
+                  answer: "Ja, meine Arbeit macht mir viel Spaß!",
+                  answerTr: "Evet, işim bana çok keyif veriyor!",
+                  tip: "Dikkat: Almancada 'ist sehr Spaß' yerine 'macht mir viel Spaß' kalıbı kullanılır."
+                }
+              ]
+            }
+          ];
+
+          let activeSprechenId = localStorage.getItem("de_active_sprechen") || sprechenThemes[0].id;
+          let sprechenViewMode = "card";
+          let sprechenCardIdx = 0;
+          let sprechenFlipped = false;
+          let sprechenDeck = [];
+
+          function getLevelSprechenThemes() {
+            return sprechenThemes.filter(t => (t.level || "A2") === activeLevel);
+          }
+
+          function getActiveSprechenTheme() {
+            const list = getLevelSprechenThemes();
+            if (list.length === 0) return null;
+            return list.find(t => t.id === activeSprechenId) || list[0];
+          }
+
+          function isSprechenDone(id) {
+            return Boolean(progress.sprechen && progress.sprechen[id]?.done);
+          }
+
+          function toggleSprechenDone(id, e) {
+            if (e) e.stopPropagation();
+            if (!progress.sprechen) progress.sprechen = {};
+            const cur = progress.sprechen[id] || {};
+            progress.sprechen[id] = { ...cur, done: !cur.done };
+            saveProgress();
+            renderSprechenView();
+            renderDrawer();
+          }
+
+          function toggleCurrentSprechenDone() {
+            const th = getActiveSprechenTheme();
+            if (!th) return;
+            toggleSprechenDone(th.id);
+          }
+
+          function buildSprechenDeck(shuffle = false) {
+            const th = getActiveSprechenTheme();
+            if (!th) {
+              sprechenDeck = [];
+              return;
+            }
+            const list = th.cards.map((c, idx) => ({ ...c, theme: th.theme, themeTr: th.themeTr, icon: th.icon, origIdx: idx }));
+            if (shuffle) {
+              for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+              }
+            }
+            sprechenDeck = list;
+            sprechenCardIdx = 0;
+            sprechenFlipped = false;
+          }
+
+          function selectSprechenTheme(id) {
+            activeSprechenId = id;
+            localStorage.setItem("de_active_sprechen", id);
+            buildSprechenDeck(false);
+            closePopup();
+            renderSprechenView();
+          }
+
+          function setSprechenViewMode(mode) {
+            sprechenViewMode = mode === "list" ? "list" : "card";
+            document.getElementById("sprechenModeCardBtn").classList.toggle("active", sprechenViewMode === "card");
+            document.getElementById("sprechenModeListBtn").classList.toggle("active", sprechenViewMode === "list");
+            const shufBtn = document.getElementById("sprechenShuffleBtn");
+            if (shufBtn) shufBtn.style.display = sprechenViewMode === "card" ? "" : "none";
+            renderSprechenView();
+          }
+
+          function shuffleSprechenCards() {
+            buildSprechenDeck(true);
+            renderSprechenView();
+          }
+
+          function flipSprechenCard(e) {
+            if (e && e.target && e.target.closest(".word, button")) return;
+            sprechenFlipped = !sprechenFlipped;
+            renderSprechenView();
+          }
+
+          function stepSprechenCard(delta) {
+            if (sprechenDeck.length === 0) return;
+            sprechenCardIdx = (sprechenCardIdx + delta + sprechenDeck.length) % sprechenDeck.length;
+            sprechenFlipped = false;
+            renderSprechenView();
+          }
+
+          function jumpSprechenCard(idx) {
+            if (idx < 0 || idx >= sprechenDeck.length) return;
+            sprechenCardIdx = idx;
+            sprechenFlipped = false;
+            renderSprechenView();
+          }
+
+          function speakSprechenLine(e, text) {
+            e.stopPropagation();
+            speakText(text);
+          }
+
+          function renderSprechenView() {
+            const list = getLevelSprechenThemes();
+            const countEl = document.getElementById("telcSprechenCount");
+            if (countEl) countEl.textContent = list.length;
+
+            const themesBar = document.getElementById("sprechenThemesBar");
+            const barEl = document.getElementById("sprechenBar");
+            const container = document.getElementById("sprechenContainer");
+            if (!container) return;
+
+            if (list.length === 0) {
+              if (themesBar) themesBar.innerHTML = "";
+              if (barEl) barEl.style.display = "none";
+              container.innerHTML = renderEmptyLevelCard("Telc Sprechen");
+              return;
+            }
+
+            if (barEl) barEl.style.display = "flex";
+            const theme = getActiveSprechenTheme();
+            if (activeSprechenId !== theme.id) {
+              activeSprechenId = theme.id;
+            }
+            if (sprechenDeck.length === 0 || sprechenDeck[0].theme !== theme.theme) {
+              buildSprechenDeck(false);
+            }
+
+            themesBar.innerHTML = list.map(th => {
+              const isAct = th.id === theme.id;
+              const done = isSprechenDone(th.id);
+              return `
+                <button class="sprechen-theme-pill ${isAct ? "active" : ""}" type="button" onclick="selectSprechenTheme('${th.id}')">
+                  <span>${th.icon || "🗣️"} ${escapeHtml(th.theme)}</span>
+                  <span style="font-size: 12px; opacity: 0.8">(${th.cards.length})${done ? " ✓" : ""}</span>
+                </button>
+              `;
+            }).join("");
+
+            const doneBtn = document.getElementById("sprechenDoneBtn");
+            const done = isSprechenDone(theme.id);
+            doneBtn.classList.toggle("done", done);
+            doneBtn.textContent = done ? "✓ Çalıştım" : "○ Çalıştım";
+
+            if (sprechenViewMode === "list") {
+              container.innerHTML = theme.cards.map((c, idx) => `
+                <div class="sprechen-list-item">
+                  <div class="sprechen-list-prompt">${idx + 1}. ${escapeHtml(theme.theme)} · ${escapeHtml(c.prompt)}</div>
+                  <div class="sprechen-back-body">
+                    <div class="sprechen-qa-block">
+                      <div class="sprechen-qa-head">
+                        <span class="sprechen-qa-label">❓ Soru (Frage)</span>
+                        <button class="vocab-mini-btn" type="button" title="Soruyu Dinle" onclick='speakSprechenLine(event, ${JSON.stringify(c.question)})'>🔊</button>
+                      </div>
+                      <div class="sprechen-qa-de">${wrapClickableInline(c.question)}</div>
+                      <div class="sprechen-qa-tr">${escapeHtml(c.questionTr)}</div>
+                    </div>
+                    <div class="sprechen-qa-block is-answer">
+                      <div class="sprechen-qa-head">
+                        <span class="sprechen-qa-label">💬 Örnek Cevap (Antwort)</span>
+                        <button class="vocab-mini-btn" type="button" title="Cevabı Dinle" onclick='speakSprechenLine(event, ${JSON.stringify(c.answer)})'>🔊</button>
+                      </div>
+                      <div class="sprechen-qa-de">${wrapClickableInline(c.answer)}</div>
+                      <div class="sprechen-qa-tr">${escapeHtml(c.answerTr)}</div>
+                    </div>
+                    ${c.tip ? `<div class="phrase-tip-callout" style="margin-top: 0">💡 ${escapeHtml(c.tip)}</div>` : ""}
+                  </div>
+                </div>
+              `).join("");
+              return;
+            }
+
+            const card = sprechenDeck[sprechenCardIdx] || sprechenDeck[0];
+            const dotsHtml = sprechenDeck.map((_, idx) => `
+              <button
+                class="sprechen-dot ${idx === sprechenCardIdx ? "active" : ""}"
+                type="button"
+                title="Kart ${idx + 1}"
+                onclick="jumpSprechenCard(${idx})"
+              ></button>
+            `).join("");
+
+            if (!sprechenFlipped) {
+              container.innerHTML = `
+                <div class="sprechen-stage">
+                  <div class="sprechen-card" onclick="flipSprechenCard(event)">
+                    <div class="sprechen-card-top">
+                      <span class="sprechen-theme-badge">${card.icon || "🗣️"} ${escapeHtml(card.theme)}</span>
+                      <span class="sprechen-counter">${sprechenCardIdx + 1} / ${sprechenDeck.length}</span>
+                    </div>
+                    <div class="sprechen-front-center">
+                      <div class="sprechen-theme-sub">Tema: ${escapeHtml(card.theme)} (${escapeHtml(card.themeTr)})</div>
+                      <div class="sprechen-prompt-word">${escapeHtml(card.prompt)}</div>
+                    </div>
+                    <div class="sprechen-flip-hint">
+                      Soruyu kur ve sesli cevapla · Örnek soru ve cevabı görmek için karta dokun
+                    </div>
+                  </div>
+                  <div class="sprechen-nav-row">
+                    <button class="secondary-btn" type="button" onclick="stepSprechenCard(-1)">← Önceki</button>
+                    <button class="primary-btn" type="button" onclick="flipSprechenCard()">🔄 Cevabı Gör</button>
+                    <button class="secondary-btn" type="button" onclick="stepSprechenCard(1)">Sonraki →</button>
+                  </div>
+                  <div class="sprechen-dots">${dotsHtml}</div>
+                </div>
+              `;
+            } else {
+              container.innerHTML = `
+                <div class="sprechen-stage">
+                  <div class="sprechen-card" onclick="flipSprechenCard(event)">
+                    <div class="sprechen-card-top">
+                      <span class="sprechen-theme-badge">${card.icon || "🗣️"} ${escapeHtml(card.theme)} · ${escapeHtml(card.prompt)}</span>
+                      <span class="sprechen-counter">${sprechenCardIdx + 1} / ${sprechenDeck.length}</span>
+                    </div>
+                    <div class="sprechen-back-body">
+                      <div class="sprechen-qa-block">
+                        <div class="sprechen-qa-head">
+                          <span class="sprechen-qa-label">❓ Soru (Frage)</span>
+                          <button class="vocab-mini-btn" type="button" title="Soruyu Dinle" onclick='speakSprechenLine(event, ${JSON.stringify(card.question)})'>🔊</button>
+                        </div>
+                        <div class="sprechen-qa-de">${wrapClickableInline(card.question)}</div>
+                        <div class="sprechen-qa-tr">${escapeHtml(card.questionTr)}</div>
+                      </div>
+                      <div class="sprechen-qa-block is-answer">
+                        <div class="sprechen-qa-head">
+                          <span class="sprechen-qa-label">💬 Örnek Cevap (Antwort)</span>
+                          <button class="vocab-mini-btn" type="button" title="Cevabı Dinle" onclick='speakSprechenLine(event, ${JSON.stringify(card.answer)})'>🔊</button>
+                        </div>
+                        <div class="sprechen-qa-de">${wrapClickableInline(card.answer)}</div>
+                        <div class="sprechen-qa-tr">${escapeHtml(card.answerTr)}</div>
+                      </div>
+                      ${card.tip ? `<div class="phrase-tip-callout" style="margin-top: 0">💡 ${escapeHtml(card.tip)}</div>` : ""}
+                    </div>
+                    <div class="sprechen-flip-hint">
+                      Ön yüze dönmek için karta dokun · Anlam için kelimelere dokunabilirsin
+                    </div>
+                  </div>
+                  <div class="sprechen-nav-row">
+                    <button class="secondary-btn" type="button" onclick="stepSprechenCard(-1)">← Önceki</button>
+                    <button class="secondary-btn" type="button" onclick="flipSprechenCard()">🔄 Ön Yüz</button>
+                    <button class="primary-btn" type="button" onclick="stepSprechenCard(1)">Sonraki →</button>
+                  </div>
+                  <div class="sprechen-dots">${dotsHtml}</div>
+                </div>
+              `;
+            }
+          }
+
+          // Telc A2 — Schreiben, Teil 2 (Mektup / E-Posta + AI Değerlendirme)
+          const schreiben2Tasks = [
+            {
+              id: "telc_a2_s2_neuer_herd",
+              level: "A2",
+              title: "Neuer Herd — Freund um Hilfe bitten",
+              titleTr: "Yeni Ocak — Arkadaştan Yardım İsteme",
+              register: "du",
+              situation: "Sie haben einen neuen Herd gekauft. Morgen müssen Sie ihn abholen. Sie haben kein Auto. Deshalb bitten Sie Ihren Freund um Hilfe. Schreiben Sie Ihrem Freund.",
+              situationTr: "Yeni bir ocak aldınız. Yarın onu gidip almanız gerekiyor. Arabanız yok. Bu yüzden arkadaşınızdan yardım istiyorsunuz. Arkadaşınıza yazın.",
+              points: [
+                { de: "Wohin fahren Sie?", tr: "Nereye gidiyorsunuz?" },
+                { de: "Uhrzeit? Um wie viel Uhr?", tr: "Saat kaçta?" },
+                { de: "Bitten um eine Antwort", tr: "Cevap rica edin" },
+                { de: "Danken / Bedanken Sie sich", tr: "Teşekkür edin" }
+              ],
+              modelAnswer: [
+                "Hallo Thomas,",
+                "ich habe einen neuen Herd gekauft und muss ihn morgen abholen. Leider habe ich kein Auto. Könntest du mir bitte helfen?",
+                "Wir fahren morgen zu MediaMarkt im Zentrum. Passt es dir um 15 Uhr?",
+                "Gib mir bitte kurz Bescheid, ob du Zeit hast. Vielen Dank im Voraus für deine Hilfe!",
+                "Viele Grüße",
+                "Ali"
+              ]
+            }
+          ];
+
+          let activeSchreiben2Id = localStorage.getItem("de_active_s2") || schreiben2Tasks[0].id;
+          let s2Drafts = {};
+          let s2Evals = {};
+          try { s2Drafts = JSON.parse(localStorage.getItem("de_s2_drafts") || "{}"); } catch (e) { s2Drafts = {}; }
+          try { s2Evals = JSON.parse(localStorage.getItem("de_s2_evals") || "{}"); } catch (e) { s2Evals = {}; }
+          let s2ShowTrHints = false;
+          let s2ShowModel = false;
+          let s2Loading = false;
+          let s2ErrorMsg = "";
+          let s2AuthPass = sessionStorage.getItem("de_s2_pass") || localStorage.getItem("de_s2_pass") || "";
+          let s2AuthLoading = false;
+          let s2AuthError = "";
+
+          async function handleS2Unlock(e) {
+            e.preventDefault();
+            if (s2AuthLoading) return;
+            const passInput = document.getElementById("s2PassInput");
+            const rememberEl = document.getElementById("s2RememberCheck");
+            const pass = (passInput ? passInput.value : "").trim();
+            if (!pass) return;
+
+            s2AuthError = "";
+            s2AuthLoading = true;
+            renderSchreiben2View();
+
+            try {
+              if (window.location.protocol === "file:") {
+                if (pass !== "145328") {
+                  throw new Error("Şifre hatalı.");
+                }
+              } else {
+                const res = await fetch("/api/evaluate", {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ action: "verify", password: pass })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) {
+                  throw new Error(data.error || "Şifre hatalı.");
+                }
+              }
+              s2AuthPass = pass;
+              sessionStorage.setItem("de_s2_pass", pass);
+              if (rememberEl && rememberEl.checked) {
+                localStorage.setItem("de_s2_pass", pass);
+              } else {
+                localStorage.removeItem("de_s2_pass");
+              }
+            } catch (err) {
+              s2AuthError = err.message || "Şifre doğrulanamadı.";
+            } finally {
+              s2AuthLoading = false;
+              renderSchreiben2View();
+              if (!s2AuthPass) {
+                const inp = document.getElementById("s2PassInput");
+                if (inp) inp.focus();
+              }
+            }
+          }
+
+          function lockSchreiben2() {
+            s2AuthPass = "";
+            s2AuthError = "";
+            s2ErrorMsg = "";
+            sessionStorage.removeItem("de_s2_pass");
+            localStorage.removeItem("de_s2_pass");
+            renderSchreiben2View();
+          }
+
+          function getLevelSchreiben2Tasks() {
+            return schreiben2Tasks.filter(t => (t.level || "A2") === activeLevel);
+          }
+
+          function getActiveSchreiben2Task() {
+            const list = getLevelSchreiben2Tasks();
+            if (list.length === 0) return null;
+            return list.find(t => t.id === activeSchreiben2Id) || list[0];
+          }
+
+          function isSchreiben2Done(id) {
+            return Boolean(progress.schreiben2 && progress.schreiben2[id]?.done);
+          }
+
+          function toggleSchreiben2Done(id, e) {
+            if (e) e.stopPropagation();
+            if (!progress.schreiben2) progress.schreiben2 = {};
+            const cur = progress.schreiben2[id] || {};
+            progress.schreiben2[id] = { ...cur, done: !cur.done };
+            saveProgress();
+            updateSchreiben2Controls();
+            renderDrawer();
+          }
+
+          function toggleCurrentSchreiben2Done() {
+            const task = getActiveSchreiben2Task();
+            if (!task) return;
+            toggleSchreiben2Done(task.id);
+          }
+
+          function stepSchreiben2Task(delta) {
+            const list = getLevelSchreiben2Tasks();
+            const idx = list.findIndex(t => t.id === activeSchreiben2Id);
+            const nextIdx = idx + delta;
+            if (nextIdx < 0 || nextIdx >= list.length) return;
+            selectSchreiben2Task(list[nextIdx].id);
+          }
+
+          function selectSchreiben2Task(id) {
+            activeSchreiben2Id = id;
+            localStorage.setItem("de_active_s2", id);
+            s2ShowModel = false;
+            s2ErrorMsg = "";
+            closePopup();
+            renderSchreiben2View();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+
+          function updateSchreiben2Controls() {
+            const list = getLevelSchreiben2Tasks();
+            const countEl = document.getElementById("telcSchreiben2Count");
+            if (countEl) countEl.textContent = list.length;
+
+            const task = getActiveSchreiben2Task();
+            if (!task) return;
+            const idx = list.findIndex(t => t.id === task.id);
+            const done = isSchreiben2Done(task.id);
+            const prog = progress.schreiben2?.[task.id];
+
+            document.getElementById("s2MenuBtn").textContent = `${idx + 1} / ${list.length}`;
+            document.getElementById("s2PrevBtn").disabled = idx <= 0;
+            document.getElementById("s2NextBtn").disabled = idx >= list.length - 1;
+
+            const doneBtn = document.getElementById("s2DoneBtn");
+            doneBtn.classList.toggle("done", done);
+            if (done && prog && typeof prog.score === "number") {
+              doneBtn.textContent = `✓ Çözüldü (${prog.score}/${prog.total || 10})`;
+            } else {
+              doneBtn.textContent = done ? "✓ Çözüldü" : "○ Çözüldü";
+            }
+          }
+
+          function analyzeSchreiben2Live(text, expectedReg) {
+            const trimmed = String(text || "").trim();
+            const words = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
+            const wordCount = words.length;
+            const hasGreeting = /(^|\n)\s*(hallo|liebe[r]?|sehr geehrte[r]?|guten tag)/i.test(trimmed);
+            const hasClosing = /(viele grüße|liebe grüße|bis bald|mit freundlichen grüßen|dein[e]?|viele gruesse|liebe gruesse|mit freundlichen gruessen)/i.test(trimmed);
+            const hasConnector = /\b(weil|deshalb|aber|und|oder|wenn|ob|dass|denn|trotzdem)\b/i.test(trimmed);
+
+            const hasFormal = /\b(Ihnen|Ihre[nrsm]?|Sehr geehrte[r]?|Mit freundlichen Grüßen)\b/.test(trimmed);
+            const hasInformal = /\b(du|dir|dich|dein[e]?[nrsm]?|Hallo)\b/i.test(trimmed);
+            let regStatus = "neutral";
+            let regLabel = expectedReg === "sie" ? "Ton: Resmi (Sie)" : "Ton: Arkadaşça (du)";
+            if (wordCount >= 5) {
+              if (expectedReg === "du" && hasFormal) {
+                regStatus = "bad";
+                regLabel = "⚠️ Resmi ifade (Sie/Ihnen) tespit edildi (du bekleniyor)";
+              } else if (expectedReg === "sie" && hasInformal) {
+                regStatus = "bad";
+                regLabel = "⚠️ Samimi ifade (du/dein) tespit edildi (Sie bekleniyor)";
+              } else if ((expectedReg === "du" && hasInformal) || (expectedReg === "sie" && hasFormal)) {
+                regStatus = "ok";
+                regLabel = expectedReg === "sie" ? "✓ Resmi ton (Sie)" : "✓ Arkadaşça ton (du)";
+              }
+            }
+
+            let wordStatus = "neutral";
+            if (wordCount >= 35 && wordCount <= 80) wordStatus = "ok";
+            else if (wordCount > 0) wordStatus = "warn";
+
+            return { wordCount, wordStatus, hasGreeting, hasClosing, hasConnector, regStatus, regLabel };
+          }
+
+          function renderS2LiveBarHtml(text, expectedReg) {
+            const a = analyzeSchreiben2Live(text, expectedReg);
+            return `
+              <span class="s2-chip ${a.wordStatus === "ok" ? "is-ok" : a.wordStatus === "warn" ? "is-warn" : ""}">
+                ${a.wordCount} kelime (hedef: 40–60)
+              </span>
+              <span class="s2-chip ${a.hasGreeting ? "is-ok" : ""}">
+                ${a.hasGreeting ? "✓" : "○"} Hitap
+              </span>
+              <span class="s2-chip ${a.hasClosing ? "is-ok" : ""}">
+                ${a.hasClosing ? "✓" : "○"} Kapanış
+              </span>
+              <span class="s2-chip ${a.hasConnector ? "is-ok" : ""}">
+                ${a.hasConnector ? "✓" : "○"} Bağlaç
+              </span>
+              <span class="s2-chip ${a.regStatus === "ok" ? "is-ok" : a.regStatus === "bad" ? "is-bad" : ""}">
+                ${escapeHtml(a.regLabel)}
+              </span>
+            `;
+          }
+
+          function onS2TextareaInput(val) {
+            const task = getActiveSchreiben2Task();
+            if (!task) return;
+            s2Drafts[task.id] = val;
+            try { localStorage.setItem("de_s2_drafts", JSON.stringify(s2Drafts)); } catch (e) {}
+            const bar = document.getElementById("s2LiveBar");
+            if (bar) bar.innerHTML = renderS2LiveBarHtml(val, task.register);
+          }
+
+          function toggleS2TrHints() {
+            s2ShowTrHints = !s2ShowTrHints;
+            renderSchreiben2View();
+          }
+
+          function toggleS2ModelAnswer() {
+            s2ShowModel = !s2ShowModel;
+            renderSchreiben2View();
+          }
+
+          function clearS2Draft() {
+            const task = getActiveSchreiben2Task();
+            if (!task) return;
+            if ((s2Drafts[task.id] || "").trim() && !confirm("Yazdığın metni ve mevcut değerlendirmeyi temizlemek istiyor musun?")) {
+              return;
+            }
+            s2Drafts[task.id] = "";
+            delete s2Evals[task.id];
+            s2ErrorMsg = "";
+            try {
+              localStorage.setItem("de_s2_drafts", JSON.stringify(s2Drafts));
+              localStorage.setItem("de_s2_evals", JSON.stringify(s2Evals));
+            } catch (e) {}
+            renderSchreiben2View();
+          }
+
+          async function evaluateSchreiben2WithAI() {
+            const task = getActiveSchreiben2Task();
+            if (!task || s2Loading) return;
+            const userText = String(s2Drafts[task.id] || "").trim();
+            if (userText.length < 15) {
+              s2ErrorMsg = "Değerlendirme için lütfen önce mektubunu yaz (en az birkaç cümle).";
+              renderSchreiben2View();
+              return;
+            }
+
+            if (window.location.protocol === "file:") {
+              s2ErrorMsg = "Yapay zeka değerlendirmesi Vercel üzerindeki /api/evaluate adresinden çalışır. Projeyi Vercel'e yükleyip GEMINI_API_KEY eklediğinde bu buton otomatik çalışacaktır.";
+              renderSchreiben2View();
+              return;
+            }
+
+            s2Loading = true;
+            s2ErrorMsg = "";
+            renderSchreiben2View();
+
+            try {
+              const res = await fetch("/api/evaluate", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  password: s2AuthPass,
+                  level: task.level || activeLevel,
+                  taskTitle: task.title,
+                  situation: task.situation,
+                  points: task.points.map(p => p.de),
+                  register: task.register,
+                  userText
+                })
+              });
+              const data = await res.json().catch(() => ({}));
+              if (res.status === 401) {
+                s2AuthPass = "";
+                sessionStorage.removeItem("de_s2_pass");
+                localStorage.removeItem("de_s2_pass");
+                s2AuthError = data.error || "Şifre geçersiz. Lütfen tekrar giriş yapın.";
+                return;
+              }
+              if (!res.ok || !data.evaluation) {
+                throw new Error(data.error || `Sunucu hatası (${res.status}). Vercel'de api/evaluate.js ve GEMINI_API_KEY ayarlı mı?`);
+              }
+
+              s2Evals[task.id] = {
+                ...data.evaluation,
+                model: data.model || "Gemini",
+                evaluatedAt: new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" })
+              };
+              try { localStorage.setItem("de_s2_evals", JSON.stringify(s2Evals)); } catch (e) {}
+
+              const scoreNum = Number(data.evaluation.score);
+              const maxNum = Number(data.evaluation.maxScore) || 10;
+              if (!progress.schreiben2) progress.schreiben2 = {};
+              progress.schreiben2[task.id] = {
+                done: true,
+                score: Number.isFinite(scoreNum) ? scoreNum : undefined,
+                total: maxNum
+              };
+              saveProgress();
+              updateSchreiben2Controls();
+            } catch (err) {
+              s2ErrorMsg = err.message || "Yapay zeka servisine ulaşılamadı.";
+            } finally {
+              s2Loading = false;
+              renderSchreiben2View();
+              const resEl = document.getElementById("s2ResultAnchor");
+              if (resEl) resEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+
+          function renderS2EvaluationHtml(ev) {
+            if (!ev) return "";
+            const score = Number(ev.score) || 0;
+            const maxScore = Number(ev.maxScore) || 10;
+            const ratio = maxScore ? score / maxScore : 0;
+            const scoreClass = ratio >= 0.75 ? "is-high" : ratio >= 0.5 ? "is-mid" : "is-low";
+
+            const pointsHtml = Array.isArray(ev.pointsCheck) && ev.pointsCheck.length > 0
+              ? `
+                <div class="s2-res-section">
+                  <h4>📋 İstenen Maddeler (Leitpunkte)</h4>
+                  ${ev.pointsCheck.map(pc => {
+                    const icon = pc.status === "ok" ? "✅" : pc.status === "partial" ? "⚠️" : "❌";
+                    return `
+                      <div class="s2-check-row">
+                        <span>${icon}</span>
+                        <div><strong>${escapeHtml(pc.point || "")}:</strong> ${escapeHtml(pc.comment || "")}</div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              `
+              : "";
+
+            const crit = ev.criteria || {};
+            const critItems = [
+              crit.register ? { label: "Hitap Tonu (du/Sie)", ...crit.register } : null,
+              crit.structure ? { label: "Yapı (Hitap & Kapanış)", ...crit.structure } : null,
+              crit.connectors ? { label: "Bağlaçlar", ...crit.connectors } : null
+            ].filter(Boolean);
+
+            const criteriaHtml = critItems.length > 0
+              ? `
+                <div class="s2-res-section">
+                  <h4>🎯 Telc Değerlendirme Kriterleri</h4>
+                  ${critItems.map(c => `
+                    <div class="s2-check-row">
+                      <span>${c.ok ? "✅" : "⚠️"}</span>
+                      <div><strong>${escapeHtml(c.label)}:</strong> ${escapeHtml(c.comment || "")}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              `
+              : "";
+
+            const corrHtml = Array.isArray(ev.corrections) && ev.corrections.length > 0
+              ? `
+                <div class="s2-res-section">
+                  <h4>✏️ Düzeltmeler &amp; Gramer Notları</h4>
+                  ${ev.corrections.map(c => `
+                    <div class="s2-corr-item">
+                      <div><span class="s2-corr-wrong">${escapeHtml(c.wrong || "")}</span> → <span class="s2-corr-right">${escapeHtml(c.right || "")}</span></div>
+                      ${c.reason ? `<div style="color: var(--muted); margin-top: 3px">${escapeHtml(c.reason)}</div>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              `
+              : `
+                <div class="s2-res-section">
+                  <h4>✏️ Düzeltmeler</h4>
+                  <div class="s2-check-row"><span>✅</span><div>Önemli bir dilbilgisi veya yazım hatası bulunmadı!</div></div>
+                </div>
+              `;
+
+            const improvedLines = String(ev.improvedVersion || "")
+              .split(/\n+/)
+              .map(l => l.trim())
+              .filter(Boolean);
+
+            const improvedHtml = improvedLines.length > 0
+              ? `
+                <div class="s2-res-section">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px">
+                    <h4 style="margin: 0">✨ Geliştirilmiş Tam Puanlık Hali</h4>
+                    <button class="vocab-mini-btn" type="button" title="Dinle" onclick='speakText(${JSON.stringify(ev.improvedVersion)})'>🔊</button>
+                  </div>
+                  <div class="sample-mail-box">
+                    ${improvedLines.map(line => `<p>${wrapClickableInline(line)}</p>`).join("")}
+                  </div>
+                </div>
+              `
+              : "";
+
+            return `
+              <div id="s2ResultAnchor" class="s2-result-card">
+                <div class="s2-score-header">
+                  <div class="s2-score-circle ${scoreClass}">${score} / ${maxScore}</div>
+                  <div style="flex: 1; min-width: 200px">
+                    <div class="s2-verdict">${escapeHtml(ev.verdict || "Değerlendirme Tamamlandı")}</div>
+                    <div class="s2-summary">${escapeHtml(ev.summary || "")}</div>
+                  </div>
+                </div>
+                ${pointsHtml}
+                ${criteriaHtml}
+                ${corrHtml}
+                ${improvedHtml}
+              </div>
+            `;
+          }
+
+          function renderSchreiben2View() {
+            const list = getLevelSchreiben2Tasks();
+            const barEl = document.getElementById("telcSchreiben2Bar");
+            const hintEl = document.getElementById("telcSchreiben2Hint");
+            const container = document.getElementById("schreiben2Container");
+            if (!container) return;
+
+            updateSchreiben2Controls();
+            if (!s2AuthPass) {
+              if (barEl) barEl.style.display = "none";
+              if (hintEl) hintEl.style.display = "none";
+              container.innerHTML = `
+                <div class="s2-lock-card">
+                  <div class="s2-lock-icon">🔒</div>
+                  <h3>Schreiben 2 Korumalı Alan</h3>
+                  <p>Bu bölümde yapay zeka değerlendirmesi aktif olduğu için erişim şifre ile korunmaktadır.</p>
+                  <form class="s2-lock-form" onsubmit="handleS2Unlock(event)">
+                    <div class="form-group">
+                      <label for="s2PassInput">Erişim Şifresi</label>
+                      <input
+                        id="s2PassInput"
+                        class="form-input"
+                        type="password"
+                        autocomplete="current-password"
+                        placeholder="Şifreni gir..."
+                        required
+                      />
+                    </div>
+                    <label class="s2-remember-row">
+                      <input id="s2RememberCheck" type="checkbox" checked />
+                      <span>Bu cihazda beni hatırla</span>
+                    </label>
+                    ${s2AuthError ? `<div class="form-error" style="display: block">${escapeHtml(s2AuthError)}</div>` : ""}
+                    <button class="primary-btn" type="submit" ${s2AuthLoading ? "disabled" : ""}>
+                      ${s2AuthLoading ? "Kontrol ediliyor..." : "Kilidi Aç"}
+                    </button>
+                  </form>
+                </div>
+              `;
+              return;
+            }
+
+            const task = getActiveSchreiben2Task();
+            if (!task) {
+              if (barEl) barEl.style.display = "none";
+              if (hintEl) hintEl.style.display = "none";
+              container.innerHTML = renderEmptyLevelCard("Telc Schreiben 2");
+              return;
+            }
+            if (barEl) barEl.style.display = "flex";
+            if (hintEl) hintEl.style.display = "";
+
+            const draft = s2Drafts[task.id] || "";
+            const savedEval = s2Evals[task.id] || null;
+            const regBadge = task.register === "sie"
+              ? '<span class="phrase-tag is-sie">💼 Resmi (Sie)</span>'
+              : '<span class="phrase-tag is-du">🤝 Arkadaşça (du)</span>';
+
+            const modelHtml = s2ShowModel && Array.isArray(task.modelAnswer)
+              ? `
+                <div class="s2-model-box">
+                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px">
+                    <strong style="font-size: 13.5px; color: var(--accent)">📄 Örnek Cevap (Musterlösung)</strong>
+                    <button class="vocab-mini-btn" type="button" title="Örnek cevabı dinle" onclick='speakText(${JSON.stringify(task.modelAnswer.join(" "))})'>🔊</button>
+                  </div>
+                  <div class="sample-mail-box">
+                    ${task.modelAnswer.map(p => `<p>${wrapClickableInline(p)}</p>`).join("")}
+                  </div>
+                </div>
+              `
+              : "";
+
+            container.innerHTML = `
+              <div class="s2-layout">
+                <div class="s2-card">
+                  <div class="s2-task-head">
+                    <h3 class="s2-task-title">${escapeHtml(task.title)}</h3>
+                    ${regBadge}
+                  </div>
+                  <div class="s2-situation">
+                    ${wrapClickableInline(task.situation)}
+                    ${s2ShowTrHints && task.situationTr ? `<div class="s2-point-tr" style="margin-top: 8px">${escapeHtml(task.situationTr)}</div>` : ""}
+                  </div>
+                  <ul class="s2-points-list">
+                    ${task.points.map((p, i) => `
+                      <li class="s2-point-item">
+                        <div class="s2-point-de">${i + 1}. ${wrapClickableInline(p.de)}</div>
+                        ${s2ShowTrHints && p.tr ? `<div class="s2-point-tr">${escapeHtml(p.tr)}</div>` : ""}
+                      </li>
+                    `).join("")}
+                  </ul>
+                  <button class="vocab-chip" type="button" onclick="toggleS2TrHints()">
+                    ${s2ShowTrHints ? "🙈 Türkçe İpuçlarını Gizle" : "💡 Türkçe İpuçlarını Göster"}
+                  </button>
+                </div>
+
+                <div class="s2-card">
+                  <textarea
+                    id="s2Textarea"
+                    class="s2-textarea"
+                    placeholder="${task.register === "sie" ? "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil..." : "Hallo ...,\n\nich habe einen neuen Herd gekauft..."}"
+                    oninput="onS2TextareaInput(this.value)"
+                  >${escapeHtml(draft)}</textarea>
+                  <div id="s2LiveBar" class="s2-live-bar">
+                    ${renderS2LiveBarHtml(draft, task.register)}
+                  </div>
+                  <div class="s2-actions">
+                    <button class="primary-btn" type="button" onclick="evaluateSchreiben2WithAI()" ${s2Loading ? "disabled" : ""}>
+                      ${s2Loading ? "⏳ Yapay Zeka İnceliyor..." : "🤖 Yapay Zeka ile Değerlendir"}
+                    </button>
+                    <button class="secondary-btn" type="button" onclick="toggleS2ModelAnswer()">
+                      ${s2ShowModel ? "Örneği Gizle" : "📄 Örnek Cevap"}
+                    </button>
+                    <button class="secondary-btn" type="button" onclick="clearS2Draft()">
+                      Temizle
+                    </button>
+                  </div>
+                  ${s2ErrorMsg ? `<div class="s2-error-box">⚠️ ${escapeHtml(s2ErrorMsg)}</div>` : ""}
+                  ${modelHtml}
+                </div>
+              </div>
+              ${renderS2EvaluationHtml(savedEval)}
+            `;
+          }
+
           function showTab(tab) {
             activeTab = tab;
             document.querySelectorAll(".tab-btn").forEach(b => {
@@ -7575,14 +9861,23 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
               setTelcSubMode(telcSubMode, true);
               if (telcSubMode === "schreiben") {
                 renderSchreibenExam();
+              } else if (telcSubMode === "schreiben2") {
+                renderSchreiben2View();
+              } else if (telcSubMode === "sprechen") {
+                renderSprechenView();
               } else if (telcSubMode === "phrases") {
                 renderSchreibenPhrases();
               } else {
                 renderTelcExam();
               }
             } else if (tab === "vocab") {
-              renderVocabAlphaBar();
-              renderVocabContent();
+              setVocabSubMode(vocabSubMode, true);
+              if (vocabSubMode === "exam") {
+                renderExamVocabContent();
+              } else {
+                renderVocabAlphaBar();
+                renderVocabContent();
+              }
             } else {
               if (favMode === "quiz") {
                 startQuiz(false);
@@ -7595,13 +9890,16 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           function handleReadableClick(e) {
             const target = e.target.closest(".word");
             if (!target) return;
+            e.stopPropagation();
             onWordClick(target, target.dataset.word || "");
           }
 
           document.getElementById("storyView").addEventListener("click", handleReadableClick);
           document.getElementById("telcTextView").addEventListener("click", handleReadableClick);
           document.getElementById("schreibenContainer").addEventListener("click", handleReadableClick);
+          document.getElementById("schreiben2Container").addEventListener("click", handleReadableClick);
           document.getElementById("phrasesContainer").addEventListener("click", handleReadableClick);
+          document.getElementById("sprechenContainer").addEventListener("click", handleReadableClick);
 
           applyReaderPrefs();
           updateLevelUI();
@@ -7610,8 +9908,12 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           updateStoryControls();
           renderTelcExam();
           renderSchreibenExam();
+          renderSchreiben2View();
+          renderSprechenView();
           renderSchreibenPhrases();
+          renderExamVocabContent();
           setTelcSubMode(telcSubMode, true);
+          setVocabSubMode(vocabSubMode, true);
           if (!hasChosenLevel) {
             openLevelModal(true);
           }
