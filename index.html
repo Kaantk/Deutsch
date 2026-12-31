@@ -2593,6 +2593,99 @@
         cursor: pointer;
         user-select: none;
       }
+      /* Ana Sayfa / Başlangıç Menüsü */
+      .brand-title {
+        cursor: pointer;
+      }
+      .brand-title:hover {
+        color: var(--accent);
+      }
+      .home-hero {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px 20px;
+        margin-bottom: 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      }
+      .home-hero h2 {
+        margin: 0 0 4px 0;
+        font-size: 19px;
+        color: var(--heading);
+      }
+      .home-hero p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+      .home-section-label {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+        margin: 18px 0 10px 4px;
+      }
+      .home-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+        gap: 12px;
+      }
+      .home-card {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+        transition: border-color 0.15s, transform 0.12s, box-shadow 0.15s;
+        touch-action: manipulation;
+      }
+      .home-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+      }
+      .home-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .home-card-icon {
+        font-size: 26px;
+        line-height: 1;
+      }
+      .home-card-badge {
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: var(--highlight);
+        color: var(--accent-text);
+        white-space: nowrap;
+      }
+      .home-card-title {
+        font-size: 15.5px;
+        font-weight: 800;
+        color: var(--heading);
+        line-height: 1.3;
+      }
+      .home-card-desc {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.45;
+        margin-top: 3px;
+      }
       @media (max-width: 860px) {
         .s2-layout {
           grid-template-columns: 1fr;
@@ -2611,7 +2704,7 @@
         >
           ☰
         </button>
-        <h1 id="headerTitle" class="brand-title">Deutsch Okuyucu</h1>
+        <h1 id="headerTitle" class="brand-title" title="Ana Sayfa" onclick="showTab('home')">Deutsch Okuyucu</h1>
         <button
           id="headerLevelBtn"
           class="level-pill-btn"
@@ -2623,7 +2716,10 @@
         </button>
       </div>
       <div class="tabs">
-        <button class="tab-btn active" data-tab="story" onclick="showTab('story')">
+        <button class="tab-btn active" data-tab="home" title="Ana Sayfa" onclick="showTab('home')">
+          🏠
+        </button>
+        <button class="tab-btn" data-tab="story" onclick="showTab('story')">
           Hikayeler
         </button>
         <button class="tab-btn" data-tab="telc" onclick="showTab('telc')">
@@ -2786,7 +2882,9 @@
       Seçimi Çevir
     </button>
 
-    <div id="storyBar" class="reader-bar">
+    <div id="homeView"></div>
+
+    <div id="storyBar" class="reader-bar" style="display: none">
       <div class="reader-bar-group">
         <button id="storyDoneBtn" class="done-toggle-btn" type="button" onclick="toggleCurrentStoryDone()">
           ○ Okundu
@@ -2798,11 +2896,11 @@
         </button>
       </div>
     </div>
-    <div id="storyHint" class="page-hint">
+    <div id="storyHint" class="page-hint" style="display: none">
       Anlamını görmek istediğin kelimeye dokun; cümle çevirisi için metni seç.
     </div>
-    <div id="storySelector" class="story-selector"></div>
-    <div id="storyView" class="story-box"></div>
+    <div id="storySelector" class="story-selector" style="display: none"></div>
+    <div id="storyView" class="story-box" style="display: none"></div>
 
     <div id="telcView" style="display: none">
       <div class="telc-subtabs">
@@ -5269,7 +5367,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           let schreibenChecked = false;
           let examAnswers = {};
           let examChecked = false;
-          let activeTab = "story";
+          let activeTab = "home";
           let drawerFilter = "all";
 
           function getLevelTelcExams() {
@@ -5364,6 +5462,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             renderSprechenView();
             renderVocabAlphaBar();
             renderVocabContent();
+            renderHomeView();
             renderDrawer();
           }
 
@@ -5710,6 +5809,12 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             const examVocabDone = examVocabFlat.filter(v => isExamVocabLearned(v.id)).length;
             const vocabQuickHtml = `
               <div class="drawer-group" style="margin-bottom: 12px">
+                <div class="drawer-item ${activeTab === "home" ? "active" : ""}" onclick="pickHomeFromDrawer()">
+                  <div class="drawer-item-info">
+                    <span class="drawer-item-title">🏠 Ana Sayfa</span>
+                    <span class="drawer-item-meta">Tüm bölümlere hızlı geçiş</span>
+                  </div>
+                </div>
                 <div class="drawer-item ${activeTab === "vocab" && vocabSubMode === "az" ? "active" : ""}" onclick="pickVocabFromDrawer('az')">
                   <div class="drawer-item-info">
                     <span class="drawer-item-title">🔤 ${activeLevel} Kelime Listesi</span>
@@ -5740,6 +5845,11 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             localStorage.setItem("de_telc_submode", "schreiben2");
             showTab("telc");
             selectSchreiben2Task(id);
+          }
+
+          function pickHomeFromDrawer() {
+            closeDrawer();
+            showTab("home");
           }
 
           function pickSprechenFromDrawer(id) {
@@ -9036,6 +9146,346 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
                   tip: "Dikkat: Almancada 'ist sehr Spaß' yerine 'macht mir viel Spaß' kalıbı kullanılır."
                 }
               ]
+            },
+            {
+              id: "sprechen_einkaufen",
+              level: "A2",
+              theme: "Einkaufen",
+              themeTr: "Alışveriş",
+              icon: "🛒",
+              cards: [
+                {
+                  prompt: "Mit wem ...?",
+                  question: "Mit wem gehst du einkaufen?",
+                  questionTr: "Kiminle alışverişe gidiyorsun?",
+                  answer: "Ich gehe manchmal mit meiner Familie, manchmal alleine einkaufen.",
+                  answerTr: "Bazen ailemle, bazen yalnız alışverişe gidiyorum."
+                },
+                {
+                  prompt: "Wo ...?",
+                  question: "Wo kaufst du gerne ein?",
+                  questionTr: "Nerede alışveriş yapmayı seviyorsun?",
+                  answer: "Ich kaufe gerne bei Migros oder Carrefour ein.",
+                  answerTr: "Migros veya Carrefour'dan alışveriş yapmayı seviyorum.",
+                  tip: "Dikkat: 'einkaufen' ayrılabilen bir fiil (trennbares Verb) olduğu için cümle sonuna 'ein' eklenir."
+                },
+                {
+                  prompt: "Wann ...?",
+                  question: "Wann gehst du gern einkaufen?",
+                  questionTr: "Ne zaman alışverişe gitmeyi seviyorsun?",
+                  answer: "Ich gehe gerne am Morgen einkaufen. Dann ist es nicht so voll.",
+                  answerTr: "Sabahları alışverişe gitmeyi seviyorum. O zaman çok kalabalık olmuyor.",
+                  tip: "Dikkat: 'am Morgen' (sabah) veya 'am Abend' (akşam) ayrı kullanılır; 'Morgenabend' denmez."
+                },
+                {
+                  prompt: "Wie oft ...?",
+                  question: "Wie oft kaufst du Getränke ein?",
+                  questionTr: "Ne sıklıkla içecek alıyorsun?",
+                  answer: "Ich kaufe jede Woche Wasser und manchmal einmal im Monat Alkohol ein.",
+                  answerTr: "Her hafta su, bazen de ayda bir kez alkol alıyorum.",
+                  tip: "Dikkat: 'Getränke' (ä ile), 'manchmal' (n ile) ve cümle sonunda 'ein' unutulmamalı."
+                },
+                {
+                  prompt: "Wie viel ...?",
+                  question: "Wie viel bezahlst du beim Einkauf?",
+                  questionTr: "Alışverişte ne kadar ödüyorsun?",
+                  answer: "Ich bezahle beim Einkauf 50 Euro.",
+                  answerTr: "Alışverişte 50 Euro ödüyorum."
+                },
+                {
+                  prompt: "Gerne ...?",
+                  question: "Gehst du gerne einkaufen?",
+                  questionTr: "Alışverişe severek mi gidiyorsun?",
+                  answer: "Ja, ich gehe sehr gerne einkaufen. Es macht mir Spaß.",
+                  answerTr: "Evet, çok severek alışverişe gidiyorum. Bana keyif veriyor."
+                },
+                {
+                  prompt: "Diese Woche ...?",
+                  question: "Hast du diese Woche schon eingekauft?",
+                  questionTr: "Bu hafta alışveriş yaptın mı?",
+                  answer: "Nein, noch nicht. Ich werde morgen einkaufen.",
+                  answerTr: "Hayır, henüz değil. Yarın alışveriş yapacağım."
+                }
+              ]
+            },
+            {
+              id: "sprechen_familie_freunde",
+              level: "A2",
+              theme: "Familie und Freunde",
+              themeTr: "Aile ve Arkadaşlar",
+              icon: "👨‍👩‍👧‍👦",
+              cards: [
+                {
+                  prompt: "Mutter / Name ...?",
+                  question: "Wie heißt deine Mutter?",
+                  questionTr: "Annenin adı ne?",
+                  answer: "Meine Mutter heißt Nurten.",
+                  answerTr: "Annemin adı Nurten."
+                },
+                {
+                  prompt: "Mit Freunden ...?",
+                  question: "Was machst du gerne mit deinen Freunden?",
+                  questionTr: "Arkadaşlarınla ne yapmayı seviyorsun?",
+                  answer: "Wir spielen oft Fußball oder gehen spazieren.",
+                  answerTr: "Sık sık futbol oynuyoruz veya yürüyüşe çıkıyoruz.",
+                  tip: "Dikkat: 'oder' bağlacından sonra fiil çekimli gelir → 'oder spazieren gehen' değil, 'oder gehen spazieren'."
+                },
+                {
+                  prompt: "Bester Freund / Wo ...?",
+                  question: "Wo wohnt dein bester Freund?",
+                  questionTr: "En iyi arkadaşın nerede oturuyor?",
+                  answer: "Mein bester Freund wohnt in Samsun. Er lebt dort.",
+                  answerTr: "En iyi arkadaşım Samsun'da oturuyor. Orada yaşıyor.",
+                  tip: "Dikkat: 'lieben' = sevmek, 'leben' = yaşamak! 'Orada yaşıyor' için 'Er lebt dort.' kullanılır."
+                },
+                {
+                  prompt: "Vater / Wie alt ...?",
+                  question: "Wie alt ist dein Vater?",
+                  questionTr: "Baban kaç yaşında?",
+                  answer: "Mein Vater ist fünfundfünfzig (55) Jahre alt.",
+                  answerTr: "Babam 55 yaşında.",
+                  tip: "Dikkat: 'der Vater' eril olduğu için 'Meine Vater' değil, 'Mein Vater' denir."
+                },
+                {
+                  prompt: "Vater / Beruf ...?",
+                  question: "Welchen Beruf hat dein Vater?",
+                  questionTr: "Babanın mesleği ne?",
+                  answer: "Mein Vater ist Rentner. Er arbeitet nicht mehr.",
+                  answerTr: "Babam emekli. Artık çalışmıyor."
+                },
+                {
+                  prompt: "Wie oft ...?",
+                  question: "Wie oft besuchst du deine Familie?",
+                  questionTr: "Aileni ne sıklıkla ziyaret ediyorsun?",
+                  answer: "Ich besuche sie nicht, weil ich mit meiner Familie zusammenlebe.",
+                  answerTr: "Onları ziyaret etmiyorum çünkü ailemle birlikte yaşıyorum.",
+                  tip: "Dikkat: 'mit' her zaman Dativ alır → 'mit meiner Familie' ('mit meine Familie' değil)."
+                },
+                {
+                  prompt: "Geschwister ...?",
+                  question: "Hast du Geschwister?",
+                  questionTr: "Kardeşlerin var mı?",
+                  answer: "Ja, ich habe einen Bruder und eine Schwester.",
+                  answerTr: "Evet, bir erkek kardeşim ve bir kız kardeşim var."
+                }
+              ]
+            },
+            {
+              id: "sprechen_essen_trinken",
+              level: "A2",
+              theme: "Essen und Trinken",
+              themeTr: "Yeme ve İçme",
+              icon: "🍽️",
+              cards: [
+                {
+                  prompt: "Frühstück / Was ...?",
+                  question: "Was isst du zum Frühstück?",
+                  questionTr: "Kahvaltıda ne yiyorsun?",
+                  answer: "Ich esse Brot mit Butter und trinke oft Tee.",
+                  answerTr: "Tereyağlı ekmek yiyorum ve sık sık çay içiyorum."
+                },
+                {
+                  prompt: "Lieblingsessen ...?",
+                  question: "Was ist dein Lieblingsessen?",
+                  questionTr: "En sevdiğin yemek ne?",
+                  answer: "Mein Lieblingsessen ist Pizza.",
+                  answerTr: "En sevdiğim yemek pizza."
+                },
+                {
+                  prompt: "Mittag / Was ...?",
+                  question: "Was isst du zu Mittag?",
+                  questionTr: "Öğlen ne yiyorsun?",
+                  answer: "Ich esse oft Pizza und manchmal Fleisch.",
+                  answerTr: "Sık sık pizza ve bazen et yiyorum."
+                },
+                {
+                  prompt: "Abends / Mit wem ...?",
+                  question: "Mit wem isst du abends?",
+                  questionTr: "Akşamları kiminle yemek yiyorsun?",
+                  answer: "Ich esse abends mit meiner Familie zusammen.",
+                  answerTr: "Akşamları ailemle birlikte yemek yiyorum.",
+                  tip: "Dikkat: 'mit' her zaman Dativ alır → 'mit meiner Familie' ('mit meine Familie' değil)."
+                },
+                {
+                  prompt: "Frühstück / Wann ...?",
+                  question: "Wann frühstückst du?",
+                  questionTr: "Ne zaman kahvaltı ediyorsun?",
+                  answer: "Ich frühstücke um 7 Uhr.",
+                  answerTr: "Saat 7'de kahvaltı ediyorum.",
+                  tip: "Dikkat: 'frühstücken' zaten 'kahvaltı etmek' fiilidir; 'Ich esse ... frühstücke' değil, doğrudan 'Ich frühstücke um 7 Uhr.' denir."
+                },
+                {
+                  prompt: "Kaffee / Wie oft ...?",
+                  question: "Wie oft trinkst du Kaffee am Tag?",
+                  questionTr: "Günde ne sıklıkla kahve içiyorsun?",
+                  answer: "Ich trinke einmal am Tag Kaffee, meistens um 10 Uhr.",
+                  answerTr: "Günde bir kez kahve içiyorum, çoğunlukla saat 10'da.",
+                  tip: "Dikkat: 'Kaffee' çift 'e' ile yazılır ve 'Wie oft?' sorusuna 'einmal am Tag' gibi sıklıkla cevap vermek tam puan getirir."
+                },
+                {
+                  prompt: "Wie oft / Essen ...?",
+                  question: "Wie oft isst du am Tag?",
+                  questionTr: "Günde kaç kez yemek yiyorsun?",
+                  answer: "Ich esse zweimal am Tag, morgens und mittags.",
+                  answerTr: "Günde iki kez yemek yiyorum, sabahları ve öğlenleri.",
+                  tip: "Dikkat: 'morgen' = yarın, 'morgens' = sabahları! Ayrıca 'Wie viel mal' yerine 'Wie oft' daha doğal Almancadır."
+                },
+                {
+                  prompt: "Alkohol ...?",
+                  question: "Trinkst du gerne Alkohol?",
+                  questionTr: "Alkol içmeyi sever misin?",
+                  answer: "Ja, aber nicht häufig.",
+                  answerTr: "Evet, ama sık değil."
+                },
+                {
+                  prompt: "Jeden Morgen ...?",
+                  question: "Frühstückst du jeden Morgen?",
+                  questionTr: "Her sabah kahvaltı eder misin?",
+                  answer: "Ja, ich frühstücke jeden Morgen.",
+                  answerTr: "Evet, her sabah kahvaltı ederim."
+                }
+              ]
+            },
+            {
+              id: "sprechen_reisen_urlaub",
+              level: "A2",
+              theme: "Reisen und Urlaub",
+              themeTr: "Seyahat ve Tatil",
+              icon: "✈️",
+              cards: [
+                {
+                  prompt: "Traumreise ...?",
+                  question: "Was ist deine Traumreise?",
+                  questionTr: "Hayalindeki seyahat ne?",
+                  answer: "Meine Traumreise ist eine Weltreise. Ich möchte nach Amerika reisen.",
+                  answerTr: "Hayalimdeki seyahat bir dünya turu. Amerika'ya seyahat etmek istiyorum."
+                },
+                {
+                  prompt: "Wohin ...?",
+                  question: "Wohin fährst du im Urlaub?",
+                  questionTr: "Tatilde nereye gidiyorsun?",
+                  answer: "Ich fahre oft mit meiner Familie nach Giresun.",
+                  answerTr: "Sık sık ailemle birlikte Giresun'a gidiyorum.",
+                  tip: "Dikkat: 'fahren' → 'du fährst' (ä ile) ve 'mit' + Dativ → 'mit meiner Familie'."
+                },
+                {
+                  prompt: "Planen / Wie ...?",
+                  question: "Wie planst du deine Reisen?",
+                  questionTr: "Seyahatlerini nasıl planlıyorsun?",
+                  answer: "Ich buche meine Reisen online.",
+                  answerTr: "Seyahatlerimi internetten rezerve ediyorum."
+                },
+                {
+                  prompt: "Wie oft ...?",
+                  question: "Wie oft fährst du in den Urlaub?",
+                  questionTr: "Ne sıklıkla tatile gidiyorsun?",
+                  answer: "Ich fahre einmal im Jahr in den Urlaub.",
+                  answerTr: "Yılda bir kez tatile gidiyorum.",
+                  tip: "Dikkat: 'tatile gitmek' = 'in den Urlaub fahren' (Akkusativ); 'im Urlaub' ise 'tatilde' anlamına gelir."
+                },
+                {
+                  prompt: "Kosten / Was ...?",
+                  question: "Was kostet eine Reise?",
+                  questionTr: "Bir seyahat ne kadar tutuyor?",
+                  answer: "Eine Auslandsreise kostet mindestens 2000 Euro.",
+                  answerTr: "Yurt dışı bir seyahat en az 2000 Euro tutuyor."
+                },
+                {
+                  prompt: "Reisen / Gern ...?",
+                  question: "Reist du gern?",
+                  questionTr: "Seyahat etmeyi sever misin?",
+                  answer: "Ja, ich reise gern. Ich bin letztes Wochenende nach Kappadokien gereist.",
+                  answerTr: "Evet, seyahat etmeyi severim. Geçen hafta sonu Kapadokya'ya seyahat ettim.",
+                  tip: "Dikkat: Şehir/bölge adlarından önce 'nach' kullanılır → 'nach Kappadokien gereist'. ('bin ... gereist' Perfekt kullanımı harika!)"
+                }
+              ]
+            },
+            {
+              id: "sprechen_sport_fitness",
+              level: "A2",
+              theme: "Sport und Fitness",
+              themeTr: "Spor ve Fitness",
+              icon: "🏃",
+              cards: [
+                {
+                  prompt: "Welchen Sport ...?",
+                  question: "Welchen Sport machst du gern?",
+                  questionTr: "Hangi sporu yapmayı seviyorsun?",
+                  answer: "Ich spiele gern Fußball.",
+                  answerTr: "Futbol oynamayı seviyorum.",
+                  tip: "Dikkat: 'Was machst du gern Sport?' yerine 'Welchen Sport machst du gern?' veya 'Was für Sport machst du gern?' denir."
+                },
+                {
+                  prompt: "Wer ...?",
+                  question: "Wer macht in deiner Familie Sport?",
+                  questionTr: "Ailende kim spor yapıyor?",
+                  answer: "Mein Bruder spielt Fußball und meine Schwester geht oft spazieren.",
+                  answerTr: "Erkek kardeşim futbol oynuyor ve kız kardeşim sık sık yürüyüşe çıkıyor.",
+                  tip: "Dikkat: 'meine Schwester' tekil olduğu için fiil çekimlenir ve 2. sıraya gelir → 'geht oft spazieren'."
+                },
+                {
+                  prompt: "Wann ...?",
+                  question: "Wann machst du normalerweise Sport?",
+                  questionTr: "Normalde ne zaman spor yapıyorsun?",
+                  answer: "Ich mache normalerweise am Abend Sport. Manchmal gehe ich am Wochenende joggen.",
+                  answerTr: "Normalde akşamları spor yapıyorum. Bazen hafta sonu koşuya gidiyorum."
+                },
+                {
+                  prompt: "Wo ...?",
+                  question: "Wo machst du Sport?",
+                  questionTr: "Nerede spor yapıyorsun?",
+                  answer: "Ich mache meistens im Park Sport, aber oft auch im Fitnessstudio.",
+                  answerTr: "Çoğunlukla parkta spor yapıyorum ama sık sık spor salonunda da yapıyorum.",
+                  tip: "Dikkat: 'Wo?' (nerede → Dativ) için 'im Fitnessstudio' denir; 'ins Fitnessstudio' sadece 'gehen' (nereye → Akkusativ) ile kullanılır."
+                },
+                {
+                  prompt: "Wie oft ...?",
+                  question: "Wie oft machst du Sport?",
+                  questionTr: "Ne sıklıkla spor yapıyorsun?",
+                  answer: "Ich mache dreimal pro Woche Sport.",
+                  answerTr: "Haftada üç kez spor yapıyorum."
+                },
+                {
+                  prompt: "Lieblingssport ...?",
+                  question: "Was ist dein Lieblingssport?",
+                  questionTr: "En sevdiğin spor ne?",
+                  answer: "Mein Lieblingssport ist der Rudersport.",
+                  answerTr: "En sevdiğim spor kürek sporu.",
+                  tip: "Dikkat: 'der Lieblingssport' eril olduğu için 'deine' değil 'dein Lieblingssport' denir."
+                },
+                {
+                  prompt: "Mit wem ...?",
+                  question: "Mit wem machst du Sport?",
+                  questionTr: "Kiminle spor yapıyorsun?",
+                  answer: "Ich mache meistens mit meinen Freunden Sport, manchmal auch alleine.",
+                  answerTr: "Çoğunlukla arkadaşlarımla spor yapıyorum, bazen de tek başıma.",
+                  tip: "Ek W-Frage örneği: 'mit' + çoğul Dativ → 'mit meinen Freunden'."
+                },
+                {
+                  prompt: "Wie lange ...?",
+                  question: "Wie lange trainierst du pro Tag?",
+                  questionTr: "Günde ne kadar süre antrenman yapıyorsun?",
+                  answer: "Ich trainiere ungefähr eine Stunde am Tag.",
+                  answerTr: "Günde yaklaşık bir saat antrenman yapıyorum.",
+                  tip: "Ek W-Frage örneği: Süre soruları için 'ungefähr eine Stunde' kalıbı çok kullanışlıdır."
+                },
+                {
+                  prompt: "Warum ...?",
+                  question: "Warum machst du Sport?",
+                  questionTr: "Neden spor yapıyorsun?",
+                  answer: "Ich mache Sport, weil ich gesund und fit bleiben möchte.",
+                  answerTr: "Spor yapıyorum çünkü sağlıklı ve zinde kalmak istiyorum.",
+                  tip: "Ek W-Frage örneği: 'Warum?' sorusuna 'weil' ile cevap vermek (fiil sonda!) A2'de yüksek puan kazandırır."
+                },
+                {
+                  prompt: "Wie viel ...?",
+                  question: "Wie viel kostet dein Fitnessstudio im Monat?",
+                  questionTr: "Spor salonun aylık ne kadar?",
+                  answer: "Mein Fitnessstudio kostet 30 Euro im Monat.",
+                  answerTr: "Spor salonum aylık 30 Euro.",
+                  tip: "Ek W-Frage örneği: Ücret sorularında 'im Monat' (aylık) veya 'pro Jahr' (yıllık) kullanılır."
+                }
+              ]
             }
           ];
 
@@ -9846,13 +10296,179 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             `;
           }
 
+          function openTelcSection(sub) {
+            telcSubMode = ["lesen", "schreiben", "schreiben2", "sprechen", "phrases"].includes(sub) ? sub : "lesen";
+            localStorage.setItem("de_telc_submode", telcSubMode);
+            showTab("telc");
+          }
+
+          function openVocabSection(sub) {
+            vocabSubMode = sub === "exam" ? "exam" : "az";
+            localStorage.setItem("de_vocab_submode", vocabSubMode);
+            showTab("vocab");
+          }
+
+          function renderHomeView() {
+            const container = document.getElementById("homeView");
+            if (!container) return;
+
+            const lvlStories = getLevelStories();
+            const storiesDone = lvlStories.filter(s => isStoryDone(s.id)).length;
+
+            const lvlLesen = getLevelTelcExams();
+            const lesenDone = lvlLesen.filter(e => isTelcDone(e.id)).length;
+
+            const lvlSchreiben = getLevelSchreibenExams();
+            const schreibenDone = lvlSchreiben.filter(e => isSchreibenDone(e.id)).length;
+
+            const lvlSchreiben2 = getLevelSchreiben2Tasks();
+            const schreiben2Done = lvlSchreiben2.filter(e => isSchreiben2Done(e.id)).length;
+
+            const lvlSprechen = getLevelSprechenThemes();
+            const sprechenDone = lvlSprechen.filter(t => isSprechenDone(t.id)).length;
+            const sprechenCardTotal = lvlSprechen.reduce((sum, t) => sum + t.cards.length, 0);
+
+            const lvlVocab = getLevelVocab();
+            const vocabDone = lvlVocab.filter(v => isVocabLearned(v.id)).length;
+
+            const examVocabDone = examVocabFlat.filter(v => isExamVocabLearned(v.id)).length;
+            const favTodo = favorites.filter(f => !f.known).length;
+            const favKnown = favorites.filter(f => f.known).length;
+
+            const phraseTotal = schreibenPhraseSections.reduce(
+              (acc, sec) => acc + sec.groups.reduce((gAcc, g) => gAcc + g.items.length, 0),
+              0
+            );
+
+            const levelLabel = activeLevel === "A1" ? "A1 · Başlangıç" : "A2 · Temel Üstü";
+
+            container.innerHTML = `
+              <div class="home-hero">
+                <div>
+                  <h2>Hoş geldin! Bugün ne çalışmak istersin?</h2>
+                  <p>Aktif seviyen: <strong>${levelLabel}</strong> — Aşağıdaki bölümlerden birini seçerek hemen başla.</p>
+                </div>
+                <button class="nav-step-btn" type="button" onclick="openLevelModal()">
+                  Seviye Değiştir (${activeLevel})
+                </button>
+              </div>
+
+              <div class="home-section-label">Telc ${activeLevel} Sınav Hazırlığı</div>
+              <div class="home-grid">
+                <button class="home-card" type="button" onclick="openTelcSection('lesen')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">📖</span>
+                    <span class="home-card-badge">${lesenDone} / ${lvlLesen.length} çözüldü</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Lesen · Teil 2</div>
+                    <div class="home-card-desc">Okuma metinleri ve Richtig / Falsch sınav soruları</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openTelcSection('schreiben')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">✍️</span>
+                    <span class="home-card-badge">${schreibenDone} / ${lvlSchreiben.length} çözüldü</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Schreiben · Teil 1</div>
+                    <div class="home-card-desc">Bilgi kartlarına göre interaktif form doldurma testleri</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openTelcSection('schreiben2')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">✉️</span>
+                    <span class="home-card-badge">${schreiben2Done} / ${lvlSchreiben2.length} · 🔒 AI</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Schreiben · Teil 2 (AI)</div>
+                    <div class="home-card-desc">Mektup yaz ve yapay zeka eğitmeni ile puan &amp; düzeltme al</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openTelcSection('sprechen')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">🗣️</span>
+                    <span class="home-card-badge">${lvlSprechen.length} tema · ${sprechenCardTotal} kart</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Sprechen · Teil 2</div>
+                    <div class="home-card-desc">Tema &amp; anahtar kelimelerle soru-cevap pratik kartları (${sprechenDone}/${lvlSprechen.length} çalışıldı)</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openTelcSection('phrases')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">💬</span>
+                    <span class="home-card-badge">${phraseTotal} kalıp</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Schreiben Kalıpları</div>
+                    <div class="home-card-desc">Hitap, giriş, ana maddeler, kapanış ve örnek e-postalar</div>
+                  </div>
+                </button>
+              </div>
+
+              <div class="home-section-label">Okuma &amp; Kelime Çalışması</div>
+              <div class="home-grid">
+                <button class="home-card" type="button" onclick="showTab('story')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">📚</span>
+                    <span class="home-card-badge">${storiesDone} / ${lvlStories.length} okundu</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Hikayeler (${activeLevel})</div>
+                    <div class="home-card-desc">Kelimeye dokunarak anında çeviri ve seslendirmeyle okuma</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openVocabSection('az')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">🔤</span>
+                    <span class="home-card-badge">${vocabDone} / ${lvlVocab.length} öğrenildi</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">${activeLevel} Kelime Listesi (A–Z)</div>
+                    <div class="home-card-desc">Artikel renk kodlu kelime listesi ve Kartla Tekrar</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="openVocabSection('exam')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">🎯</span>
+                    <span class="home-card-badge">${examVocabDone} / ${examVocabFlat.length} öğrenildi</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Sınav Kelimeleri</div>
+                    <div class="home-card-desc">Schreiben Teil 1 &amp; Lesen Teil 1 kategorili kelimeler</div>
+                  </div>
+                </button>
+
+                <button class="home-card" type="button" onclick="showTab('favs')">
+                  <div class="home-card-top">
+                    <span class="home-card-icon">⭐</span>
+                    <span class="home-card-badge">${favTodo} öğrenilecek</span>
+                  </div>
+                  <div>
+                    <div class="home-card-title">Favorilerim</div>
+                    <div class="home-card-desc">Kaydettiğin kelimeler ve kalıcı Kartla Tekrar (${favKnown} bildiğin)</div>
+                  </div>
+                </button>
+              </div>
+            `;
+          }
+
           function showTab(tab) {
             activeTab = tab;
             document.querySelectorAll(".tab-btn").forEach(b => {
               b.classList.toggle("active", b.dataset.tab === tab);
             });
             closePopup();
+            const isHome = tab === "home";
             const isStory = tab === "story";
+            document.getElementById("homeView").style.display = isHome ? "block" : "none";
             document.getElementById("storyBar").style.display = isStory ? "flex" : "none";
             document.getElementById("storyHint").style.display = isStory && getLevelStories().length > 0 ? "block" : "none";
             document.getElementById("storySelector").style.display = isStory ? "flex" : "none";
@@ -9861,7 +10477,10 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
             document.getElementById("vocabView").style.display = tab === "vocab" ? "block" : "none";
             document.getElementById("favsView").style.display = tab === "favs" ? "block" : "none";
 
-            if (tab === "story") {
+            if (isHome) {
+              document.title = "Deutsch Okuyucu";
+              renderHomeView();
+            } else if (isStory) {
               renderStory();
             } else if (tab === "telc") {
               setTelcSubMode(telcSubMode, true);
@@ -9920,6 +10539,7 @@ Leider kamen wegen des Wetters aber in diesem Jahr viel weniger Besucher als in 
           renderExamVocabContent();
           setTelcSubMode(telcSubMode, true);
           setVocabSubMode(vocabSubMode, true);
+          showTab("home");
           if (!hasChosenLevel) {
             openLevelModal(true);
           }
